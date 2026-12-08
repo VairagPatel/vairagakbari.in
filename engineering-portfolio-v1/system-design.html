@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Vairag Akbari explains parcel routing at ELUNO through high-level architecture, a sequence diagram, low-level design, and a UML class diagram.">
+<link rel="canonical" href="https://vairagakbari.in/system-design.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Parcel Routing System Design | Vairag Akbari">
+<meta property="og:description" content="Explore the high-level architecture, sequence, low-level design, and UML class diagram for a parcel destination change.">
+<meta property="og:url" content="https://vairagakbari.in/system-design.html">
+<meta property="og:image" content="https://vairagakbari.in/assets/profile.webp">
+<meta property="og:image:alt" content="Vairag Akbari in a black suit">
+<meta name="twitter:card" content="summary">
+<title>Parcel Routing System Design | Vairag Akbari</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #25231f;
+    --muted: #5b554c;
+    --line: #d9d3c8;
+    --surface: #f7f5f0;
+    --accent: #694b2d;
+    --tint: #eee5d7;
+    --paper: #fff;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.6 "Segoe UI", system-ui, sans-serif; }
+  a { color: inherit; text-underline-offset: .23em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .wrap { width: min(100% - 64px, 1140px); margin-inline: auto; }
+  .skip { position: fixed; top: 10px; left: 10px; z-index: 5; transform: translateY(-200%); background: var(--paper); padding: 8px 14px; }
+  .skip:focus { transform: none; }
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap, footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 22px; padding-block: 17px; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 700; }
+  .mark { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--line); border-radius: 8px; font: 700 12px var(--mono); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 21px; }
+  nav a { font-size: 14px; text-decoration: none; }
+  nav a:hover, nav a[aria-current] { text-decoration: underline; }
+  h1, h2, h3, p, figure { margin: 0; }
+  h1, h2 { line-height: 1.03; letter-spacing: -.055em; }
+  h1 { font-size: clamp(48px, 7.4vw, 93px); }
+  h2 { font-size: clamp(32px, 5vw, 58px); }
+  h3 { line-height: 1.3; }
+  .eyebrow { margin-bottom: 15px; color: var(--accent); font: 700 12px/1.45 var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+  .hero { display: grid; grid-template-columns: 1.25fr .75fr; align-items: end; gap: 22px 56px; padding-block: clamp(43px, 8vw, 107px) 46px; }
+  .hero-copy { padding-bottom: 3px; }
+  .hero-copy > p { font-size: 19px; color: var(--muted); }
+  .hero-copy .source-note { font-size: 13px; margin-top: 16px; }
+  .jump { padding-block: 13px; border-block: 1px solid var(--line); gap: 3px 26px; }
+  .jump a { display: inline-flex; align-items: center; gap: 9px; min-height: 39px; font-weight: 650; color: var(--muted); }
+  .jump span { font-size: 12px; color: var(--accent); }
+  .study-section { padding-block: clamp(40px, 6.5vw, 80px); border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
+  .intro { display: grid; grid-template-columns: 1fr .58fr; gap: 13px 36px; align-items: end; margin-bottom: 24px; }
+  .intro p { color: var(--muted); max-width: 50ch; }
+  .diagram { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .canvas { background-image: radial-gradient(var(--line) .9px, transparent .9px); background-size: 18px 18px; padding: clamp(15px, 3.4vw, 38px); }
+  figcaption { padding: 12px clamp(15px, 3vw, 30px); border-top: 1px solid var(--line); color: var(--muted); background: var(--paper); font-size: 14px; }
+  .node { position: relative; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); }
+  .node strong { display: block; line-height: 1.3; }
+  .node p { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.42; }
+  .node.primary { border-color: var(--accent); background: var(--tint); }
+  .wire { align-self: center; color: var(--accent); text-align: center; font: 650 24px/1 var(--mono); }
+  .vertical-arrow { display: none; }
+  .architecture { display: grid; grid-template-columns: 1fr 26px 1.15fr 26px 1fr; gap: 10px 8px; align-items: stretch; }
+  .architecture .storage { grid-column: 3; }
+  .architecture .data-wire { grid-column: 3; font-size: 21px; }
+  .scroll-diagram { overflow: auto; }
+  .scroll-diagram:focus-visible { outline-offset: -4px; }
+  .scroll-hint { display: none; padding: 8px 15px; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--line); }
+  .sequence { position: relative; min-width: 760px; padding: 0; }
+  .participants, .messages { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .participants { position: relative; z-index: 1; }
+  .participant { grid-column: span 2; align-self: stretch; margin-inline: 4px; display: grid; place-items: center; font-size: 14px; font-weight: 700; text-align: center; }
+  .sequence-body { position: relative; padding-bottom: 8px; }
+  .lifelines { display: grid; grid-template-columns: repeat(5, 1fr); position: absolute; inset: 0; pointer-events: none; }
+  .lifelines span { justify-self: center; width: 0; height: 100%; border-left: 1px dashed #9f9180; }
+  .messages { list-style: none; margin: 0; padding: 0; position: relative; }
+  .message { position: relative; grid-column: var(--from) / var(--to); grid-row: var(--row); padding: 8px 7px 4px; margin-bottom: 7px; align-self: end; border-bottom: 1px solid var(--accent); color: var(--ink); font: 650 12px/1.3 var(--mono); text-align: center; }
+  .message span { background: var(--surface); box-decoration-break: clone; padding-inline: 2px; }
+  .message::after, .relation-line::after { content: ""; position: absolute; right: 0; bottom: -4px; width: 7px; height: 7px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: rotate(45deg); }
+  .message.return { border-bottom-style: dashed; }
+  .message.return::after { left: 0; right: auto; transform: rotate(-135deg); }
+  .sequence-notes { margin-top: 14px; font-size: 14px; }
+  .sequence-notes summary { cursor: pointer; font-weight: 650; }
+  .sequence-notes ol { margin-bottom: 0; padding-left: 22px; color: var(--muted); }
+  .sequence-notes li + li { margin-top: 5px; }
+  .flow, .branches { display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr); gap: 9px; }
+  .branches { margin-top: 23px; }
+  .branches .node { border-style: dashed; }
+  .branches .node::before { content: ""; position: absolute; height: 22px; top: -24px; left: 50%; border-left: 1px dashed var(--accent); }
+  .branches .node:nth-child(1) { grid-column: 3; }
+  .branches .node:nth-child(2) { grid-column: 5; }
+  .branches .node:nth-child(3) { grid-column: 7; }
+  .branch-label { color: var(--accent); font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 7px; }
+  .uml { display: grid; grid-template-columns: minmax(0, 1fr) minmax(97px, .4fr) minmax(0, 1fr); align-items: center; gap: 9px; min-width: 665px; }
+  .class-box { background: var(--paper); border: 1px solid var(--line); border-radius: 7px; min-width: 0; overflow: hidden; height: 100%; }
+  .class-box h3 { background: var(--tint); padding: 9px 12px; font: 700 14px/1.35 var(--mono); overflow-wrap: anywhere; }
+  .class-box ul { padding: 9px 12px; margin: 0; list-style: none; font: 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+  .class-box ul + ul { border-top: 1px solid var(--line); }
+  .class-box li + li { margin-top: 5px; }
+  .relation { align-self: center; padding-bottom: 3px; text-align: center; font: 650 11px/1.3 var(--mono); color: var(--accent); }
+  .relation-line { display: block; position: relative; border-bottom: 1px solid var(--accent); margin-top: 5px; }
+  .relation-line.dashed { border-bottom-style: dashed; }
+  .multiplicity { display: flex; justify-content: space-between; margin-top: 6px; }
+  .vertical-relation { grid-column: 1 / -1; margin-left: 18%; display: flex; align-items: center; gap: 9px; font: 650 11px/1.3 var(--mono); color: var(--accent); }
+  .vertical-relation span { font-size: 22px; }
+  .quiet { color: var(--muted); }
+  footer { margin-top: 30px; }
+  footer .wrap { padding-block: 22px 35px; font-size: 14px; }
+  @media (max-width: 720px) {
+    .wrap { width: calc(100% - 36px); }
+    .hero, .intro { grid-template-columns: 1fr; }
+    .flow, .branches { grid-template-columns: 1fr; }
+    .branches .node:nth-child(n) { grid-column: auto; }
+    .branches .node::before { display: none; }
+    .architecture { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .architecture > :nth-child(-n+3) { grid-column: 1 / -1; }
+    .architecture .storage { grid-column: 1; grid-row: 5; }
+    .architecture .data-wire { grid-column: 1; grid-row: 4; }
+    .architecture .integration-wire { grid-column: 2; grid-row: 4; }
+    .architecture .integration { grid-column: 2; grid-row: 5; }
+    .horizontal-arrow { display: none; }
+    .vertical-arrow { display: inline; }
+  }
+  @media (max-width: 910px) {
+    .scroll-hint { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">VA</span>Vairag Akbari</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#experience">Experience</a>
+      <a href="projects.html">Projects</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="system-design.html" aria-current="page">System Design</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">System Design · ELUNO</p>
+      <h1 id="page-title">Parcel routing before dispatch</h1>
+    </div>
+    <div class="hero-copy">
+      <p>I implemented destination changes and reversals across ELUNO’s order and store tools. This case study shows how a single parcel can change course while both teams read the same effective destination.</p>
+      <p class="source-note">The diagrams generalize the workflow for public sharing. Interfaces, class names, and message ordering are illustrative.</p>
+    </div>
+  </section>
+  <nav class="jump" aria-label="Diagrams on this page">
+    <a href="#hld">High-Level Design <span aria-hidden="true">↓</span></a>
+    <a href="#sequence">Sequence Diagram <span aria-hidden="true">↓</span></a>
+    <a href="#lld">Low-Level Design <span aria-hidden="true">↓</span></a>
+    <a href="#class-diagram">Class Diagram <span aria-hidden="true">↓</span></a>
+  </nav>
+
+  <section class="study-section" id="hld" aria-labelledby="hld-title">
+    <div class="intro"><h2 id="hld-title">High-Level Design</h2><p>Keep routing at parcel level. An order can contain multiple parcels with different destinations.</p></div>
+    <figure class="diagram">
+      <div class="canvas architecture">
+        <div class="node"><strong>Order and store tools</strong><p>Staff choose a parcel, review the destination, and request a change or reversal.</p></div>
+        <span class="wire" aria-hidden="true"><span class="horizontal-arrow">→</span><span class="vertical-arrow">↓</span></span>
+        <div class="node primary"><strong>Parcel routing workflow</strong><p>Validate the request against the parcel’s current state and coordinate the destination update.</p></div>
+        <span class="wire integration-wire" aria-hidden="true"><span class="horizontal-arrow">→</span><span class="vertical-arrow">↓</span></span>
+        <div class="node integration"><strong>External integrations</strong><p>Shopify updates, courier cancellation, Porter handoffs, and customer messaging.</p></div>
+        <span class="wire data-wire" aria-hidden="true">↕</span>
+        <div class="node storage"><strong>PostgreSQL routing data</strong><p>Order details, dispatch, and pickup read the effective destination.</p></div>
+      </div>
+      <figcaption>Next.js and TypeScript applications share routing behavior. PostgreSQL supports consistent destination views across the two tools.</figcaption>
+    </figure>
+  </section>
+
+  <section class="study-section" id="sequence" aria-labelledby="sequence-title">
+    <div class="intro"><h2 id="sequence-title">Sequence Diagram</h2><p>Follow a pre-dispatch change from a staff request through validation, external coordination, and updated order views.</p></div>
+    <figure class="diagram">
+      <p class="scroll-hint">Scroll sideways to follow all five participants.</p>
+      <div class="canvas scroll-diagram" tabindex="0" role="region" aria-label="Scrollable parcel rerouting sequence">
+        <div class="sequence" aria-hidden="true">
+          <div class="participants">
+            <div class="node participant">Staff</div>
+            <div class="node participant">Order / store UI</div>
+            <div class="node participant primary">Routing workflow</div>
+            <div class="node participant">Parcel data</div>
+            <div class="node participant">Provider adapters</div>
+          </div>
+          <div class="sequence-body">
+            <div class="lifelines"><span></span><span></span><span></span><span></span><span></span></div>
+            <ol class="messages">
+              <li class="message" style="--from:2;--to:4;--row:1"><span>Choose new destination</span></li>
+              <li class="message" style="--from:4;--to:6;--row:2"><span>Request change</span></li>
+              <li class="message" style="--from:6;--to:8;--row:3"><span>Load current parcel state</span></li>
+              <li class="message return" style="--from:6;--to:8;--row:4"><span>Destination and dispatch state</span></li>
+              <li class="message" style="--from:6;--to:10;--row:5"><span>Cancel existing courier booking if needed</span></li>
+              <li class="message return" style="--from:6;--to:10;--row:6"><span>Cancellation result</span></li>
+              <li class="message" style="--from:6;--to:8;--row:7"><span>Record effective destination</span></li>
+              <li class="message" style="--from:6;--to:10;--row:8"><span>Sync Shopify and notify customer</span></li>
+              <li class="message return" style="--from:4;--to:6;--row:9"><span>Return updated destination</span></li>
+              <li class="message return" style="--from:2;--to:4;--row:10"><span>Refresh order and queue views</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <figcaption>The diagram shows the success path. A courier error rolls back the change. A failed Shopify update can be retried.</figcaption>
+    </figure>
+    <details class="sequence-notes">
+      <summary>Read the sequence as text</summary>
+      <ol>
+        <li>A staff member selects a new destination in the order or store UI, which submits a change request.</li>
+        <li>The routing workflow reads the parcel’s current destination and dispatch state and validates eligibility.</li>
+        <li>When an existing booking needs cancellation, the workflow coordinates it with the courier. An error rolls back the local change.</li>
+        <li>The workflow records the new destination and coordinates Shopify and customer updates.</li>
+        <li>The order and queue views read the effective destination. Shopify failures can be retried separately.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="study-section" id="lld" aria-labelledby="lld-title">
+    <div class="intro"><h2 id="lld-title">Low-Level Design</h2><p>Validate the change against current parcel state and handle carrier failure separately from a Shopify sync failure.</p></div>
+    <figure class="diagram">
+      <div class="canvas">
+        <div class="flow" role="group" aria-label="Destination change processing flow">
+          <div class="node"><strong>Load</strong><p>Read the parcel and its effective destination.</p></div>
+          <span class="wire" aria-hidden="true"><span class="horizontal-arrow">→</span><span class="vertical-arrow">↓</span></span>
+          <div class="node"><strong>Validate</strong><p>Check eligibility and reject a stale destination.</p></div>
+          <span class="wire" aria-hidden="true"><span class="horizontal-arrow">→</span><span class="vertical-arrow">↓</span></span>
+          <div class="node primary"><strong>Apply or reverse</strong><p>Coordinate carrier changes and persist the effective destination.</p></div>
+          <span class="wire" aria-hidden="true"><span class="horizontal-arrow">→</span><span class="vertical-arrow">↓</span></span>
+          <div class="node"><strong>Update readers</strong><p>Refresh dispatch, pickup, and order views. Sync Shopify.</p></div>
+        </div>
+        <div class="branches" role="group" aria-label="Exceptions">
+          <div class="node"><span class="branch-label">Validation fails</span><strong>Stop the request</strong><p>Keep the current destination and ask staff to review the latest parcel state.</p></div>
+          <div class="node"><span class="branch-label">Courier operation fails</span><strong>Roll back the change</strong><p>Keep the previous effective destination on operational views.</p></div>
+          <div class="node"><span class="branch-label">Shopify update fails</span><strong>Retry the sync</strong><p>Retry the external update separately from the local destination change.</p></div>
+        </div>
+      </div>
+      <figcaption>Checks cover mixed destinations, stale requests, reversal, courier errors, and the destination shown in the pickup queue.</figcaption>
+    </figure>
+  </section>
+
+  <section class="study-section" id="class-diagram" aria-labelledby="class-title">
+    <div class="intro"><h2 id="class-title">Class Diagram</h2><p>An illustrative UML model that separates parcel state, destination history, routing decisions, and courier operations.</p></div>
+    <figure class="diagram">
+      <p class="scroll-hint">Scroll sideways to see all four types.</p>
+      <div class="canvas scroll-diagram" tabindex="0" role="region" aria-label="Scrollable UML class diagram">
+        <div class="uml">
+          <div class="class-box">
+            <h3>RoutingWorkflow</h3>
+            <ul><li>+ changeDestination(parcel, destination)</li><li>+ revertDestination(parcel)</li></ul>
+          </div>
+          <div class="relation" aria-label="Routing workflow depends on carrier gateway">uses<span class="relation-line dashed" aria-hidden="true"></span></div>
+          <div class="class-box">
+            <h3>«interface» CarrierGateway</h3>
+            <ul><li>+ cancelBooking(bookingRef)</li></ul>
+          </div>
+          <div class="vertical-relation"><span aria-hidden="true">↓</span>reads and updates parcel state</div>
+          <div class="class-box">
+            <h3>Parcel</h3>
+            <ul><li>id</li><li>effectiveDestination</li><li>dispatchState</li></ul>
+          </div>
+          <div class="relation" aria-label="One parcel has zero or more destination changes">has history<span class="relation-line" aria-hidden="true"></span><span class="multiplicity" aria-hidden="true"><span>1</span><span>0..*</span></span></div>
+          <div class="class-box">
+            <h3>DestinationChange</h3>
+            <ul><li>previousDestination</li><li>requestedDestination</li><li>status</li></ul>
+          </div>
+        </div>
+      </div>
+      <figcaption>The workflow uses the carrier interface and updates parcel state. A parcel can have zero or more destination changes.</figcaption>
+    </figure>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><a href="index.html">← Back to portfolio</a><a href="projects.html">Browse public projects →</a></div>
+</footer>
+</body>
+</html>

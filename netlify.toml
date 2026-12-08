@@ -3,21 +3,35 @@
 
 [build]
   # No build command needed - static HTML site
-  publish = "dist"
+  publish = "engineering-portfolio-v1"
   # Command to run before build (if needed)
   # command = ""
 
 # Production context (main branch)
 [context.production]
-  publish = "dist"
+  publish = "engineering-portfolio-v1"
 
 # Deploy Preview context (PRs)
 [context.deploy-preview]
-  publish = "dist"
+  publish = "engineering-portfolio-v1"
 
 # Branch context (other branches)
 [context.branch-deploy]
-  publish = "dist"
+  publish = "engineering-portfolio-v1"
+
+[build.processing.html]
+  pretty_urls = false
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/"
+  to = "/projects.html"
+  status = 301
 
 # Redirect all 404s to custom 404 page
 [[redirects]]
