@@ -158,24 +158,72 @@ export function layers() {
   return group
 }
 
-export function orbits() {
-  const group=new Group()
-  const material=enamel('.12,.96,.59')
-  group.add(new Mesh(new SphereGeometry(.65,48,32),material))
-  const band=new TorusGeometry(1.72,.021,8,96)
-  const satellite=new SphereGeometry(.145,20,16)
-  const rings=Array.from({length:5},(_,i)=>{
-    const ring=new Mesh(band,material)
-    ring.rotation.set(.45+i*.56,i*.61,.1)
-    ring.add(new Mesh(satellite,material))
-    group.add(ring)
+export function constellation() {
+  const group=new Group(), core=new Group()
+  const root=document.querySelector('#skills')
+  const map=root.querySelector('.star-map')
+  const mint=enamel('.12,.96,.59')
+  const ice=enamel('.25,.64,.98')
+  core.add(new Mesh(new SphereGeometry(.31,40,24),mint))
+  group.add(core)
+  const dust=[]
+  for(let i=0;i<900;i++){
+    const r=.4+Math.random()**2*1.22, a=i%3*2.094+r*3+Math.random()*.72
+    dust.push(r*Math.cos(a),r*Math.sin(a),(Math.random()-.5)*.32)
+  }
+  const cloud=new BufferGeometry()
+  cloud.setAttribute('position',new Float32BufferAttribute(dust,3))
+  core.add(new Points(cloud,new PointsMaterial({color:0x99ffdb,size:.014})))
+  const rings=[0,1,2].map(i=>{
+    const ring=new Mesh(new TorusGeometry(.54+i*.11,.014,8,80),i===1?ice:mint)
+    ring.rotation.x=i*1.05
+    core.add(ring)
     return ring
   })
-  group.animate=(t,a)=>{
-    group.rotation.set(.4,a+t*.22,.2)
-    rings.forEach((ring,i)=>{
-      const phase=t*(.6+i*.08)+i*1.8
-      ring.children[0].position.set(1.72*Math.cos(phase),1.72*Math.sin(phase),0)
+  const dim=new MeshBasicMaterial({color:0x408e86})
+  const bright=new MeshBasicMaterial({color:0x8fffd2})
+  const beam=new BoxGeometry(.009,.009,1)
+  const bead=new SphereGeometry(.049,14,10)
+  const forward=group.position.clone().set(0,0,1)
+  const direction=forward.clone()
+  const links=[0,1,3,5,4,2].map(index=>{
+    const spoke=new Mesh(beam,dim), rim=new Mesh(beam,dim), pulse=new Mesh(bead,mint)
+    group.add(spoke,rim,pulse)
+    return {index,spoke,rim,pulse,end:forward.clone()}
+  })
+  function connect(mesh,start,end){
+    direction.subVectors(end,start)
+    mesh.scale.z=direction.length()
+    mesh.position.lerpVectors(start,end,.5)
+    mesh.quaternion.setFromUnitVectors(forward,direction.normalize())
+  }
+  let dirty=true
+  const invalidate=()=>{dirty=true}
+  const observer=new ResizeObserver(invalidate)
+  observer.observe(map)
+  root.addEventListener('skillchange',invalidate)
+  window.addEventListener('resize',invalidate)
+  group.animate=(t,a,fit)=>{
+    if(dirty && map.childElementCount===links.length){
+      const unit=4.81/(innerHeight*fit*.88)
+      for(const {index,end} of links){
+        const el=map.children[index]
+        end.set((el.offsetLeft+(el.offsetWidth-map.offsetWidth)/2)*unit,
+          ((map.offsetHeight-el.offsetHeight)/2-el.offsetTop)*unit,0)
+      }
+      dirty=false
+    }
+    core.rotation.set(.55+.3*Math.sin(t*.55),a,t*.29)
+    rings.forEach((ring,i)=>ring.rotation.y=t*(.5+i*.23)+i)
+    links.forEach(({index,spoke,rim,pulse,end},i)=>{
+      const active=index===Number(root.dataset.active)
+      spoke.material=active?bright:dim
+      spoke.scale.x=spoke.scale.y=active?2:1
+      connect(spoke,core.position,end)
+      connect(rim,end,links[(i+1)%links.length].end)
+      pulse.position.copy(end).multiplyScalar(.32+.58*((t*.32+i*.27)%1))
+      pulse.material=active?mint:ice
+      pulse.scale.setScalar(active?1.7:1)
     })
   }
   return group

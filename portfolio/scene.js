@@ -1,5 +1,5 @@
 import {portrait} from './portrait.js'
-import {landscape, system, sky, gates, layers, orbits, network, bloom} from './world.js'
+import {landscape, system, sky, gates, layers, constellation, network, bloom} from './world.js'
 import { Scene, PerspectiveCamera, WebGLRenderer, TorusKnotGeometry, Mesh, ShaderMaterial } from './vendor/three.js'
 
 const canvas = document.querySelector('canvas')
@@ -63,7 +63,7 @@ async function start() {
   const hues=sections.map(section=>Number(section.dataset.hue))
   const photo=portrait(canvas)
   const build={top:()=>knot,about:()=>photo,experience:layers,work:landscape,
-    skills:orbits,'system-design':network,life:bloom,contact:system}
+    skills:constellation,'system-design':network,life:bloom,contact:system}
   const worlds=sections.map(section=>build[section.id]())
   await yieldTask()
   const stars=sky(scene)
@@ -104,6 +104,7 @@ async function start() {
       const copy=sections[i].firstElementChild
       copy.style.transform=paused || Math.abs(delta)>=1 ?'':`rotateY(${delta*24}deg) translateZ(${-Math.abs(delta)*250}px)`
       copy.style.opacity=paused?1:clamp(1.4-Math.abs(delta)*2.65)
+      if(sections[i].id==='skills') sections[i].lastElementChild.style.opacity=copy.style.opacity
       world.visible=scale>.001
       if(!world.visible) return
       const height=distance*.65
@@ -115,7 +116,7 @@ async function start() {
       if(world===photo) {
         photo.animate(time,delta,paused)
       } else if(world===knot) knot.rotation.set(.32+.32*Math.sin(time*.46)+tilt,time*.26+angle,-.42+time*.12)
-      else world.animate(time,angle)
+      else world.animate(time,angle,fit)
     })
     renderer.render(scene,camera)
   }
@@ -148,6 +149,7 @@ async function start() {
   resize()
   document.body.classList.remove('starting')
   document.body.classList.add('live')
+  document.querySelector('#skills').addEventListener('skillchange',()=>{if(paused) draw()})
   reduced.onchange = () => { paused = reduced.matches; update(); draw() }
   canvas.onpointerdown = e => {
     startX = e.clientX
