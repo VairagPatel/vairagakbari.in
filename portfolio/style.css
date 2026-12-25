@@ -166,3 +166,56 @@ section>div:has(:focus-visible) { opacity:1 !important; transform:none !importan
  .about-links { font-size:13px; gap:12px }
  .portrait { width:23svh; bottom:9svh }
 }
+
+/* Experience timeline */
+.career { --blue:#65d9ff; background:radial-gradient(ellipse 62% 640px at 22% 6%,#0d2941,transparent),#060910 }
+.career header span,.career h1 span,.career small,.readout span,.diagram { color:var(--blue) }
+.career main { width:min(88%,1300px); margin:auto; padding:clamp(110px,14vh,190px) 0 96px }
+.career h1 { font-size:clamp(48px,8vw,118px); margin:.2em 0 }
+.career p { max-width:54ch; font-size:clamp(16px,1.25vw,20px); line-height:1.6; margin:0 0 1em }
+.career-intro>p { font-size:clamp(19px,1.55vw,26px) }
+.byline { display:flex; align-items:center; gap:14px; font-size:15px; margin:24px 0 48px; flex-wrap:wrap }
+.byline img { width:42px; height:42px; border-radius:50%; object-fit:cover; object-position:50% 12% }
+.byline span,.stack { color:#a6b9d0; font:14px/1.5 monospace }
+.journey { display:grid; grid-template-columns:42% 1fr; gap:6%; align-items:start; border-top:1px solid #263544 }
+.career aside { position:sticky; top:6vh; padding:4vh 0; display:none }
+.enhanced aside { display:grid; justify-items:center; gap:15px }
+.career:not(.enhanced) .journey { display:block }
+.assembly { width:min(100%,49vh); aspect-ratio:1; display:grid; place-items:center; background:radial-gradient(#0d4870,transparent 68%); perspective:920px }
+.rack { width:58%; aspect-ratio:1; position:relative; transform-style:preserve-3d; transform:rotateX(63deg) rotateZ(calc(45deg + var(--turn,0deg))) }
+.slab { position:absolute; inset:0; border:2px solid #459de2; background-color:#0b3158e0; background-image:linear-gradient(#8bceff30 1px,transparent 1px),linear-gradient(90deg,#8bceff30 1px,transparent 1px); background-size:12.5% 12.5%; border-radius:5%; transform:translateZ(calc(var(--level)*min(3.4vw,5vh))); box-shadow:inset 0 0 25px #0077ff55 }
+.slab.lit { background-color:#14d4ffed; border-color:white; box-shadow:0 0 28px #0ac9ff, inset 0 0 24px #b5f9ff; transform:translateZ(calc(var(--level)*min(3.4vw,5vh))) scale(1.12) }
+.readout { display:flex; align-items:center; gap:16px; font-size:18px }
+.readout span { font:14px monospace }
+.stops { display:flex; gap:4px }
+.stops a { display:grid; place-items:center; width:44px; height:44px; font:14px monospace; color:#b9cee3; border-bottom:2px solid #314a64 }
+.stops a[aria-current],.stops a:hover { color:white; border-color:var(--blue); background:#103046 }
+.entries { border-left:1px solid #334359 }
+.entries article { padding:6vh 0 8vh 3.5vw; position:relative; min-height:59svh; scroll-margin-top:14vh }
+.entries article:before { content:''; position:absolute; top:calc(6vh + 4px); left:-7px; width:11px; height:11px; border:1px solid #82abc6; background:#0b1928; border-radius:50% }
+.entries .selected:before { background:var(--blue); box-shadow:0 0 16px #23d5ff }
+.career h2 { font-size:clamp(32px,3.6vw,58px); line-height:1.04; letter-spacing:-.05em; margin:.45em 0 }
+.stack,.diagram { display:inline-block; margin-top:10px; line-height:1.6 }
+.background { border-top:1px solid #314158; padding:9vh 0 0 }
+@media(prefers-reduced-motion:no-preference){
+ html:has(.career) { scroll-behavior:smooth }
+ .slab { transition:transform .5s,background-color .45s,box-shadow .45s }
+ .entries .selected h2 { animation:rise .44s both }
+}
+@media(max-width:740px){
+ .career main { padding-top:95px }
+ .byline { gap:10px; margin-bottom:26px }
+ .byline span { width:100%; font-size:12px }
+ .journey { display:block }
+ .enhanced aside { grid-template-columns:80px 1fr; gap:0 10px; padding:10px 0; top:0; background:#060910fa; z-index:2; border-bottom:1px solid #334359 }
+ .assembly { grid-row:span 2; width:80px }
+ .slab { border-width:1px; transform:translateZ(calc(var(--level)*8px)) }
+ .slab.lit { transform:translateZ(calc(var(--level)*8px)) scale(1.1); box-shadow:0 0 6px #0ac9ff }
+ .readout { font-size:14px; gap:8px }
+ .readout span { font-size:12px }
+ .stops { width:100%; gap:2px }
+ .stops a { width:auto; flex:1; font-size:12px }
+ .entries { margin-left:5px }
+ .entries article { padding-left:20px; scroll-margin-top:105px; min-height:unset }
+ .career small { letter-spacing:.06em }
+}

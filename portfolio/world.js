@@ -145,11 +145,13 @@ export function layers() {
   const group=new Group()
   const tile=new BoxGeometry(2.38,.12,2.38)
   const material=enamel('.08,.58,1.')
-  for(let i=0;i<9;i++)group.add(new Mesh(tile,material))
+  const highlight=enamel('.32,.92,1.')
+  for(let i=0;i<6;i++)group.add(new Mesh(tile,material))
   group.animate=(t,a)=>{
     group.rotation.set(.43+.08*Math.sin(t),a+t*.16,.06)
     group.children.forEach((tile,i)=>{
-      tile.position.y=(i-4)*(.29+.035*Math.cos(t))
+      tile.position.y=(i-2.5)*(.43+.05*Math.cos(t))
+      tile.material=i===5-Math.floor(t*.8)%6 ? highlight : material
       tile.rotation.y=.6+.45*Math.sin(t+i*.4)
     })
   }

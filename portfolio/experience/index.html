@@ -12,17 +12,72 @@
 <meta property="og:image:alt" content="Vairag Akbari in a black suit">
 <meta name="twitter:card" content="summary">
 <title>Engineering at ELUNO · Vairag Akbari</title><link rel="stylesheet" href="/style.css"></head>
-<body class="story">
-<header><a href="/home/">VA<span>.</span></a><a href="/home/#about">← Back to about</a></header>
-<main><small>AI Software Engineer · Bengaluru</small><h1>Engineering at ELUNO</h1>
-<p class="question">I build tools for the people who receive stock, pack orders and dispatch parcels.</p>
-<div class="bio"><img src="/profile.webp" fetchpriority="high" alt="Vairag Akbari" width="928" height="1152"><div>
-<h2>Store inventory</h2><p>I built the workflow for allocating stock at headquarters, splitting shipments and recording receipts at stores. When staff correct a receipt, the ledger keeps the original movement visible.</p>
-<h2>Parcel routing</h2><p>Items in one order can go to different destinations. I made destination changes and reversals carry through to the order view, dispatch desk and pickup queue.</p>
-<a href="/system-design.html">Explore the parcel routing diagrams →</a>
-<h2>Quality checks</h2><p>I put open cases and internal notes at the fulfillment station and added a side-by-side comparison of ordered and vendor-supplied lens powers.</p>
-<p class="tools">Next.js · React · TypeScript · Supabase · PostgreSQL · Vitest</p>
-</div></div>
-<h2>Before ELUNO</h2><p>I earned a B.Tech in Computer Science and Engineering at VIT Bhopal in 2026. As president of the Gujarati Club, I led more than 100 members and volunteers to organize an event for over 5,000 attendees.</p>
-<a class="pill" href="mailto:vairag.techwork@gmail.com">Email me ↗</a>
-</main></body></html>
+<body class="career">
+<header><a href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/home/#experience">← Back to portfolio</a></header>
+<main>
+<div class="career-intro">
+<small>AI Software Engineer · Bengaluru</small>
+<h1>Engineering at ELUNO<span>.</span></h1>
+<p>I build tools for store and fulfillment teams. Here are six engineering decisions behind the way they count stock, route parcels and check orders.</p>
+<div class="byline"><img src="/profile.webp" fetchpriority="high" alt="Vairag Akbari" width="928" height="1152"> Vairag Akbari <span>Selected work · Nov–Dec 2026</span></div>
+</div>
+<div class="journey">
+<aside aria-label="Timeline navigation">
+<div class="assembly" aria-hidden="true"><div class="rack"></div></div>
+<div class="readout" aria-hidden="true"><span></span><b></b></div>
+<div class="stops"></div>
+</aside>
+<div class="entries">
+<article id="inventory" data-title="Inventory">
+<small><time datetime="2026-11-20">20 Nov</time> – <time datetime="2026-12-01">1 Dec 2026</time></small>
+<h2>Correcting a count without losing the original</h2>
+<p>One allocation can reach a store in several shipments. If a delivery comes up short, overwriting the count makes it hard to tell what actually arrived.</p>
+<p>I connected allocations at headquarters to receipts at each store. The ledger records a correction as a separate movement, so staff can trace both the initial count and the adjustment.</p>
+<div class="stack">PostgreSQL · Supabase · TypeScript</div>
+</article>
+<article id="stations" data-title="Fulfillment">
+<small><time datetime="2026-11-25">25 Nov</time> – <time datetime="2026-12-04">4 Dec 2026</time></small>
+<h2>Bringing order notes to the packing station</h2>
+<p>A matching name alone doesn’t tell a team which order to pack. A note buried on a separate screen is easy to miss.</p>
+<p>I put exact matches first while keeping other results available. I also surfaced notes and open troubleshooting cases at the station, so staff can see what needs attention before they dispatch an order.</p>
+<div class="stack">Next.js · React · Order search</div>
+</article>
+<article id="routing" data-title="Parcel routing">
+<small><time datetime="2026-11-28">28 Nov</time> – <time datetime="2026-12-08">8 Dec 2026</time></small>
+<h2>One order, two destinations</h2>
+<p>What if a customer wants to collect one item and have another delivered? A single destination for the whole order can send the wrong item to the pickup queue.</p>
+<p>I made the order view, dispatch desk and pickup queue use each parcel’s current destination. Staff can change or reverse it before dispatch. I also added retries for Shopify updates and rollback handling for courier cancellations.</p>
+<a class="diagram" href="/system-design.html">Follow the routing diagrams ↗</a>
+</article>
+<article id="quality" data-title="Quality checks">
+<small><time datetime="2026-12-05">5</time> – <time datetime="2026-12-07">7 Dec 2026</time></small>
+<h2>Checking the lenses against the order</h2>
+<p>Reading and progressive lenses need different checks. A single number on a screen can leave out information that matters to the person inspecting the lenses.</p>
+<p>I preserved cylinder and axis values for reading orders and added near and far calculations for progressive lenses. Reviewers can compare the ordered powers with the values the vendor submitted.</p>
+<div class="stack">TypeScript · React · Quality control</div>
+</article>
+<article id="rollout" data-title="Rollout">
+<small>By <time datetime="2026-12-08">8 Dec 2026</time></small>
+<h2>Testing both sides of a change</h2>
+<p>A screen can show the right destination even when the underlying record is wrong. I checked application behavior with Vitest and exercised migrations and stock movements with SQL tests and PGlite.</p>
+<p>For parcel routing, I added database checks and wrote a rollout guide. The team can now repeat the same checks after each change.</p>
+<div class="stack">Vitest · SQL · PGlite</div>
+</article>
+<article id="search" data-title="Order lookup">
+<small><time datetime="2026-12-22">22 Dec 2026</time></small>
+<h2>When an order number contains letters</h2>
+<p>An order number isn’t always a string of digits. Identifiers with letters could slip through the general order search.</p>
+<p>I updated the search logic so staff can find those orders with the “All” filter selected, without having to guess which field to search.</p>
+<div class="stack">Search · Order management</div>
+</article>
+</div>
+</div>
+<div class="background">
+<small>Education &amp; leadership</small>
+<h2>Before ELUNO</h2>
+<p>I earned a B.Tech in Computer Science and Engineering at VIT Bhopal in 2026. As president of the Gujarati Club from 2023 to 2025, I led more than 100 members and volunteers to organize an event for over 5,000 attendees.</p>
+<div class="actions"><a class="pill" href="/home/#work">Personal projects ↗</a><a href="mailto:vairag.techwork@gmail.com">Email me ↗</a></div>
+</div>
+</main>
+<script src="/timeline.js"></script>
+</body></html>
