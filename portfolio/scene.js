@@ -66,7 +66,6 @@ async function start() {
   const sections=[...document.querySelectorAll('section')]
   const links=[...document.querySelectorAll('nav a')]
   const counter=document.querySelector('.caption b')
-  const button = document.querySelector('button')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let paused = reduced.matches, frame = 0, last = 0
   let time = 0, drag = 0, startX = null, tilt = 0, target = 0
@@ -130,7 +129,6 @@ async function start() {
     cancelAnimationFrame(frame)
     last = 0
     document.body.classList.toggle('paused',paused)
-    button.textContent = paused ? 'Play motion' : 'Pause motion'
     if (!paused && !document.hidden) frame = requestAnimationFrame(tick)
   }
   function resize() {
@@ -147,9 +145,7 @@ async function start() {
   resize()
   document.body.classList.remove('starting')
   document.body.classList.add('live')
-  button.hidden = false
-  button.onclick = () => { paused = !paused; update() }
-  reduced.onchange = () => { paused = reduced.matches; update() }
+  reduced.onchange = () => { paused = reduced.matches; update(); draw() }
   canvas.onpointerdown = e => {
     startX = e.clientX
     canvas.setPointerCapture(e.pointerId)
@@ -173,12 +169,10 @@ async function start() {
     e.preventDefault()
     cancelAnimationFrame(frame)
     document.body.classList.remove('live')
-    button.hidden = true
   }
   canvas.onwebglcontextrestored = () => {
     resize()
     document.body.classList.add('live')
-    button.hidden = false
     update()
   }
   update()
