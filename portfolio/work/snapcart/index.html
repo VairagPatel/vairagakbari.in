@@ -11,9 +11,9 @@
 <meta property="og:image" content="https://vairagakbari.in/profile.webp">
 <meta property="og:image:alt" content="Vairag Akbari in a black suit">
 <meta name="twitter:card" content="summary">
-<title>SnapCart · Vairag Akbari</title><link rel="stylesheet" href="/style.css"></head>
+<title>SnapCart · Vairag Akbari</title><link rel="stylesheet" href="/style.css"><script defer src="/work/return.js"></script></head>
 <body class="story">
-<header><a href="/home/">VA<span>.</span></a><a href="/home/#work">← Back to work</a></header>
+<header><a href="/home/">VA<span>.</span></a><a href="/work/">← All projects</a></header>
 <main><small>Grocery delivery</small><h1>SnapCart</h1>
 <p class="question">How does a grocery order move from a customer’s cart to a delivery partner’s phone?</p>
 <p class="tools">Next.js · TypeScript · MongoDB · Socket.IO</p>
@@ -22,5 +22,7 @@
 <article><small>02</small><h2>Dispatch</h2><p>An administrator manages stock and orders. When an order is ready, the system looks for delivery partners within 10 km. A partner can accept an assignment and update its status.</p></article>
 <article><small>03</small><h2>Handoff</h2><p>A separate Socket.IO service sends location updates and chat messages. Customers can follow the delivery on a Leaflet map, and a one-time code confirms the handoff.</p></article>
 </div>
+<h2>Keeping checkout separate from tracking</h2><p>A customer can lose their connection while a rider is on the move. I kept payment verification on the server and used a separate Socket.IO service for live location and chat. That adds a service to deploy, but a map update never counts as payment or proof of delivery. The handoff still requires a code.</p>
+<a href="/home/#work">Selected work on the homepage ↗</a>
 <div class="actions"><a class="pill" href="https://github.com/VairagPatel/snapcart">View on GitHub ↗</a><a href="/work/rydex/">Next · Rydex →</a></div>
 </main></body></html>

@@ -1,0 +1,39 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const base=process.env.PORTFOLIO_URL||'http://127.0.0.1:8092/'
+async function run(){
+  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
+  try {
+    for(const width of [1440,390,320]){
+      const page=await browser.newPage({viewport:{width,height:950},hasTouch:width<600,isMobile:width<600})
+      page.setDefaultTimeout(6000)
+      const errors=[]
+      page.on('pageerror',error=>errors.push(error.message))
+      await page.goto(base+'work/')
+      const cards=page.locator('article:visible')
+      assert.equal(await cards.count(),29)
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      if(process.env.CAPTURE) await page.screenshot({path:'/tmp/gallery'+width+'.png'})
+      for(const [q,tech,category,slug] of [['grocery','MongoDB','Commerce','snapcart'],['vehicle','Leaflet','Mobility','rydex'],['SAP','Groq','AI','graph']]){
+        const url=base+'work/?'+new URLSearchParams({q,tech,category})
+        await page.goto(url)
+        assert.equal(await cards.count(),1)
+        await cards.locator('.case-link').click()
+        assert.equal(new URL(page.url()).pathname,'/work/'+slug+'/')
+        await page.locator('header a').last().click()
+        assert.equal(page.url(),url)
+        assert.equal(await cards.count(),1)
+      }
+      await page.fill('input','no-such-project')
+      assert.equal(await cards.count(),0)
+      await page.click('button')
+      assert.equal(await cards.count(),29)
+      await page.selectOption('#tech','MongoDB')
+      await page.selectOption('#category','Mobility')
+      assert.equal(await cards.count(),1)
+      assert.deepEqual(errors,[])
+      console.log(width,'passed')
+    }
+  } finally {await browser.close()}
+}
+run().catch(error=>{console.error(error);process.exitCode=1})
