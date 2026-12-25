@@ -65,6 +65,26 @@ async function verify() {
       return pixels[0].filter((channel,i)=>Math.abs(channel-pixels[1][i])>2).length
     },[frames[1],frames[3]].map(frame=>frame.toString('base64')))
     assert.ok(changed<100,'Work scene changed on return')
+    await page.emulateMedia({reducedMotion:'no-preference'})
+    for(const width of [1440,390,320]){
+      await page.setViewportSize({width,height:width===320?568:844})
+      await page.goto(url+'home/')
+      await page.waitForSelector('.live')
+      await page.keyboard.press('Tab')
+      assert.equal(await page.evaluate(()=>document.activeElement.className),'skip')
+      await page.keyboard.press('Enter')
+      for(const href of ['#work','/work/snapcart/','/work/rydex/','/work/graph/']){
+        await page.keyboard.press('Tab')
+        const focused=await page.evaluate(()=>{
+          const link=document.activeElement
+          const rect=link.getBoundingClientRect()
+          const visible=rect.top>=document.querySelector('header').offsetHeight &&
+            rect.bottom<=innerHeight && getComputedStyle(link.closest('section').firstElementChild).opacity==='1'
+          return visible && link.getAttribute('href')
+        })
+        assert.equal(focused,href)
+      }
+    }
     await page.addInitScript(()=>{ HTMLCanvasElement.prototype.getContext=()=>null })
     await page.reload()
     assert.ok(await button.isHidden())

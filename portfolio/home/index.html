@@ -1,13 +1,15 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>Vairag Akbari · Home</title><link rel="stylesheet" href="/style.css">
-</head><body class="home">
-<header><a href="/" aria-label="Entrance">VA<span>.</span></a>
+<link rel="icon" href="data:,"><link rel="modulepreload" href="/vendor/three.js">
+<link rel="modulepreload" href="/world.js">
+<title>Vairag Akbari · Home</title><link rel="stylesheet" href="/style.css">
+</head><body class="home"><a class="skip" href="#content">Skip to content</a>
+<header><a href="/" aria-label="VA. Portfolio entrance">VA<span>.</span></a>
 <nav><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a></nav>
 <button hidden>Pause motion</button></header>
 <div class="stage"><canvas aria-hidden="true"></canvas></div>
-<main>
+<main id="content">
 <section id="top"><div class="intro">
 <small>AI Software Engineer · ELUNO</small>
 <h1>Vairag<br>Akbari<span>.</span></h1>
@@ -26,4 +28,7 @@
 <div class="social"><a href="mailto:vairag.techwork@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/vairag-akbari">LinkedIn ↗</a><a href="https://github.com/VairagPatel">GitHub ↗</a></div></div></section>
 </main>
 <div class="caption"><span><b>01</b> / 03</span><span class="hint">↔ &nbsp; Drag to rotate</span></div>
-<script type="module" src="/scene.js"></script></body></html>
+<script>
+  document.body.classList.add('starting')
+  import('/scene.js').catch(()=>document.body.classList.remove('starting'))
+</script></body></html>

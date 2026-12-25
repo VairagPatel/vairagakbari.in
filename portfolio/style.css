@@ -33,7 +33,7 @@ canvas { display:block; width:100%; height:100%; touch-action:pan-y }
 @media(prefers-reduced-motion:no-preference){
  .entry svg { animation:orbit 4s ease-in-out }
  @keyframes orbit { from { transform:translate(-50%,-50%) rotate(-35deg) scale(.75) } }
- .intro,.entry h1 { animation:rise .8s both }
+ .entry h1 { animation:rise .8s both }
  @keyframes rise { from { opacity:0; translate:0 24px } }
 }
 @media(max-width:740px){
@@ -113,3 +113,18 @@ p { max-width:34ch; line-height:1.5; color:#c8cfe0; font-size:clamp(16px,1.4vw,2
  .steps,.bio { grid-template-columns:1fr }
  .bio img { max-width:240px }
 }
+:focus-visible { outline:3px solid white; outline-offset:4px; box-shadow:0 0 0 5px #050912 }
+.skip { position:fixed; top:8px; left:8px; z-index:5; padding:12px; background:#08133a; transform:translateY(-180%) }
+.skip:focus { transform:none }
+.home nav a,.social a,.more { display:inline-flex; align-items:center; min-height:36px }
+.home nav a[aria-current] { padding-bottom:0 }
+section>div:has(:focus-visible) { opacity:1 !important; transform:none !important }
+@media(max-width:740px) {
+ .home nav a,.home button,.social a,.more { min-height:44px }
+ .social,.more { margin-top:6px }
+ .home nav a { min-width:40px; justify-content:center }
+ nav { gap:10px }
+}
+@media(prefers-reduced-motion:reduce){ .pill { transition:none } .pill:hover { transform:none } }
+.home.starting .stage { background-image:none }
+.home header button[hidden] { display:block; visibility:hidden }

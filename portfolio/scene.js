@@ -3,15 +3,27 @@ import { Scene, PerspectiveCamera, WebGLRenderer, TorusKnotGeometry, Mesh, Shade
 
 const canvas = document.querySelector('canvas')
 const context = canvas.getContext('webgl2', {alpha:true, antialias:true})
-if (context) start()
 
-function start() {
+// Keep keyboard focus in the current scene even when scroll animations are active.
+document.querySelector('main').addEventListener('focusin', event => {
+  const section=event.target.closest('section')
+  if(section && event.target.matches(':focus-visible')) section.scrollIntoView({behavior:'instant'})
+})
+
+const yieldTask = () => globalThis.scheduler?.yield?.() ?? new Promise(resolve=>setTimeout(resolve,0))
+if (context) await start()
+else document.body.classList.remove('starting')
+async function start() {
+  await yieldTask()
   const renderer = new WebGLRenderer({canvas, context, alpha:true})
   const scene = new Scene()
   const camera = new PerspectiveCamera(36, 1, .1, 50)
   camera.position.z = 7.4
+  await yieldTask()
   // A fluted tube with studio strip lights reflected in its surface.
-  const geometry = new TorusKnotGeometry(1, .405, 960, 64, 2, 3)
+  const compact = canvas.clientWidth <= 740
+  const geometry = new TorusKnotGeometry(1, .405, compact ? 600 : 960, compact ? 32 : 64, 2, 3)
+  await yieldTask()
   const {position, normal, uv} = geometry.attributes
   for (let i=0; i<position.count; i++) {
     const depth = .012 * Math.cos(uv.getX(i) * 120 * Math.PI * 2)
@@ -45,7 +57,9 @@ function start() {
       }`
   })
   const knot = new Mesh(geometry,material)
+  await yieldTask()
   const worlds=[knot,landscape(),system()]
+  await yieldTask()
   const stars=sky(scene)
   const flyThrough=gates(scene)
   scene.add(...worlds)
@@ -125,11 +139,13 @@ function start() {
     stops=sections.map(section=>section.offsetTop)
     camera.aspect=w/h
     camera.updateProjectionMatrix()
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.6,1800/Math.max(w,h)))
+    renderer.setPixelRatio(Math.min(devicePixelRatio,mobile ? 1.3 : 1.6,1800/Math.max(w,h)))
     renderer.setSize(w,h,false)
     draw()
   }
+  await yieldTask()
   resize()
+  document.body.classList.remove('starting')
   document.body.classList.add('live')
   button.hidden = false
   button.onclick = () => { paused = !paused; update() }
@@ -147,7 +163,10 @@ function start() {
   }
   canvas.onlostpointercapture = () => { startX = null }
   canvas.onpointerleave = () => { target = 0 }
-  new ResizeObserver(resize).observe(canvas)
+  new ResizeObserver(([entry])=>{
+    const {width,height}=entry.contentRect
+    if(Math.floor(width*renderer.getPixelRatio())!==canvas.width || Math.floor(height*renderer.getPixelRatio())!==canvas.height) resize()
+  }).observe(canvas)
   window.addEventListener('scroll',()=>{ if(paused) draw() },{passive:true})
   document.addEventListener('visibilitychange',update)
   canvas.onwebglcontextlost = e => {

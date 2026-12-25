@@ -14,7 +14,7 @@ test('entrance links to a separate home with working anchors', () => {
     assert.ok(home.includes('id="' + id + '"'))
 })
 test('the homepage includes its local 3D module and static fallback', () => {
-  assert.match(read('home/index.html'), /type="module" src="\/scene.js"/)
+  assert.match(read('home/index.html'), /import\('\/scene.js'\)/)
   assert.match(read('scene.js'), /vendor\/three.js/)
   assert.match(read('style.css'), /url\(\/knot.webp\)/)
   assert.ok(fs.statSync('portfolio/knot.webp').size > 10000)
