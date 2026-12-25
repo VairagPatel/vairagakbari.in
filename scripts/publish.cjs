@@ -22,6 +22,10 @@ function publish(dir = '') {
     // Avoid a blocking round trip for the small shared stylesheet.
     let html = fs.readFileSync(from, 'utf8').replace(
       '<link rel="stylesheet" href="/style.css">', () => '<style>'+css+'</style>')
+    if (file === 'life/index.html') {
+      html = html.replace('<link rel="stylesheet" href="life.css">',
+        () => '<style>'+fs.readFileSync(path.join(source,'life/life.css'),'utf8')+'</style>')
+    }
     if (file === 'experience/index.html') {
       const variants = [240,432,480,720,820].map(width =>
         '/.netlify/images?url=/profile.webp&amp;w='+width+'&amp;fm=webp '+width+'w')
