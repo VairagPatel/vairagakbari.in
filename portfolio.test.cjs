@@ -35,7 +35,7 @@ test('featured projects link to case studies and their own repositories', () => 
 })
 test('production sitemap points to published pages with matching canonical URLs', () => {
   const urls = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)]
-  assert.equal(urls.length,8)
+  assert.equal(urls.length,9)
   for(const [,url] of urls){
     const path = new URL(url).pathname.slice(1)
     const page = read(path.endsWith('.html') ? path : path+'index.html')

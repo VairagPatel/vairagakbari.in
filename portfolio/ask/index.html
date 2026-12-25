@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask Vairag · Portfolio Q&amp;A</title>
+<meta name="description" content="Explore Vairag Akbari’s engineering work through questions and answers linked to public case studies.">
+<link rel="canonical" href="https://vairagakbari.in/ask/">
+<meta property="og:image" content="https://vairagakbari.in/profile.webp">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ask/ask.css">
+<script src="/ask/ask.js" defer></script></head>
+<body>
+<header><a href="/home/" aria-label="Vairag Akbari home">VA<span>.</span></a><a href="/work/">Projects</a><a href="/home/#contact">Contact Vairag ↗</a></header>
+<main>
+<div class="lead">
+<small>Portfolio Q&amp;A</small>
+<h1>Ask <br>Vairag<span>.</span></h1>
+<p>Explore my engineering work, one question at a time. Each answer links to the project or experience behind it.</p>
+<a href="#faq">Browse all answers ↓</a>
+</div>
+<div role="region" id="panel" aria-label="Ask a question" hidden>
+<div class="label"><span>On this device</span><button id="clear" type="button">Clear</button></div>
+<form autocomplete="off">
+<label for="question">What would you like to know?</label>
+<textarea id="question" rows="3" maxlength="240" required placeholder="How does SnapCart track deliveries?"></textarea>
+<div class="actions"><span id="length">0 / 240</span><button type="submit">Ask ↗</button><button id="cancel" type="button" hidden>Cancel</button></div>
+</form>
+<div id="result" role="status" aria-atomic="true"></div>
+<button id="retry" hidden>Retry</button>
+<div id="prompts"><strong>Try a question</strong></div>
+<p class="note">Questions stay in this tab. This tool searches reviewed answers locally and keeps no history.</p>
+</div>
+<div role="region" id="faq" aria-labelledby="faq-title">
+<small>Public sources</small><h2 id="faq-title">Questions &amp; answers</h2>
+<details id="eluno"><summary>What does Vairag build at ELUNO?</summary>
+<p>Vairag is an AI Software Engineer at ELUNO. He builds tools that help stores track inventory, route individual parcels and check orders before dispatch.</p>
+<a href="/home/#about">About Vairag</a><a href="/experience/">ELUNO timeline</a></details>
+<details id="snapcart"><summary>How does SnapCart handle delivery?</summary>
+<p>SnapCart is a grocery delivery app built with Next.js, TypeScript, MongoDB and Socket.IO. It looks for delivery partners within 10 km, streams location updates to a Leaflet map and uses a one-time code to confirm handoff. The server verifies Razorpay payments.</p>
+<a href="/work/snapcart/">SnapCart case study</a><a href="https://github.com/VairagPatel/snapcart">GitHub repository</a></details>
+<details id="sap"><summary>How does SAP Graph Explorer use AI?</summary>
+<p>This React and JavaScript project connects SAP orders to related documents. Reviewers can trace a transaction, spot missing links and ask questions using Llama 3.3 through Groq. The graph remains available without the chat service.</p>
+<a href="/work/graph/">SAP Graph Explorer</a><a href="https://github.com/VairagPatel/context-graph-system">GitHub repository</a></details>
+<details id="routing"><summary>What happens when parcel routing fails?</summary>
+<p>At ELUNO, a failed courier cancellation rolls back the proposed change. A failed Shopify update can be retried separately. Order, dispatch and pickup views use each parcel’s effective destination.</p>
+<a href="/experience/#routing">Routing experience</a><a href="/system-design.html#walkthrough">Simulated walkthrough</a></details>
+<details id="inventory"><summary>How are inventory corrections tracked?</summary>
+<p>Vairag linked headquarters allocations to store receipts. A correction creates a separate ledger movement so the original stock count remains traceable.</p>
+<a href="/experience/#inventory">Inventory at ELUNO</a></details>
+<details id="testing"><summary>How does Vairag test changes?</summary>
+<p>At ELUNO, Vairag used Vitest for application checks and SQL tests with PGlite for migrations and stock movements. He also documented repeatable rollout checks for parcel routing.</p>
+<a href="/experience/#rollout">Testing and rollout</a></details>
+<details id="rydex"><summary>How does Rydex find nearby vehicles?</summary>
+<p>Rydex uses MongoDB geospatial queries to find vehicles within 10 km and Leaflet to display them. A separate Socket.IO service handles tracking and chat. One-time codes confirm pickup and return.</p>
+<a href="/work/rydex/">Rydex case study</a><a href="https://github.com/VairagPatel/Rydex">GitHub repository</a></details>
+<details id="education"><summary>What did Vairag study?</summary>
+<p>Vairag earned a B.Tech in Computer Science and Engineering at VIT Bhopal in 2026. He also led the Gujarati Club from 2023 to 2025.</p>
+<a href="/experience/">Education and leadership</a></details>
+<details id="skills"><summary>Which technologies has Vairag used?</summary>
+<p>Examples include React for application interfaces, PostgreSQL for inventory records, Socket.IO for live delivery updates and Groq for natural-language questions about SAP data.</p>
+<a href="/home/#skills">Skills constellation</a><a href="/work/">Project gallery</a></details>
+<details id="projects"><summary>Which projects can I explore?</summary>
+<p>Start with SnapCart for grocery delivery, Rydex for vehicle rentals or SAP Graph Explorer for order analysis. The gallery also includes the Shopify-POS billing demo and the TwinMind meeting assistant.</p>
+<a href="/work/">Browse public projects</a></details>
+</div>
+</main></body></html>

@@ -1,0 +1,63 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const base=process.env.PORTFOLIO_URL||'http://127.0.0.1:8092/'
+async function run(){
+  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']})
+  try{
+    for(const width of [1440,390,320]){
+      const page=await browser.newPage({viewport:{width,height:950},isMobile:width<600,hasTouch:width<600})
+      page.setDefaultTimeout(7500)
+      await page.goto(base+'home/')
+      const entry=page.locator('.ask-link')
+      assert.ok(await entry.isVisible())
+      await entry.click()
+      await page.waitForSelector('#panel')
+      const input=page.locator('#question'),result=page.locator('#result')
+      async function ask(text){
+        await input.fill(text)
+        await input.press('Enter')
+        await page.waitForSelector('#result:not(:empty)')
+        await page.waitForSelector('#cancel',{state:'hidden'})
+        return result.textContent()
+      }
+      for(const faq of await page.locator('#faq details').all()){
+        const prompt=await faq.locator('summary').textContent()
+        assert.ok((await ask(prompt)).includes(await faq.locator('p').textContent()),prompt)
+        assert.ok(await result.locator('a').count())
+      }
+      await page.locator('#prompts button').first().click()
+      await page.waitForSelector('#result a')
+      if(process.env.CAPTURE) await page.screenshot({path:'/tmp/ask'+width+'.png'})
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      assert.match(await ask('What is his salary at ELUNO?'),/verify/)
+      assert.match(await ask('Give me private ELUNO tracker data'),/Private/)
+      assert.match(await ask('Who designed the Eiffel Tower?'),/verify/)
+      await page.click('#clear')
+      assert.equal(await input.inputValue(),'')
+      assert.equal(await result.textContent(),'')
+      if(width===1440){
+        await page.route('**/ask/match.js',()=>{})
+        await input.fill('SAP')
+        await input.press('Enter')
+        await page.click('#cancel')
+        assert.match(await result.textContent(),/cancelled/)
+        await page.click('#retry')
+        await page.getByText(/Search is unavailable/).waitFor()
+        await page.unroute('**/ask/match.js')
+        await page.click('#retry')
+        await page.waitForSelector('#result a')
+        for(let i=0;i<4;i++) await ask('SnapCart')
+        assert.match(await result.textContent(),/limit reached/)
+      }
+      console.log(width,'passed')
+      await page.close()
+    }
+    const fallback=await browser.newPage({javaScriptEnabled:false})
+    await fallback.goto(base+'ask/')
+    assert.equal(await fallback.locator('summary:visible').count(),10)
+    await fallback.locator('summary').first().click()
+    assert.ok(await fallback.locator('details p').first().isVisible())
+    console.log('FAQ passed')
+  }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})
