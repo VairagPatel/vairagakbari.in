@@ -22,3 +22,16 @@ p { max-width:52ch; line-height:1.6; color:#cecec5 }
  .hero { grid-template-columns:100%; padding-block:5vh; gap:32px }
  .hero h1 { font-size:21vw }
 }
+.stage { perspective:1100px; text-align:center; background:radial-gradient(ellipse,#394525,transparent 68%) }
+.tilt,.orb { transform-style:preserve-3d }
+.tilt { width:76%; max-width:58vh; margin:12% auto; aspect-ratio:1; transform:rotateZ(-32deg) rotateY(var(--tilt,0deg)); transition:transform .5s }
+.orb { height:100%; transform:rotateX(32deg) }
+.orb i { position:absolute; inset:0; border:clamp(3px,.55vw,10px) solid #c4fc51; border-radius:50%;
+ transform:rotateY(calc(var(--i)*7.5deg)) rotateX(24deg);
+ border-color:#edffb0 #acf345 #518d38 #bcff55 }
+.stage:not(.paused) .orb { animation:spin 22s linear infinite }
+.stage.paused .orb { animation:spin 22s linear infinite paused }
+.stage:has(button[hidden]) .orb { animation:none }
+@keyframes spin { from { transform:rotateX(32deg) rotateY(0) } to { transform:rotateX(32deg) rotateY(360deg) } }
+button { background:transparent; color:inherit; border:1px solid #777; padding:13px 20px; border-radius:30px; cursor:pointer }
+@media(prefers-reduced-motion:reduce){ .tilt { transition:none } }
