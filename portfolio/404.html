@@ -1,6 +1,42 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page not found · Vairag Akbari</title><link rel="stylesheet" href="/style.css"></head>
-<body class="story"><main><small>404</small><h1>Page not found</h1>
-<a class="pill" href="/home/">Return to portfolio →</a></main></body></html>
+<meta name="robots" content="noindex">
+<title>404 · Page not found · Vairag Akbari</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+body {min-height:100svh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 34%,#192c65,transparent 56%),#050811}
+main {padding:84px 4vw 104px}
+header span {color:#7498ff}
+.scene {display:flex;align-items:center;justify-content:center;font:bold min(26vw,32vh,300px)/1 Arial;letter-spacing:-.06em;padding-right:.06em}
+.scene svg {width:1.14em;overflow:visible;margin:0 .06em 0 .12em}
+h1 {font-size:clamp(36px,5vw,74px);margin:28px 0 16px}
+p {margin:0 auto 28px;font-size:18px}
+nav {display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+nav a {display:inline-flex;align-items:center;min-height:48px}
+@media(prefers-reduced-motion:no-preference){
+ .orbit {transform-origin:100px 100px;animation:turn 7s ease-out both}
+ @keyframes turn {from{transform:rotate(-140deg)}to{transform:rotate(12deg)}}
+}
+</style></head>
+<body><header><a href="/home/" aria-label="Portfolio home">VA<span>.</span></a></header>
+<main>
+<div class="scene" aria-hidden="true">4<svg viewBox="0 0 200 200">
+<defs>
+<radialGradient id="blue" cx=".28" cy=".22" r=".79">
+<stop stop-color="#b1fff7"/><stop offset=".33" stop-color="#5cafff"/><stop offset=".67" stop-color="#3452ea"/><stop offset="1" stop-color="#10143a"/>
+</radialGradient>
+</defs>
+<g fill="#b3dbff"><circle cx="20" cy="40" r="2"/><circle cx="177" cy="21" r="3"/><circle cx="164" cy="171" r="2"/></g>
+<g transform="rotate(-26 100 100)">
+<ellipse cx="100" cy="100" rx="113" ry="25" fill="none" stroke="#8aa9fa" stroke-width="4"/>
+<circle cx="100" cy="100" r="72" fill="url(#blue)"/>
+<path d="M-13 100a113 25 0 0 0 226 0" fill="none" stroke="#a3faf0" stroke-width="5"/>
+<path d="M-7 108a107 26 0 0 0 214 0" fill="none" stroke="#abcfff"/>
+</g>
+<g class="orbit"><circle cx="100" cy="100" r="92" fill="none" stroke="#a9ccff66" stroke-dasharray="2 7"/><circle cx="100" cy="8" r="7" fill="#acfff3"/></g>
+</svg>4</div>
+<h1>Page not found</h1>
+<p>This link may have changed. Explore my portfolio or jump straight to my projects.</p>
+<nav aria-label="Return to the portfolio"><a class="pill" href="/home/">Home →</a><a href="/work/">View projects ↗</a></nav>
+</main></body></html>

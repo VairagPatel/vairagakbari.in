@@ -1,7 +1,7 @@
 // Section order in the HTML is the source of truth, including without WebGL.
 const sections = [...document.querySelectorAll('main section')]
 const menu = document.querySelector('.menu')
-const compactMenu = matchMedia('(max-width: 1020px)')
+const compactMenu = matchMedia('(max-width: 1199px)')
 const nav = menu.querySelector('nav')
 const counter = document.querySelector('.caption b')
 const number = value => String(value).padStart(2,'0')
