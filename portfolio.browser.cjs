@@ -41,11 +41,15 @@ async function verify() {
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
       }
     }
+    const ids=['top','about','experience','work','skills','system-design','life','contact']
+    assert.deepEqual(await page.locator('nav a').evaluateAll(as=>as.map(a=>a.hash.slice(1))),ids)
+    assert.equal(await page.locator('.total').innerText(),'08')
     const frames=[]
-    for(const [index,id] of ['top','work','about','work'].entries()){
+    for(const [index,id] of [...ids,'work'].entries()){
       await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}))
       await page.waitForSelector('nav [aria-current][href="#'+id+'"]')
       await page.waitForTimeout(200)
+      assert.equal(await page.locator('.caption b').innerText(),String(ids.indexOf(id)+1).padStart(2,'0'))
       const shot=await capture()
       if(index>0) assert.ok(!shot.equals(frames[index-1]))
       frames.push(shot)
@@ -64,17 +68,18 @@ async function verify() {
         return ctx.getImageData(0,0,c.width,c.height).data
       }))
       return pixels[0].filter((channel,i)=>Math.abs(channel-pixels[1][i])>2).length
-    },[frames[1],frames[3]].map(frame=>frame.toString('base64')))
+    },[frames[3],frames[8]].map(frame=>frame.toString('base64')))
     assert.ok(changed<100,'Work scene changed on return')
     await page.emulateMedia({reducedMotion:'no-preference'})
     for(const width of [1440,390,320]){
       await page.setViewportSize({width,height:width===320?568:844})
       await page.goto(url+'home/')
       await page.waitForSelector('.live')
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
       await page.keyboard.press('Tab')
       assert.equal(await page.evaluate(()=>document.activeElement.className),'skip')
       await page.keyboard.press('Enter')
-      for(const href of ['#work','/work/snapcart/','/work/rydex/','/work/graph/']){
+      for(const href of ['#work','#experience','/experience/','/work/snapcart/','/work/rydex/','/work/graph/']){
         await page.keyboard.press('Tab')
         const focused=await page.evaluate(()=>{
           const link=document.activeElement

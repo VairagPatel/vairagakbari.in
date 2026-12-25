@@ -17,26 +17,46 @@
 <title>Vairag Akbari · Home</title><link rel="stylesheet" href="/style.css">
 </head><body class="home"><a class="skip" href="#content">Skip to content</a>
 <header><a href="/" aria-label="VA. Portfolio entrance">VA<span>.</span></a>
-<nav><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a></nav>
+<details class="menu" hidden><summary>Menu</summary><nav aria-label="Portfolio sections"></nav></details>
 </header>
 <div class="stage"><canvas aria-hidden="true"></canvas></div>
 <main id="content">
-<section id="top"><div class="intro">
+<section id="top" data-label="Home" data-hue="224" tabindex="-1"><div class="intro">
 <small>AI Software Engineer · ELUNO</small>
 <h1>Vairag<br>Akbari<span>.</span></h1>
 <p>I build the software that tracks inventory, routes parcels and checks orders across ELUNO’s stores.</p>
 <a class="pill" href="#work">Explore work <b>↓</b></a></div></section>
-<section id="work"><div><small>Public projects</small><h2>Selected work<span>.</span></h2>
+<section id="about" data-label="About" data-hue="266" tabindex="-1"><div><small>Bengaluru, India</small><h2>About me<span>.</span></h2>
+<p>As ELUNO’s sole software engineer, I work with store and fulfillment teams to solve problems like correcting a stock count or rerouting a parcel before dispatch.</p>
+<a class="pill" href="#experience">My experience <b>↓</b></a></div></section>
+<section id="experience" data-label="Experience" data-hue="204" tabindex="-1"><div><small>ELUNO · Retail engineering</small>
+<h2>From stock<br>to store<span>.</span></h2>
+<p>I built the tools that follow a shipment from allocation at headquarters to receipt at a store. When the count changes, the ledger keeps the original record.</p>
+<a class="pill" href="/experience/">View experience <b>↗</b></a></div></section>
+<section id="work" data-label="Work" data-hue="178" tabindex="-1"><div><small>Public projects</small><h2>Selected work<span>.</span></h2>
 <div class="projects">
 <a href="/work/snapcart/">SnapCart <em>Grocery delivery</em></a>
 <a href="/work/rydex/">Rydex <em>Vehicle rental and ride booking</em></a>
 <a href="/work/graph/">SAP Graph Explorer <em>Order-to-cash analysis with AI</em></a>
 </div>
 <a class="more" href="https://github.com/VairagPatel?tab=repositories">All repositories ↗</a></div></section>
-<section id="about"><div><small>Bengaluru, India</small><h2>About me<span>.</span></h2>
-<p>As ELUNO’s sole software engineer, I work with store and fulfillment teams to solve problems like correcting a stock count or rerouting a parcel before dispatch.</p>
-<a class="pill" href="/experience/">My experience <b>→</b></a>
-<div class="social"><a href="mailto:vairag.techwork@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/vairag-akbari">LinkedIn ↗</a><a href="https://github.com/VairagPatel">GitHub ↗</a></div></div></section>
+<section id="skills" data-label="Skills" data-hue="151" tabindex="-1"><div><small>Technical skills</small>
+<h2>My toolkit<span>.</span></h2>
+<p>I use TypeScript and Next.js for store tools, PostgreSQL for inventory records and Socket.IO for live delivery updates.</p>
+<a class="pill" href="/work/snapcart/">Inside SnapCart <b>↗</b></a></div></section>
+<section id="system-design" data-label="System design" data-hue="235" tabindex="-1"><div><small>System design</small>
+<h2>One parcel,<br>two systems<span>.</span></h2>
+<p>What happens when a parcel changes destination before dispatch? Follow the update through the order and store tools, including the path it takes when a sync fails.</p>
+<a class="pill" href="/system-design.html">Explore diagrams <b>↗</b></a></div></section>
+<section id="life" data-label="Life" data-hue="338" tabindex="-1"><div><small>Life beyond code</small>
+<h2>On campus<span>.</span></h2>
+<p>At VIT Bhopal, I led the Gujarati Club. More than 100 of us worked together to bring an event to life for over 5,000 people.</p>
+<a class="pill" href="#contact">Get in touch <b>↓</b></a></div></section>
+<section id="contact" data-label="Contact" data-hue="19" tabindex="-1"><div><small>Contact · Bengaluru, India</small>
+<h2>Let’s talk<span>.</span></h2>
+<p>Working on a retail system or an AI product? Tell me about the problem you’re trying to solve.</p>
+<a class="pill" href="mailto:vairag.techwork@gmail.com">Email me <b>↗</b></a>
+<div class="social"><a href="#top">Back to top ↑</a><a href="https://www.linkedin.com/in/vairag-akbari">LinkedIn ↗</a><a href="https://github.com/VairagPatel">GitHub ↗</a></div></div></section>
 </main>
-<div class="caption"><span><b>01</b> / 03</span><span class="hint">Drag to turn</span></div>
+<div class="caption"><span hidden><b></b> / <span class="total"></span></span><span class="hint">Drag to turn</span></div>
 <script src="/start.js"></script></body></html>
