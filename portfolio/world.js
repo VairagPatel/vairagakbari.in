@@ -38,6 +38,7 @@ export function landscape() {
   group.add(grid)
   const cell = new Object3D()
   group.animate = (t,angle) => {
+    group.scale.multiplyScalar(.9)
     group.rotation.set(.49+.07*Math.sin(.6*t),.68+angle+.15*Math.sin(.45*t),-.12,'XYZ')
     let i=0
     for(let x=-10;x<=10;x++) for(let z=-10;z<=10;z++) {
@@ -102,15 +103,15 @@ export function sky(scene) {
   return stars
 }
 
-// Place two short arcs of nested gates along the camera path.
+// Recycle one set of gates between adjacent sections.
 export function gates(scene) {
   const geometry=new TorusGeometry(1,.004,5,128)
-  const loops=Array.from({length:24},(_,i)=>{
+  const loops=Array.from({length:12},(_,i)=>{
     const mesh=new Mesh(geometry,new MeshBasicMaterial({
-      color:i<12?0x46befa:0xffaa78,transparent:true,depthWrite:false
+      color:0x91bbff,transparent:true,depthWrite:false
     }))
-    const j=i%12
-    mesh.position.set(Math.sin(j*.36)*.4,Math.cos(j*.36)*.32,4.1-j*.65-12*Math.floor(i/12))
+    const j=i
+    mesh.position.set(Math.sin(j*.36)*.4,Math.cos(j*.36)*.32,4.1-j*.65)
     mesh.scale.setScalar(1.42+j*.05)
     mesh.rotation.y=.18*Math.sin(j*.52)
     scene.add(mesh)
@@ -118,11 +119,134 @@ export function gates(scene) {
   })
   return (travel,t)=>{
     loops.forEach((mesh,i)=>{
-      const phase=travel-Math.floor(i/12)
+      const phase=travel%1
+      mesh.position.z=4.1-i*.65-12*Math.floor(travel)
       mesh.visible=phase>0 && phase<1
       if(!mesh.visible) return
       mesh.rotation.x=.22*Math.sin(t+i*.32)
       mesh.material.opacity=Math.sin(phase*Math.PI)**4*(i%3===0 ? .68:.29)
     })
   }
+}
+
+// Lightweight chapter illustrations share the same renderer and camera.
+function enamel(rgb) {
+  return surface(`
+    vec3 n=normalize(N), v=normalize(V);
+    float rim=pow(1.-abs(dot(n,v)),2.);
+    float key=max(0.,dot(n,normalize(vec3(-.35,.84,.55))));
+    float glint=pow(max(0.,dot(reflect(-v,n),normalize(vec3(.4,.65,.5)))),12.);
+    vec3 base=vec3(${rgb});
+    gl_FragColor=vec4(base*(.23+.8*key)+rim*(.25+base)+glint*.8,1.);
+  `)
+}
+
+export function particles() {
+  const group=new Group()
+  for(let layer=0;layer<3;layer++){
+    const coords=[]
+    for(let i=0;i<9600;i++){
+      const y=1-2*i/9600
+      const a=i*2.399963
+      const r=(1.58-layer*.24+.17*Math.sin(8*y+3*a))*Math.sqrt(1-y*y)
+      coords.push(r*Math.cos(a),1.68*y,r*Math.sin(a))
+    }
+    const geometry=new BufferGeometry()
+    geometry.setAttribute('position',new Float32BufferAttribute(coords,3))
+    group.add(new Points(geometry,new PointsMaterial({
+      size:.035,color:[0xe3d2ff,0xaa74ff,0x7151ff][layer]
+    })))
+  }
+  group.animate=(t,a)=>{
+    group.rotation.set(.35,a,.45)
+    group.children.forEach((shell,i)=>shell.rotation.y=t*(.13+i*.08)*(i===1?-1:1))
+  }
+  return group
+}
+
+export function layers() {
+  const group=new Group()
+  const tile=new BoxGeometry(2.38,.12,2.38)
+  const material=enamel('.08,.58,1.')
+  for(let i=0;i<9;i++)group.add(new Mesh(tile,material))
+  group.animate=(t,a)=>{
+    group.rotation.set(.43+.08*Math.sin(t),a+t*.16,.06)
+    group.children.forEach((tile,i)=>{
+      tile.position.y=(i-4)*(.29+.035*Math.cos(t))
+      tile.rotation.y=.6+.45*Math.sin(t+i*.4)
+    })
+  }
+  return group
+}
+
+export function orbits() {
+  const group=new Group()
+  const material=enamel('.12,.96,.59')
+  group.add(new Mesh(new SphereGeometry(.65,48,32),material))
+  const band=new TorusGeometry(1.72,.021,8,96)
+  const satellite=new SphereGeometry(.145,20,16)
+  const rings=Array.from({length:5},(_,i)=>{
+    const ring=new Mesh(band,material)
+    ring.rotation.set(.45+i*.56,i*.61,.1)
+    ring.add(new Mesh(satellite,material))
+    group.add(ring)
+    return ring
+  })
+  group.animate=(t,a)=>{
+    group.rotation.set(.4,a+t*.22,.2)
+    rings.forEach((ring,i)=>{
+      const phase=t*(.6+i*.08)+i*1.8
+      ring.children[0].position.set(1.72*Math.cos(phase),1.72*Math.sin(phase),0)
+    })
+  }
+  return group
+}
+
+export function network() {
+  const group=new Group()
+  const node=new SphereGeometry(.125,16,12)
+  const wire=new BoxGeometry(.016,.016,2.12)
+  const material=enamel('.44,.54,1.')
+  const line=new MeshBasicMaterial({color:0x8199ff})
+  for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+    const joint=new Mesh(node,material)
+    joint.position.set(x,y,z)
+    group.add(joint)
+    for(const [axis,value] of [x,y,z].entries()){
+      if(value<0) continue
+      const edge=new Mesh(wire,line)
+      edge.position.copy(joint.position)
+      edge.position.setComponent(axis,0)
+      if(axis===0)edge.rotation.y=Math.PI/2
+      if(axis===1)edge.rotation.x=Math.PI/2
+      group.add(edge)
+    }
+  }
+  const inner=group.clone()
+  inner.scale.setScalar(.51)
+  group.add(inner)
+  group.animate=(t,a)=>{
+    group.rotation.set(.48,a+.65+t*.24,.22)
+    inner.rotation.set(t*.4,t*.35,.48)
+  }
+  return group
+}
+
+export function bloom() {
+  const group=new Group()
+  const material=enamel('1.,.21,.51')
+  const hoop=new TorusGeometry(1.08,.088,12,80)
+  for(let i=0;i<22;i++){
+    const petal=new Mesh(hoop,material)
+    petal.rotation.z=i*Math.PI/11
+    petal.translateX(.79)
+    group.add(petal)
+  }
+  group.animate=(t,a)=>{
+    group.rotation.set(.2,a+.33*Math.sin(t*.54),t*.13)
+    group.children.forEach((petal,i)=>{
+      petal.rotation.set(.82+.32*Math.sin(t+i*Math.PI/11),.5,i*Math.PI/11,'ZXY')
+    })
+  }
+  return group
 }

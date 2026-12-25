@@ -1,4 +1,4 @@
-import {landscape, system, sky, gates} from './world.js'
+import {landscape, system, sky, gates, particles, layers, orbits, network, bloom} from './world.js'
 import { Scene, PerspectiveCamera, WebGLRenderer, TorusKnotGeometry, Mesh, ShaderMaterial } from './vendor/three.js'
 
 const canvas = document.querySelector('canvas')
@@ -58,41 +58,39 @@ async function start() {
   })
   const knot = new Mesh(geometry,material)
   await yieldTask()
-  const worlds=[knot,landscape(),system()]
+  const sections=[...document.querySelectorAll('main section')]
+  const hues=sections.map(section=>Number(section.dataset.hue))
+  const build={top:()=>knot,about:particles,experience:layers,work:landscape,
+    skills:orbits,'system-design':network,life:bloom,contact:system}
+  const worlds=sections.map(section=>build[section.id]())
   await yieldTask()
   const stars=sky(scene)
   const flyThrough=gates(scene)
   scene.add(...worlds)
-  const sections=[...document.querySelectorAll('section')]
-  const links=[...document.querySelectorAll('nav a')]
-  const counter=document.querySelector('.caption b')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let paused = reduced.matches, frame = 0, last = 0
   let time = 0, drag = 0, startX = null, tilt = 0, target = 0
-  let stops=[], mobile=false, active=-1
+  let stops=[], mobile=false, shortScreen=false
   const clamp=x=>Math.max(0,Math.min(1,x))
   const ease=x=>x*x*(3-2*x)
   function draw() {
     const y=window.scrollY
-    const progress=clamp(y/stops[1])+clamp((y-stops[1])/(stops[2]-stops[1]))
-    const index=Math.round(progress)
-    const travel=paused?index:progress
-    if(active!==index){
-      active=index
-      links.forEach((link,i)=>i===index?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'))
-      counter.textContent='0'+(index+1)
-      document.body.style.setProperty('--blue',['#638cff','#54f9e7','#ff9d68'][index])
-    }
+    const progress=stops.slice(1).reduce((sum,stop,i)=>
+      sum+clamp((y-stops[i])/(stop-stops[i])),0)
+    const travel=paused?Math.round(progress):progress
     const wave=Math.sin(travel*Math.PI)
     camera.position.set(wave*.65, wave*.28,7.4-travel*12)
     camera.rotation.z=wave*.115
     stars.rotation.z=time*.006
+    stars.position.z=-travel*10
     flyThrough(travel,time)
     const fraction=travel-Math.floor(travel)
     const mix=ease(fraction)
-    const shift=(travel<1?1-mix:travel===2?1:mix)
+    const start=Math.floor(travel)
+    const shift=start%2 ? mix : 1-mix
     const x=mobile ? .5:.255+.46*shift
-    const hue=travel<1?224-46*mix:travel===2?19:178-159*mix
+    const endHue=hues[start+1]??hues[start]
+    const hue=hues[start]+mix*((endHue-hues[start]+540)%360-180)
     const glow=24-13*Math.abs(wave)
     document.body.style.setProperty('--x',x*100+'%')
     document.body.style.setProperty('--y',mobile?'73%':'50%')
@@ -107,12 +105,12 @@ async function start() {
       world.visible=scale>.001
       if(!world.visible) return
       const height=distance*.65
-      const side=mobile?0:i===1?-.245:.215
-      world.position.set(side*height*camera.aspect,(mobile ? -.23*height:0)+Math.sin(time*.8)*.05,-i*12)
-      const fit=mobile?Math.min(.43,camera.aspect*.96):Math.min(.96,camera.aspect*.55)
-      world.scale.setScalar(fit*scale*(i===0?1:.88))
+      const side=mobile?0:i%2?-.245:.215
+      world.position.set(side*height*camera.aspect,(mobile ? -(shortScreen ? .27 : .235)*height : 0)+Math.sin(time*.8)*.05,-i*12)
+      const fit=mobile ? Math.min(shortScreen ? .32 : .43,camera.aspect*.96) : Math.min(.96,camera.aspect*.55)
+      world.scale.setScalar(fit*scale*(world===knot ? 1 : .88))
       const angle=drag+delta*1.7+tilt
-      if(i===0) knot.rotation.set(.32+.32*Math.sin(time*.46)+tilt,time*.26+angle,-.42+time*.12)
+      if(world===knot) knot.rotation.set(.32+.32*Math.sin(time*.46)+tilt,time*.26+angle,-.42+time*.12)
       else world.animate(time,angle)
     })
     renderer.render(scene,camera)
@@ -134,6 +132,7 @@ async function start() {
   function resize() {
     const {clientWidth:w,clientHeight:h}=canvas
     mobile=w<=740
+    shortScreen=mobile && h<720
     stops=sections.map(section=>section.offsetTop)
     camera.aspect=w/h
     camera.updateProjectionMatrix()
@@ -159,6 +158,10 @@ async function start() {
   }
   canvas.onlostpointercapture = () => { startX = null }
   canvas.onpointerleave = () => { target = 0 }
+  new ResizeObserver(()=>{
+    stops=sections.map(section=>section.offsetTop)
+    if(paused) draw()
+  }).observe(document.querySelector('main'))
   new ResizeObserver(([entry])=>{
     const {width,height}=entry.contentRect
     if(Math.floor(width*renderer.getPixelRatio())!==canvas.width || Math.floor(height*renderer.getPixelRatio())!==canvas.height) resize()

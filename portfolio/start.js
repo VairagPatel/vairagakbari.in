@@ -1,2 +1,62 @@
+// Section order in the HTML is the source of truth, including without WebGL.
+const sections = [...document.querySelectorAll('main section')]
+const menu = document.querySelector('.menu')
+const compactMenu = matchMedia('(max-width: 1020px)')
+const nav = menu.querySelector('nav')
+const counter = document.querySelector('.caption b')
+const number = value => String(value).padStart(2,'0')
+document.querySelector('.total').textContent = number(sections.length)
+counter.parentElement.hidden = false
+const links = sections.map(section => {
+  const link = document.createElement('a')
+  link.href = '#'+section.id
+  link.textContent = section.dataset.label
+  nav.append(link)
+  return link
+})
+function layoutMenu() {
+  menu.open = !compactMenu.matches
+}
+layoutMenu()
+menu.hidden = false
+compactMenu.addEventListener('change',layoutMenu)
+function closeMenu() {
+  if (compactMenu.matches && menu.open) {
+    menu.open = false
+    menu.querySelector('summary').focus({preventScroll:true})
+  }
+}
+document.addEventListener('keydown',event=>{
+  if (event.key === 'Escape') closeMenu()
+})
+document.addEventListener('pointerdown',event=>{
+  if (compactMenu.matches && !menu.contains(event.target)) menu.open=false
+})
+menu.addEventListener('focusout',event=>{
+  if (compactMenu.matches && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open=false
+})
+nav.addEventListener('click',event=>{
+  const link=event.target.closest('a')
+  if (!link || !compactMenu.matches) return
+  menu.open=false
+  document.getElementById(link.hash.slice(1)).focus({preventScroll:true})
+})
+
+let current = -1
+function syncSection() {
+  let next = 0
+  for (let i=1;i<sections.length;i++) {
+    if (scrollY >= (sections[i-1].offsetTop+sections[i].offsetTop)/2) next=i
+  }
+  if (next===current) return
+  current=next
+  links.forEach((link,i)=>i===next?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'))
+  counter.textContent=number(next+1)
+  document.body.style.setProperty('--blue','hsl('+sections[next].dataset.hue+' 92% 74%)')
+}
+addEventListener('scroll',syncSection,{passive:true})
+addEventListener('resize',syncSection)
+addEventListener('pageshow',syncSection)
+syncSection()
 document.body.classList.add('starting')
 import('/scene.js').catch(()=>document.body.classList.remove('starting'))
