@@ -128,3 +128,9 @@ section>div:has(:focus-visible) { opacity:1 !important; transform:none !importan
 @media(prefers-reduced-motion:reduce){ .pill { transition:none } .pill:hover { transform:none } }
 .home.starting .stage { background-image:none }
 .home header button[hidden] { display:block; visibility:hidden }
+/* Leave the lower right clear for Netlify's production badge. */
+.caption { justify-content:flex-start; gap:24px }
+@media(max-width:440px) {
+ .live .caption > span:first-child { display:none }
+ .caption { gap:0; letter-spacing:.06em }
+}
