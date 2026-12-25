@@ -1,7 +1,7 @@
 // Run with playwright-core installed and CHROME_PATH pointing at Chrome.
 const {chromium} = require('playwright-core')
 const assert = require('node:assert/strict')
-const url = 'http://127.0.0.1:8080/'
+const url = process.env.PORTFOLIO_URL || 'http://127.0.0.1:8080/'
 async function verify() {
   const browser = await chromium.launch({executablePath:process.env.CHROME_PATH,
     args:['--enable-unsafe-swiftshader']})
@@ -10,16 +10,17 @@ async function verify() {
     page.setDefaultTimeout(5000)
     await page.goto(url)
     await page.getByText('Enter portfolio').click()
-    const button = page.getByRole('button')
-    await page.getByText('Play motion').waitFor()
+    assert.equal(await page.locator('header button').count(),0)
+    await page.waitForSelector('.live.paused')
     const canvas = page.locator('canvas')
     const capture = () => canvas.screenshot()
     const first = await capture()
     assert.ok(first.equals(await capture()),"paused scene changed")
-    await button.click()
-    await page.getByText('Pause motion').waitFor()
+    await page.emulateMedia({reducedMotion:'no-preference'})
+    await page.waitForSelector('.live:not(.paused)')
     await page.waitForTimeout(400)
-    await button.click()
+    await page.emulateMedia({reducedMotion:'reduce'})
+    await page.waitForSelector('.live.paused')
     const paused = await capture()
     assert.ok(!paused.equals(first))
     assert.ok(paused.equals(await capture()))
@@ -30,9 +31,9 @@ async function verify() {
     await page.mouse.up()
     assert.ok(!paused.equals(await capture()))
     await page.emulateMedia({reducedMotion:'no-preference'})
-    await page.getByText('Pause motion').waitFor()
+    await page.waitForSelector('.live:not(.paused)')
     await page.emulateMedia({reducedMotion:'reduce'})
-    await page.getByText('Play motion').waitFor()
+    await page.waitForSelector('.live.paused')
     for(const width of [320,390,768,1440]){
       await page.setViewportSize({width,height:844})
       for(const route of ['', 'home/']){
@@ -87,7 +88,7 @@ async function verify() {
     }
     await page.addInitScript(()=>{ HTMLCanvasElement.prototype.getContext=()=>null })
     await page.reload()
-    assert.ok(await button.isHidden())
+    await page.waitForSelector('body:not(.starting):not(.live)')
     assert.ok(await page.evaluate(async()=>{
       const img = new Image()
       img.src = '/knot.webp'
