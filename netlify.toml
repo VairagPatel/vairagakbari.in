@@ -14,3 +14,4 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
     Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Security-Policy = "script-src 'self'; object-src 'none'; base-uri 'self'"
