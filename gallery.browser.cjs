@@ -19,6 +19,7 @@ async function run(){
         await page.goto(url)
         assert.equal(await cards.count(),1)
         await cards.locator('.case-link').click()
+        assert.equal(new URL(page.url()).search,new URL(url).search)
         assert.equal(new URL(page.url()).pathname,'/work/'+slug+'/')
         await page.locator('header a').last().click()
         assert.equal(page.url(),url)
