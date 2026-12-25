@@ -60,3 +60,9 @@ test('Netlify output includes styles, portrait variants and unchanged routes', (
     assert.equal(deployed(file),read(file))
   }
 })
+test('About keeps a semantic portrait and links to three sections', () => {
+  const about = read('home/index.html').split('<section id="about"')[1].split('</section>')[0]
+  assert.match(about, /<img class="portrait" src="\/profile.webp" width="928" height="1152" alt="Vairag Akbari/)
+  for (const id of ['experience','work','contact']) assert.ok(about.includes('href="#'+id+'"'))
+  assert.match(read('scene.js'), /import .*portrait.js/)
+})

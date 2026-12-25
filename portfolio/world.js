@@ -141,29 +141,6 @@ function enamel(rgb) {
   `)
 }
 
-export function particles() {
-  const group=new Group()
-  for(let layer=0;layer<3;layer++){
-    const coords=[]
-    for(let i=0;i<9600;i++){
-      const y=1-2*i/9600
-      const a=i*2.399963
-      const r=(1.58-layer*.24+.17*Math.sin(8*y+3*a))*Math.sqrt(1-y*y)
-      coords.push(r*Math.cos(a),1.68*y,r*Math.sin(a))
-    }
-    const geometry=new BufferGeometry()
-    geometry.setAttribute('position',new Float32BufferAttribute(coords,3))
-    group.add(new Points(geometry,new PointsMaterial({
-      size:.035,color:[0xe3d2ff,0xaa74ff,0x7151ff][layer]
-    })))
-  }
-  group.animate=(t,a)=>{
-    group.rotation.set(.35,a,.45)
-    group.children.forEach((shell,i)=>shell.rotation.y=t*(.13+i*.08)*(i===1?-1:1))
-  }
-  return group
-}
-
 export function layers() {
   const group=new Group()
   const tile=new BoxGeometry(2.38,.12,2.38)

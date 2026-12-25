@@ -146,3 +146,23 @@ section>div:has(:focus-visible) { opacity:1 !important; transform:none !importan
  .home .social { margin-top:3px }
  .home .social a { font-size:13px }
 }
+#about { position:relative; justify-content:flex-end }
+#about p { max-width:38ch; margin-bottom:1em }
+.about-links { display:flex; gap:clamp(14px,2vw,30px) }
+.about-links a { display:inline-flex; align-items:center; min-height:44px; color:#d8c0ff }
+.portrait { position:absolute; width:min(39vw,57vh); height:auto; left:25.5%; top:50%; transform:translate(-50%,-50%); border-radius:50%; object-fit:cover }
+.home.live.portrait-ready:not(.paused) .portrait { opacity:0 }
+.home:has(nav [href="#about"][aria-current]):is(.paused,:not(.portrait-ready)) .hint { visibility:hidden }
+@media(max-width:740px) {
+ #about { justify-content:flex-start }
+ #about p { max-width:100%; margin-bottom:.65em }
+ .about-links { font-size:14px; gap:18px }
+ .portrait { left:50%; top:auto; bottom:7svh; width:min(64vw,30svh); transform:translateX(-50%) }
+}
+@media(max-width:740px) and (max-height:719px) {
+ #about { padding-top:72px; padding-bottom:38svh }
+ #about h2 { margin:.18em 0 .3em }
+ #about p { font-size:13px; margin-bottom:.4em }
+ .about-links { font-size:13px; gap:12px }
+ .portrait { width:23svh; bottom:9svh }
+}

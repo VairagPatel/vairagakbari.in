@@ -1,4 +1,5 @@
-import {landscape, system, sky, gates, particles, layers, orbits, network, bloom} from './world.js'
+import {portrait} from './portrait.js'
+import {landscape, system, sky, gates, layers, orbits, network, bloom} from './world.js'
 import { Scene, PerspectiveCamera, WebGLRenderer, TorusKnotGeometry, Mesh, ShaderMaterial } from './vendor/three.js'
 
 const canvas = document.querySelector('canvas')
@@ -60,7 +61,8 @@ async function start() {
   await yieldTask()
   const sections=[...document.querySelectorAll('main section')]
   const hues=sections.map(section=>Number(section.dataset.hue))
-  const build={top:()=>knot,about:particles,experience:layers,work:landscape,
+  const photo=portrait(canvas)
+  const build={top:()=>knot,about:()=>photo,experience:layers,work:landscape,
     skills:orbits,'system-design':network,life:bloom,contact:system}
   const worlds=sections.map(section=>build[section.id]())
   await yieldTask()
@@ -110,7 +112,9 @@ async function start() {
       const fit=mobile ? Math.min(shortScreen ? .32 : .43,camera.aspect*.96) : Math.min(.96,camera.aspect*.55)
       world.scale.setScalar(fit*scale*(world===knot ? 1 : .88))
       const angle=drag+delta*1.7+tilt
-      if(world===knot) knot.rotation.set(.32+.32*Math.sin(time*.46)+tilt,time*.26+angle,-.42+time*.12)
+      if(world===photo) {
+        photo.animate(time,delta,paused)
+      } else if(world===knot) knot.rotation.set(.32+.32*Math.sin(time*.46)+tilt,time*.26+angle,-.42+time*.12)
       else world.animate(time,angle)
     })
     renderer.render(scene,camera)
@@ -151,7 +155,7 @@ async function start() {
   }
   canvas.onpointermove = e => {
     if (startX !== null) {
-      drag += (e.clientX-startX)*.012
+      if (!photo.visible) drag += (e.clientX-startX)*.012
       startX = e.clientX
       if (paused) draw()
     } else if (e.pointerType === 'mouse') target = (e.offsetY/canvas.clientHeight-.5)*.7
