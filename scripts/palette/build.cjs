@@ -1,0 +1,52 @@
+const fs=require('node:fs')
+const path=require('node:path')
+
+// Only index destinations that survived the public build.
+function index(read){
+  const actions=[]
+  const pages=[...read('sitemap.xml').matchAll(/<loc>https:\/\/vairagakbari\.in(.*?)<\/loc>/g)].map(m=>m[1])
+  const add=(label,url,kind,command='',tags='')=>{
+    if(actions.some(a=>a.url===url)) return
+    if(command&&actions.some(a=>a.command===command)) throw Error('Duplicate command '+command)
+    actions.push({label,url,kind,command,tags})
+  }
+  const shortcuts=[
+    ['Projects','/work/','projects'],['Résumé','/resume/','resume'],
+    ['Writing','/writing/','writing'],['Ask Vairag','/ask/','ask'],
+    ['Experience timeline','/experience/','timeline'],['Campus gallery','/life/','gallery'],
+    ['Parcel routing walkthrough','/system-design.html','routing'],
+    ['Portfolio entrance','/','landing']
+  ]
+  for(const [label,url,command] of shortcuts){
+    if(!pages.includes(url)) throw Error('Missing navigation target '+url)
+    add(label,url,'Page',command)
+  }
+  const pdf=read('resume/index.html').match(/href="([^"]+\.pdf)" download/)[1]
+  add('Download résumé PDF','/resume/'+pdf,'Download','pdf')
+  for(const [,id,label] of read('home/index.html').matchAll(/<section id="([^"]+)" data-label="([^"]+)"/g)){
+    add(label,'/home/#'+id,'Section',id==='top'?'home':id)
+  }
+  for(const [,category,stack,repo,card] of read('work/index.html').matchAll(/<article data-category="([^"]+)" data-stack="([^"]*)" data-repo="([^"]+)">([\s\S]*?)<\/article>/g)){
+    const title=card.match(/<h2>(.*?)<\/h2>/)[1]
+    const story=card.match(/class="case-link" href="([^"]+)"/)?.[1]
+    const github=card.match(/href="(https:\/\/github.com\/VairagPatel\/[\w.-]+)"/)[1]
+    add(title,story||github,story?'Case study':'GitHub',story?story.split('/')[2]:'',repo+' '+category+' '+stack)
+  }
+  for(const url of pages.filter(url=>url.startsWith('/writing/')&&url!=='/writing/')){
+    const title=read(url.slice(1)+'index.html').match(/<h1>(.*?)<\/h1>/)[1]
+    add(title.replaceAll('&amp;','&'),url,'Article','',url)
+  }
+  return actions
+}
+function install(output){
+  const read=file=>fs.readFileSync(path.join(output,file),'utf8')
+  const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8')
+  const data=index(read)
+  const template='<style>'+source('palette.css')+'</style>'+source('panel.html')
+  const bundle='const actions='+JSON.stringify(data)+'\nconst template='+JSON.stringify(template)+'\n'+source('client.js')
+  fs.writeFileSync(path.join(output,'commands.js'),bundle)
+  for(const file of fs.readdirSync(output,{recursive:true}).filter(f=>f.endsWith('.html'))){
+    fs.writeFileSync(path.join(output,file),read(file).replace('</body>','<script type="module" src="/commands.js"></script></body>'))
+  }
+}
+module.exports={index,install}

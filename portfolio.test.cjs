@@ -79,3 +79,26 @@ test('experience timeline keeps six public milestones readable without scripts',
   assert.doesNotMatch(page.split('<body')[1],/ELU-\d+|docs\.google\.com|\b[a-f0-9]{7,40}\b/i)
   assert.ok(read('timeline.js').includes('prefers-reduced-motion'))
 })
+test('shared command index follows deployed navigation and public project links',()=>{
+  const readPage=file=>fs.readFileSync('site-output/'+file,'utf8')
+  const actions=require('./scripts/palette/build.cjs').index(readPage)
+  const command=name=>actions.find(item=>item.command===name).url
+  for(const name of ['skills','contact','about','experience']){
+    assert.equal(command(name),'/home/#'+name)
+    assert.ok(readPage('home/index.html').includes('id="'+name+'"'))
+  }
+  assert.equal(command('projects'),'/work/')
+  assert.ok(readPage('home/index.html').includes('href="'+command('projects')+'"'))
+  assert.equal(command('pdf'),'/resume/Vairag-Akbari-Resume.pdf')
+  for(const action of actions){
+    if(action.url.startsWith('https://github.com/VairagPatel/')){
+      assert.ok(readPage('work/index.html').includes('href="'+action.url+'"'))
+    }else{
+      const route=action.url.split('#')[0]
+      assert.ok(route.startsWith('/')&&!route.startsWith('//'))
+      const file='site-output'+route+(route.endsWith('/')?'index.html':'')
+      assert.ok(fs.existsSync(file),file)
+      if(file.endsWith('.html')) assert.ok(fs.readFileSync(file,'utf8').includes('src="/commands.js"'))
+    }
+  }
+})

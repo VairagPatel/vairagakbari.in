@@ -41,4 +41,5 @@ require("./repos.cjs").load().then(repos=>{
   require("./writing.cjs")(output)
   const target=path.join(output,"work/index.html")
   fs.writeFileSync(target,fs.readFileSync(target,"utf8").replace("<!--gallery-->",()=>require("./gallery.cjs")(repos)))
+  require("./palette/build.cjs").install(output)
 })

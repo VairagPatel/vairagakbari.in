@@ -1,0 +1,133 @@
+const host=document.createElement('div')
+if(document.body.matches(".home,.entry")) host.className="center"
+const root=host.attachShadow({mode:'open'})
+root.innerHTML=template
+document.body.append(host)
+const get=selector=>root.querySelector(selector)
+const launch=get('#launch'), dialog=get('dialog'), input=get('input')
+const results=get('#results'), status=get('[role=status]')
+const commands=actions.filter(action=>action.command)
+let terminal=false, items=[], cursor=0, previous
+get('kbd').textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
+
+function select(index){
+  if(!items.length) return
+  results.children[cursor]?.setAttribute('aria-selected','false')
+  cursor=(index+items.length)%items.length
+  const row=results.children[cursor]
+  row.setAttribute('aria-selected','true')
+  input.setAttribute('aria-activedescendant',row.id)
+  row.scrollIntoView({block:'nearest'})
+}
+function render(message=''){
+  const query=normalize(input.value)
+  items=terminal?commands:actions.filter(action=>{
+    const text=normalize([action.label,action.kind,action.tags,action.command].join(' '))
+    return query.split(/\s+/).every(word=>text.includes(word))
+  })
+  if(!terminal&&query) items.sort((a,b)=>Number(b.command===query)-Number(a.command===query))
+  status.textContent=message||(terminal?'Type help or a listed command.':items.length?items.length+' destinations':'No matches. Try “Rydex”, “skills” or “writing”.')
+  input.removeAttribute('aria-activedescendant')
+  results.replaceChildren(...items.map((action,i)=>{
+    const row=document.createElement('div')
+    row.id='choice-'+i
+    row.setAttribute('role','option')
+    const title=document.createElement('span')
+    title.textContent=action.label
+    const tag=document.createElement('small')
+    tag.textContent=terminal?'> '+action.command:action.kind
+    row.append(title,tag)
+    row.onclick=()=>visit(action)
+    return row
+  }))
+  results.scrollTop=0
+  cursor=0
+  if(!terminal) select(0)
+}
+function mode(value){
+  terminal=value
+  dialog.classList.toggle('term',value)
+  get('#search').setAttribute('aria-pressed',!value)
+  get('#terminal').setAttribute('aria-pressed',value)
+  get('label b').textContent=value?'>':'⌕'
+  input.placeholder=value?'Type help to list commands':'Search the portfolio'
+  input.setAttribute('aria-label',value?'Portfolio command':'Search portfolio destinations')
+  input.value=''
+  render()
+  input.focus()
+}
+function open(){
+  if(document.querySelector('dialog[open]')) return
+  previous=document.activeElement
+  dialog.showModal()
+  mode(false)
+}
+function close(){
+  dialog.close()
+  if(previous?.isConnected&&previous!==document.body) previous.focus({preventScroll:true})
+  else launch.focus({preventScroll:true})
+}
+function visit(action){
+  if(!action) return
+  close()
+  if(action.kind==='Download'){
+    const link=document.createElement('a')
+    link.href=action.url
+    link.download=''
+    link.click()
+    return
+  }
+  location.assign(action.url)
+  if(action.kind==='Section'&&location.pathname==='/home/'){
+    const section=document.getElementById(action.url.split('#')[1])
+    section?.focus({preventScroll:true})
+    section?.scrollIntoView()
+  }
+}
+launch.onclick=open
+get('#close').onclick=close
+get('#terminal').onclick=()=>mode(true)
+get('#search').onclick=()=>mode(false)
+dialog.oncancel=e=>{e.preventDefault();close()}
+dialog.onkeydown=e=>{
+  e.stopPropagation()
+  if(e.key==='Escape'){e.preventDefault();close()}
+}
+input.oninput=()=>render()
+input.onkeydown=e=>{
+  if(e.isComposing) return
+  if(['ArrowDown','ArrowUp'].includes(e.key)){
+    e.preventDefault()
+    if(!items.length) return
+    const delta=e.key==='ArrowUp'?-1:1
+    select(terminal&&!input.hasAttribute('aria-activedescendant')?(delta===1?0:-1):cursor+delta)
+    if(terminal) input.value=items[cursor].command
+  }
+  if(e.key!=='Enter') return
+  e.preventDefault()
+  if(!terminal) return visit(items[cursor])
+  const command=input.value.trim().toLowerCase()
+  const action=commands.find(item=>item.command===command)
+  if(action) return visit(action)
+  input.select()
+  render(command==='help'?'Available commands · choose one below.':'Unknown command. Type help or choose a listed command.')
+}
+document.addEventListener('keydown',event=>{
+  if(event.defaultPrevented||event.repeat||event.isComposing||event.shiftKey||event.altKey||
+     !(event.metaKey||event.ctrlKey)||event.key.toLowerCase()!=='k') return
+  const target=event.composedPath()[0]
+  if(target.isContentEditable||target.closest?.('input,textarea,select,[role="textbox"],[role="combobox"]')||
+    document.querySelector('dialog[open]')) return
+  event.preventDefault()
+  open()
+})
+// Shareable views open the panel only. No URL parameter can run a command.
+const view=new URLSearchParams(location.search).get('palette')
+if(view==='search'||view==='terminal'){
+  const clean=new URL(location.href)
+  clean.searchParams.delete('palette')
+  history.replaceState(history.state,'',clean)
+  open()
+  if(view==='terminal') mode(true)
+}
