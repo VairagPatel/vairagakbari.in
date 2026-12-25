@@ -16,6 +16,7 @@ async function run(){
         await page.locator('main>nav').getByText(topic).click()
         assert.equal(await page.locator('.card').count(),1)
         await page.click('.card')
+        await page.waitForLoadState("load")
         await fits()
         if(topic==='Engineering'){
           assert.equal(await page.locator('pre').count(),2)
