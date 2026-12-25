@@ -126,7 +126,7 @@ section>div:first-child:has(:focus-visible) { opacity:1 !important; transform:no
 .menu nav a { white-space:nowrap }
 .home section:focus { outline:none; box-shadow:none }
 .home:not(.live) .caption { background:linear-gradient(transparent,#06070c) }
-@media(max-width:1020px) {
+@media(max-width:1199px) {
  .menu summary { display:flex; align-items:center; gap:14px; min-height:44px; cursor:pointer }
  .menu summary::-webkit-details-marker { display:none }
  .menu summary:after { content:'+'; font-size:24px }
@@ -281,6 +281,36 @@ html:has(#directory[open]) { overflow:hidden }
 
 #skills .star-map:focus-within { opacity:1 !important }
 .ask-link {display:inline-flex;align-items:center;min-height:44px;border:1px solid #9eb8ff88;background:#101935cc;padding:0 15px;border-radius:30px;color:#dae5ff;font-weight:bold}
-@media(min-width:1021px){.ask-link {order:3}}
-@media(max-width:1020px){.ask-link {margin-left:auto;margin-right:20px}}
+@media(min-width:1200px){.ask-link {order:3}}
+
 .about-links {flex-wrap:wrap;row-gap:0} .resume-link {display:inline-flex;align-items:center;min-height:44px;margin-left:12px}
+.nav-search:not([hidden]) {display:flex;align-items:center;gap:7px;min-height:44px;width:clamp(155px,14vw,216px);padding:0 13px;background:#121c30e8;border:1px solid #8094bb;border-radius:24px;color:#e3ecff;cursor:text}
+.nav-search input {font:16px Arial;width:100%;min-width:0;border:0;background:none;color:white;padding:0}
+.nav-search svg,.nav-search kbd {flex:none;pointer-events:none}
+.nav-search kbd {font:12px monospace;background:#ffffff12;border-radius:5px;padding:3px 5px}
+.nav-search input::placeholder {color:#e3ecff;opacity:1}
+.nav-search:focus-within {outline:3px solid white;outline-offset:3px}
+.home header .nav-search input:focus-visible {outline:none;box-shadow:none}
+@media(min-width:1200px){
+ .nav-search {order:2}
+ .home header {padding-inline:4vw}
+ .menu nav {gap:clamp(16px,1.7vw,36px)}
+}
+@media(max-width:1199px){
+ .home header {gap:14px}
+ .nav-search:not([hidden]) {margin-left:auto;width:min(32vw,240px)}
+}
+@media(max-width:600px){
+ .home header {gap:8px;padding-inline:3vw}
+ .nav-search:not([hidden]) {padding:0 9px;gap:5px;width:clamp(98px,30vw,158px)}
+ .nav-search kbd,.nav-search input::-webkit-search-cancel-button {display:none}
+ .ask-link {padding:0 9px;font-size:13px}
+ .menu summary {gap:5px}
+}
+.home .ask-link {white-space:nowrap}
+@media(max-width:355px){
+ .home header {gap:5px}
+ .home .ask-link {padding-inline:6px;font-size:12px}
+ .menu summary {gap:3px}
+}
+.home.deploy-preview .caption {bottom:48px}

@@ -1,0 +1,21 @@
+:root {--feedback:150ms;--page-change:190ms;--settle:cubic-bezier(.22,.7,.3,1)}
+:is(a,button,summary,input,select,textarea,[tabindex]):focus-visible {
+  outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #183e88
+}
+@media(hover:hover) and (pointer:fine){
+  :where(a,button,summary) {transition:color var(--feedback),filter var(--feedback),background-color var(--feedback)}
+  :where(a,button,summary):hover {filter:brightness(1.14);text-underline-offset:.26em}
+  :where(a,button,summary):active {filter:brightness(.87)}
+  .nav-search:hover {border-color:white}
+}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition {navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root) {
+    animation-duration:var(--page-change);animation-timing-function:var(--settle)
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html {scroll-behavior:auto!important}
+  *,*::before,*::after {transition:none!important;animation:none!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none!important}
+}

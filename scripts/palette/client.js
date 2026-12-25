@@ -1,15 +1,32 @@
 const host=document.createElement('div')
 if(document.body.matches(".home,.entry")) host.className="center"
-if(location.hostname.startsWith("deploy-preview-")&&location.hostname.endsWith(".netlify.app")) host.classList.add("preview")
+if(location.hostname.startsWith("deploy-preview-")&&location.hostname.endsWith(".netlify.app")) { host.classList.add("preview"); document.body.classList.add("deploy-preview") }
 const root=host.attachShadow({mode:'open'})
 root.innerHTML=template
 document.body.append(host)
 const get=selector=>root.querySelector(selector)
-const launch=get('#launch'), dialog=get('dialog'), input=get('input')
+const navbar=document.querySelector('#nav-query')
+const launch=navbar||get('#launch'), dialog=get('dialog'), input=get('input')
 const results=get('#results'), status=get('[role=status]')
 const commands=actions.filter(action=>action.command)
 let terminal=false, items=[], cursor=0, previous
-get('kbd').textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'
+const shortcut=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'
+if(navbar){
+  get('#launch').remove()
+  navbar.id='launch'
+  navbar.parentElement.querySelector('kbd').textContent=shortcut
+  navbar.parentElement.hidden=false
+  navbar.oninput=()=>{
+    const query=navbar.value
+    navbar.value=''
+    open()
+    input.value=query
+    render()
+  }
+  navbar.onkeydown=e=>{
+    if(['Enter','ArrowDown'].includes(e.key)){e.preventDefault();open()}
+  }
+}else get('kbd').textContent=shortcut
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
 
 function select(index){
@@ -118,7 +135,7 @@ document.addEventListener('keydown',event=>{
   if(event.defaultPrevented||event.repeat||event.isComposing||event.shiftKey||event.altKey||
      !(event.metaKey||event.ctrlKey)||event.key.toLowerCase()!=='k') return
   const target=event.composedPath()[0]
-  if(target.isContentEditable||target.closest?.('input,textarea,select,[role="textbox"],[role="combobox"]')||
+  if(target.isContentEditable||target!==navbar&&target.closest?.('input,textarea,select,[role="textbox"],[role="combobox"]')||
     document.querySelector('dialog[open]')) return
   event.preventDefault()
   open()

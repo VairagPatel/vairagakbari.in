@@ -46,7 +46,9 @@ function install(output){
   const bundle='const actions='+JSON.stringify(data)+'\nconst template='+JSON.stringify(template)+'\n'+source('client.js')
   fs.writeFileSync(path.join(output,'commands.js'),bundle)
   for(const file of fs.readdirSync(output,{recursive:true}).filter(f=>f.endsWith('.html'))){
-    fs.writeFileSync(path.join(output,file),read(file).replace('</body>','<script type="module" src="/commands.js"></script></body>'))
+    fs.writeFileSync(path.join(output,file),read(file)
+      .replace('</head>','<link rel="stylesheet" href="/motion.css"></head>')
+      .replace('</body>','<script type="module" src="/commands.js"></script></body>'))
   }
 }
 module.exports={index,install}
