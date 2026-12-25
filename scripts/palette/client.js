@@ -1,5 +1,6 @@
 const host=document.createElement('div')
 if(document.body.matches(".home,.entry")) host.className="center"
+if(location.hostname.startsWith("deploy-preview-")&&location.hostname.endsWith(".netlify.app")) host.classList.add("preview")
 const root=host.attachShadow({mode:'open'})
 root.innerHTML=template
 document.body.append(host)

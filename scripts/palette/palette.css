@@ -41,3 +41,4 @@ small {font:13px monospace;color:#bbccde;white-space:nowrap}
 @media(max-height:480px){.hint {display:none}dialog {margin:auto;height:94dvh}label {margin:4px 0}}
 @media print {#launch,dialog[open] {display:none}}
 @media(max-width:850px){#launch,button,[role=option] {-webkit-tap-highlight-color:transparent}}
+:host(.preview) #launch {bottom:max(60px,env(safe-area-inset-bottom))}
