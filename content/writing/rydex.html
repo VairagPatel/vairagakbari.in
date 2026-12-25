@@ -1,0 +1,49 @@
+<section id="radius">
+<h2>Where the circle starts</h2>
+<p>Imagine a rider looking for a scooter. One partner is online 8 km away and has an approved scooter. Another partner has the same model 11 km away. A third is only 2 km away but is offline. Which scooter should appear?</p>
+<p>In Rydex, I start with the rider’s location and draw a 10 km search radius around it. The location I compare against belongs to the partner. That distinction matters when a partner owns several vehicles.</p>
+<figure><svg viewBox="0 0 560 260" role="img" aria-label="The 8 km online partner qualifies. The offline partner at 2 km and the partner at 11 km do not.">
+<g fill="none" stroke="#68e6c4"><circle cx="230" cy="130" r="112" fill="#123038"/><circle cx="230" cy="130" r="56" stroke-dasharray="4 6"/><path d="M230 130L160 74"/></g>
+<g fill="#9bffe4"><circle cx="230" cy="130" r="7"/><circle cx="160" cy="74" r="7"/></g>
+<g fill="#ffb597"><circle cx="230" cy="152" r="6"/><circle cx="353" cy="130" r="6"/></g>
+<g fill="white" font-size="20"><text x="15" y="68">8 km · online</text><text x="246" y="120">Rider</text><text x="241" y="182">2 km · offline</text><text x="369" y="137">11 km · outside</text><text x="20" y="238">10 km radius</text></g></svg>
+<figcaption>Illustrative distances. Only the online partner at 8 km makes the shortlist.</figcaption></figure>
+</section>
+<section id="partners">
+<h2>Find eligible partners</h2>
+<p>The endpoint receives latitude, longitude and the requested vehicle type. The GeoJSON point takes longitude first. I use 10,000 metres for the distance limit and require an approved partner who is online.</p>
+<pre tabindex="0" aria-label="MongoDB partner query"><code>const partners = await User.find({
+  role: "partner",
+  isOnline: true,
+  partnerStatus: "approved",
+  location: {
+    $near: {
+      $geometry: {
+        type: "Point",
+        coordinates: [longitude, latitude]
+      },
+      $maxDistance: 10000
+    }
+  }
+})</code></pre>
+<p>If nobody qualifies, the endpoint returns an empty list immediately. That saves a second database read and gives the interface a valid empty result.</p>
+</section>
+<section id="vehicles">
+<h2>Check the vehicles separately</h2>
+<p>An approved partner can have an inactive scooter or only offer cars. I take the partner IDs from the first query and use them to narrow the second one.</p>
+<pre tabindex="0" aria-label="MongoDB vehicle query"><code>const partnerIds = partners.map(p =&gt; p._id)
+
+const vehicles = await Vehicle.find({
+  owner: { $in: partnerIds },
+  type: vehicleType,
+  status: "approved",
+  isActive: true
+}).lean()</code></pre>
+<p>In the example, the 8 km partner’s scooter appears only if it is active and approved. Switch that scooter off and the rider gets an empty list, even though the partner is still online.</p>
+</section>
+<section id="trade-offs">
+<h2>What the result can promise</h2>
+<p>Keeping the checks separate makes it easy to explain why a vehicle was excluded. The cost is a second read for every nonempty partner list. A partner could also go offline between the two reads.</p>
+<p>The vehicle query checks membership in a set of owners. It does not preserve the distance order from the partner query. A “nearest first” label would promise more than this endpoint delivers.</p>
+<p>If I needed to rank exact pickup points, I’d store a location for each vehicle, sort by that distance and recheck availability at booking. That would also mean keeping those locations current. For this version, the map answers a narrower question. Which active vehicles belong to eligible partners nearby?</p>
+</section>
