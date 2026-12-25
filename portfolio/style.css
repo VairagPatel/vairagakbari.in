@@ -44,7 +44,7 @@ canvas { display:block; width:100%; height:100%; touch-action:pan-y }
 .home nav a[aria-current] { border-bottom:2px solid var(--blue); padding-bottom:6px }
 .stage { inset:0; background:url(/knot.webp) 95% center/min(54vw,86vh) auto no-repeat }
 .home.live .stage { background:radial-gradient(ellipse 47% 65% at var(--x,72%) var(--y,50%),var(--glow,#11204d),transparent) }
-.home main { position:relative; pointer-events:none }
+.home main { position:relative; pointer-events:none; overflow:clip }
 .home main a { pointer-events:auto }
 section { min-height:100svh; display:flex; align-items:center; padding:105px var(--edge); perspective:1000px }
 section>div { width:44%; transform-origin:left center }

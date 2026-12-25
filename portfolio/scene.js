@@ -100,7 +100,7 @@ async function start() {
       const distance=7.4+delta*12
       const scale=ease(clamp(1-Math.abs(delta)*1.55))
       const copy=sections[i].firstElementChild
-      copy.style.transform=paused?'':`rotateY(${delta*24}deg) translateZ(${-Math.abs(delta)*250}px)`
+      copy.style.transform=paused || Math.abs(delta)>=1 ?'':`rotateY(${delta*24}deg) translateZ(${-Math.abs(delta)*250}px)`
       copy.style.opacity=paused?1:clamp(1.4-Math.abs(delta)*2.65)
       world.visible=scale>.001
       if(!world.visible) return

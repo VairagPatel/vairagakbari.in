@@ -75,6 +75,7 @@ async function verify() {
       await page.setViewportSize({width,height:width===320?568:844})
       await page.goto(url+'home/')
       await page.waitForSelector('.live')
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
       await page.keyboard.press('Tab')
       assert.equal(await page.evaluate(()=>document.activeElement.className),'skip')
       await page.keyboard.press('Enter')
