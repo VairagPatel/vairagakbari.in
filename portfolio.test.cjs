@@ -13,21 +13,10 @@ test('entrance links to a separate home with working anchors', () => {
   for (const [,id] of (entry + home).matchAll(/href="[^"]*#([^"]+)"/g))
     assert.ok(home.includes('id="' + id + '"'))
 })
-test('reduced motion starts paused and can be toggled', () => {
-  const button = {hidden:true}
-  const classes = new Set()
-  const stage = {
-    querySelector: () => button, style:{removeProperty(){}},
-    classList:{toggle:(key,on)=>on?classes.add(key):classes.delete(key), contains:key=>classes.has(key)}
-  }
-  require('node:vm').runInNewContext(read('scene.js'), {
-    document:{querySelector:()=>stage},
-    matchMedia:()=>({matches:true,addEventListener(){}})
-  })
-  assert.equal(button.hidden,false)
-  assert.ok(classes.has('paused'))
-  button.onclick()
-  assert.ok(!classes.has('paused'))
-  button.onclick()
-  assert.ok(classes.has('paused'))
+test('the homepage includes its local 3D module and static fallback', () => {
+  assert.match(read('home/index.html'), /type="module" src="\/scene.js"/)
+  assert.match(read('scene.js'), /vendor\/three.js/)
+  assert.match(read('style.css'), /url\(\/knot.webp\)/)
+  assert.ok(fs.statSync('portfolio/knot.webp').size > 10000)
+  assert.ok(fs.existsSync('portfolio/vendor/three.js'))
 })

@@ -2,45 +2,22 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vairag Akbari · Home</title><link rel="stylesheet" href="/style.css">
-</head><body>
-<header><a href="/">VA.</a><nav><a href="#work">Work</a>　<a href="#about">About</a></nav></header>
+</head><body class="home">
+<header><a href="/" aria-label="Entrance">VA<span>.</span></a>
+<nav><a href="#top">Home</a><a href="#work">Work</a><a href="#about">About</a></nav>
+<button hidden>Pause motion</button></header>
 <main>
-<section class="hero"><div><small>Portfolio / 01</small>
-<h1>Vairag<br>Akbari<span>.</span></h1><a class="pill" href="#work">Explore work ↓</a></div>
-<div class="stage">
-<div class="tilt" aria-hidden="true"><div class="orb">
-<i style="--i:0"></i>
-<i style="--i:1"></i>
-<i style="--i:2"></i>
-<i style="--i:3"></i>
-<i style="--i:4"></i>
-<i style="--i:5"></i>
-<i style="--i:6"></i>
-<i style="--i:7"></i>
-<i style="--i:8"></i>
-<i style="--i:9"></i>
-<i style="--i:10"></i>
-<i style="--i:11"></i>
-<i style="--i:12"></i>
-<i style="--i:13"></i>
-<i style="--i:14"></i>
-<i style="--i:15"></i>
-<i style="--i:16"></i>
-<i style="--i:17"></i>
-<i style="--i:18"></i>
-<i style="--i:19"></i>
-<i style="--i:20"></i>
-<i style="--i:21"></i>
-<i style="--i:22"></i>
-<i style="--i:23"></i>
-</div></div>
-<button hidden></button></div>
-<script defer src="/scene.js"></script>
+<section id="top">
+<div class="intro"><small>Full-stack &amp; AI engineer</small>
+<h1>Vairag<br>Akbari<span>.</span></h1>
+<a class="pill" href="#work">Explore work <b>↓</b></a></div>
+<div class="stage"><canvas aria-hidden="true"></canvas></div>
+<div class="caption"><span>01 / 03</span><span class="hint">↔ &nbsp; Drag to rotate</span></div>
 </section>
 <section id="work"><small>02 / Selected work</small><h2>Portfolio in motion</h2>
-<p>This site started with a question. Can a page feel three-dimensional and still work with motion switched off?</p>
-<p>The entrance is a flat poster. Inside, a stack of rings turns in space. Pause it to see how the shape fits together.</p></section>
+<p>Drag the sculpture to turn it, or scroll to see it from a different angle. Pause the animation to study the reflections across its surface.</p>
+<a href="#top">Return to the sculpture ↑</a></section>
 <section id="about"><small>03 / About</small><h2>Hi, I’m Vairag.</h2>
-<p>Welcome to my portfolio. I’m putting together the stories behind my projects here.</p>
+<p>I’m a forward deployed engineer working across full-stack development, AI and operations.</p>
 <a href="/">Back to the entrance ↗</a></section>
-</main></body></html>
+</main><script type="module" src="/scene.js"></script></body></html>

@@ -39,3 +39,9 @@ Use one commit per completed issue in sequence. Link the cumulative PR to main i
 Collect two or three projects with permission to show visuals. For each, request a problem statement, personal responsibilities, implementation choices, one verified outcome and a public demo or repository. Replace draft slots with those stories. Use dedicated /work/<slug>/ pages for longer stories. Confirm the domain before adding canonical URLs. Remove any unused sections before publishing.
 
 Before switching traffic, save the previous Netlify deploy ID. If routes or assets fail after cutover, republish that deploy and revert the configuration change.
+
+## 3D preview checks
+
+The homepage uses a local Three.js 0.188.0 bundle (MIT, license in portfolio/vendor). It exports Scene, PerspectiveCamera, WebGLRenderer, TorusKnotGeometry, Mesh and ShaderMaterial from three, bundled as minified ESM with esbuild. The static WebP is a render of the same mesh. The landing page uses only HTML, SVG and CSS.
+
+With the preview server running, install playwright-core in a temporary directory. Set NODE_PATH to that directory's node_modules and CHROME_PATH to a Chrome executable. Run `node portfolio.browser.cjs` to exercise animation, reduced motion, pause, drag, navigation, viewport widths and the WebGL fallback.
