@@ -6,3 +6,10 @@ test('preview excludes legacy site trees', () => {
   for (const name of ['dist', 'engineering-portfolio-v1'])
     assert.equal(fs.existsSync('portfolio/' + name), false)
 })
+test('entrance links to a separate home with working anchors', () => {
+  const entry = read('index.html'), home = read('home/index.html')
+  assert.match(entry, /href="\/home\/"/)
+  assert.notEqual(entry, home)
+  for (const [,id] of (entry + home).matchAll(/href="[^"]*#([^"]+)"/g))
+    assert.ok(home.includes('id="' + id + '"'))
+})
