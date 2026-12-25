@@ -1,6 +1,7 @@
 # All deploy contexts inherit this static site root.
 [build]
-  publish = "portfolio"
+  command = "node scripts/publish.cjs"
+  publish = "site-output"
 
 [build.processing.html]
   pretty_urls = false

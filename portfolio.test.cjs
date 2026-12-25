@@ -42,3 +42,20 @@ test('production sitemap points to published pages with matching canonical URLs'
     assert.ok(page.includes('property="og:image" content="https://vairagakbari.in/profile.webp"'))
   }
 })
+test('Netlify output includes styles, portrait variants and unchanged routes', () => {
+  require('node:child_process').execFileSync(process.execPath, ['scripts/publish.cjs'])
+  const deployed = file => fs.readFileSync('site-output/'+file, 'utf8')
+  for (const [,url] of read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)) {
+    const path = new URL(url).pathname.slice(1)
+    const html = deployed(path.endsWith('.html') ? path : path+'index.html')
+    assert.ok(html.includes('<style>'))
+    assert.ok(!html.includes('href="/style.css"'))
+  }
+  const bio = deployed('experience/index.html')
+  assert.match(bio, /srcset="[^"]*432w/)
+  assert.match(bio, /src="\/profile.webp"/)
+  assert.match(bio, /fetchpriority="high"/)
+  for(const file of ['_redirects','scene.js','world.js','vendor/three.js','robots.txt','sitemap.xml']){
+    assert.equal(deployed(file),read(file))
+  }
+})

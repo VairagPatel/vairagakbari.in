@@ -63,3 +63,5 @@ coverage/
 # Distribution folder contains pre-publication work
 # It must NEVER be committed or deployed publicly
 distribution/
+
+/site-output/
