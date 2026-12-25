@@ -1,2 +1,7 @@
-/projects.html  /home/#work  302
-/projects/      /home/#work  302
+/index.html          /                  301!
+/projects.html       /home/#work        301
+/projects/           /home/#work        301
+/projects/snapcart/  /work/snapcart/    301
+/projects/rydex/     /work/rydex/       301
+/assets/profile.webp /profile.webp      301
+/*                   /404.html          404

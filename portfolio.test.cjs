@@ -32,3 +32,13 @@ test('featured projects link to case studies and their own repositories', () => 
   assert.ok(read('experience/index.html').includes('mailto:'+require('./config/site.json').contact.email))
   assert.ok(fs.existsSync('portfolio/profile.webp'))
 })
+test('production sitemap points to published pages with matching canonical URLs', () => {
+  const urls = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)]
+  assert.equal(urls.length,7)
+  for(const [,url] of urls){
+    const path = new URL(url).pathname.slice(1)
+    const page = read(path.endsWith('.html') ? path : path+'index.html')
+    assert.ok(page.includes('rel="canonical" href="'+url+'"'))
+    assert.ok(page.includes('property="og:image" content="https://vairagakbari.in/profile.webp"'))
+  }
+})

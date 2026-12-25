@@ -45,3 +45,7 @@ Before switching traffic, save the previous Netlify deploy ID. If routes or asse
 The homepage uses a local Three.js 0.188.0 bundle (MIT, license in portfolio/vendor). Bundle the named imports in scene.js and world.js as minified ESM with esbuild. The fixed canvas follows the three section offsets. The work landscape uses one instanced draw for 441 columns. Reduced motion selects a static composition per section. The static WebP is a render of the same mesh. The landing page uses only HTML, SVG and CSS.
 
 With the preview server running, install playwright-core in a temporary directory. Set NODE_PATH to that directory's node_modules and CHROME_PATH to a Chrome executable. Run `node portfolio.browser.cjs` to exercise animation, reduced motion, pause, drag, navigation, viewport widths and the WebGL fallback.
+
+## Issue #6 release
+
+Netlify serves portfolio/ for the preview and main. The previous production source is 2b709f866d975ac944d6cf8d73a781a6cc809106. If a release check fails, republish the prior successful production deploy for that commit in Netlify, then revert the release on main via a reviewed PR. Confirm the old homepage, projects.html and system-design.html before resuming changes.
