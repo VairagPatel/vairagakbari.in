@@ -15,7 +15,7 @@ async function verify() {
     const canvas = page.locator('canvas')
     const capture = () => canvas.screenshot()
     const first = await capture()
-    assert.deepEqual(await capture(),first)
+    assert.ok(first.equals(await capture()),"paused scene changed")
     await button.click()
     await page.getByText('Pause motion').waitFor()
     await page.waitForTimeout(400)
@@ -40,6 +40,31 @@ async function verify() {
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
       }
     }
+    const frames=[]
+    for(const [index,id] of ['top','work','about','work'].entries()){
+      await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+      await page.waitForSelector('nav [aria-current][href="#'+id+'"]')
+      await page.waitForTimeout(200)
+      const shot=await capture()
+      if(index>0) assert.ok(!shot.equals(frames[index-1]))
+      frames.push(shot)
+    }
+    // Compare decoded pixels, allowing subpixel rasterization differences.
+    const changed = await page.evaluate(async images=>{
+      const pixels = await Promise.all(images.map(async src=>{
+        const img=new Image()
+        img.src='data:image/png;base64,'+src
+        await img.decode()
+        const c=document.createElement('canvas')
+        c.width=img.width
+        c.height=img.height
+        const ctx=c.getContext('2d')
+        ctx.drawImage(img,0,0)
+        return ctx.getImageData(0,0,c.width,c.height).data
+      }))
+      return pixels[0].filter((channel,i)=>Math.abs(channel-pixels[1][i])>2).length
+    },[frames[1],frames[3]].map(frame=>frame.toString('base64')))
+    assert.ok(changed<100,'Work scene changed on return')
     await page.addInitScript(()=>{ HTMLCanvasElement.prototype.getContext=()=>null })
     await page.reload()
     assert.ok(await button.isHidden())
