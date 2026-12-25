@@ -314,3 +314,36 @@ html:has(#directory[open]) { overflow:hidden }
  .menu summary {gap:3px}
 }
 .home.deploy-preview .caption {bottom:48px}
+#contact {--sun:#ffbc8e}
+#contact h2 span,#contact time {color:var(--sun)}
+#contact small {letter-spacing:.07em}
+#contact .mail-row {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#contact .mail {display:inline-flex;align-items:center;min-height:44px;color:var(--sun);font-size:clamp(17px,1.55vw,26px);font-weight:bold;letter-spacing:-.03em;text-decoration:underline;text-underline-offset:6px}
+#copy-email,#manual-email {pointer-events:auto;min-height:44px;font:600 14px Arial;border:1px solid #ffbc8e99;border-radius:24px;padding:0 15px;background:#24191c;color:#ffe1ce}
+#copy-email {cursor:pointer}
+#manual-email {font-size:16px;width:min(100%,320px);user-select:text}
+#copy-status {min-height:22px;font:14px/22px Arial;color:#ffcfaf}
+#contact .social {gap:clamp(12px,1.8vw,26px);margin-top:6px}
+#contact .social a {min-height:44px}
+@media(max-width:950px){
+ #contact>div {width:48%}
+ #contact .mail {font-size:16px}
+ #copy-email {padding:0 9px;font-size:13px}
+ #contact .social {gap:12px;font-size:14px}
+}
+@media(max-width:740px){
+ #contact>div {width:100%}
+ #contact small {font-size:11px;letter-spacing:.02em}
+ #contact .mail-row {gap:6px}
+ #contact .social {margin-top:0}
+}
+@media(max-width:365px){
+ #contact .mail {font-size:15px}
+ #copy-email {font-size:12px;padding-inline:7px}
+ #contact small:before {width:18px;margin-right:6px}
+}
+@media(max-width:740px) and (max-height:680px){
+ #contact {padding-bottom:34svh}
+ #contact p {margin-bottom:0}
+ #contact h2 {margin:8px 0}
+}

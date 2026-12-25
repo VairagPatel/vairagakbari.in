@@ -102,3 +102,16 @@ test('shared command index follows deployed navigation and public project links'
     }
   }
 })
+test('contact routes use public profile destinations and preserve the final section',()=>{
+  const {contact,social}=require('./config/site.json')
+  const home=read('home/index.html')
+  const section=home.split('<section id="contact"')[1].split('</section>')[0]
+  assert.match(read('_redirects'),/^\/contact\/\s+\/home\/#contact\s+301/m)
+  for(const href of ['mailto:'+contact.email,social.github,social.linkedin,'/work/','#top']){
+    assert.ok(section.includes('href="'+href+'"'))
+  }
+  assert.ok(!section.includes(contact.phone))
+  for(const route of ['work/','work/snapcart/','work/rydex/','work/graph/']){
+    assert.ok(read(route+'index.html').includes('href="/contact/"'))
+  }
+})
