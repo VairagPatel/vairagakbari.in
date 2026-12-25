@@ -81,3 +81,35 @@ p { max-width:34ch; line-height:1.5; color:#c8cfe0; font-size:clamp(16px,1.4vw,2
  h2 { font-size:6.4svh }
  p { font-size:14px; line-height:1.35 }
 }
+#top h1 { font-size:min(11vw,17vh); margin-bottom:.19em }
+#work h2,#about h2 { font-size:min(6vw,10vh); margin-bottom:.4em }
+.projects { margin-bottom:24px }
+.projects a { display:block; position:relative; padding:clamp(10px,2vh,24px) 32px clamp(10px,2vh,24px) 0; border-top:1px solid #ffffff40; font-size:clamp(21px,2.3vw,38px); letter-spacing:-.04em }
+.projects a:after { content:'↗'; position:absolute; right:4px; top:30%; color:#54f9e7 }
+.projects a:hover { color:#54f9e7; text-decoration:none }
+.projects em { display:block; color:#bec7de; font:15px Arial; letter-spacing:0; margin-top:5px }
+.more,.social { font-size:15px }
+.social,.actions { display:flex; gap:24px; margin-top:28px; flex-wrap:wrap; align-items:center }
+.story { background:radial-gradient(ellipse at 90% 0,#10343c,transparent 55%),#080b12; min-height:100vh; --blue:#54f9e7 }
+.story main { padding:clamp(110px,16vh,200px) var(--edge) 80px }
+.story h1 { font-size:clamp(44px,8vw,128px); margin:.28em 0 }
+.story h2 { font-size:clamp(25px,2.3vw,40px); letter-spacing:-.04em; margin:.7em 0 .45em }
+.story p { max-width:58ch; font-size:clamp(16px,1.25vw,21px) }
+.story .question { font-size:clamp(21px,2vw,34px); max-width:46ch; margin-bottom:1em }
+.story .tools { color:#54f9e7; font:14px/1.65 monospace }
+.steps,.bio { display:grid; grid-template-columns:repeat(3,1fr); gap:4vw; margin:40px 0 }
+.steps article { border-top:1px solid #ffffff45; padding-top:24px }
+.bio { grid-template-columns:1fr 1.6fr }
+.bio img { width:100%; height:auto; border-radius:16px; max-width:410px }
+@media(max-width:740px){
+ #top h1 { font-size:min(18vw,9vh) }
+ #work h2,#about h2 { font-size:min(12vw,6vh) }
+ .projects a { padding:9px 0; font-size:20px }
+ .projects em { font-size:13px; margin-top:2px }
+ .projects,.social { margin:14px 0 0 }
+ .more { display:inline-block; margin-top:14px }
+ .social { gap:14px }
+ .more,.social { font-size:14px }
+ .steps,.bio { grid-template-columns:1fr }
+ .bio img { max-width:240px }
+}

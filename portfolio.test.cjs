@@ -20,3 +20,15 @@ test('the homepage includes its local 3D module and static fallback', () => {
   assert.ok(fs.statSync('portfolio/knot.webp').size > 10000)
   assert.ok(fs.existsSync('portfolio/vendor/three.js'))
 })
+test('featured projects link to case studies and their own repositories', () => {
+  const home = read('home/index.html')
+  for (const [slug,repo] of Object.entries({snapcart:'snapcart',rydex:'Rydex',graph:'context-graph-system'})) {
+    assert.ok(home.includes('href="/work/'+slug+'/"'))
+    const page = read('work/'+slug+'/index.html')
+    assert.ok(page.includes('href="https://github.com/VairagPatel/'+repo+'"'))
+    assert.ok(page.includes('href="/home/#work"'))
+  }
+  assert.ok(home.includes('href="/experience/"'))
+  assert.ok(read('experience/index.html').includes('mailto:'+require('./config/site.json').contact.email))
+  assert.ok(fs.existsSync('portfolio/profile.webp'))
+})

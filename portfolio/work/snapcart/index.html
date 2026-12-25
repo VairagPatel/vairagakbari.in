@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>SnapCart · Vairag Akbari</title><link rel="stylesheet" href="/style.css"></head>
+<body class="story">
+<header><a href="/home/">VA<span>.</span></a><a href="/home/#work">← Back to work</a></header>
+<main><small>Grocery delivery</small><h1>SnapCart</h1>
+<p class="question">How does a grocery order move from a customer’s cart to a delivery partner’s phone?</p>
+<p class="tools">Next.js · TypeScript · MongoDB · Socket.IO</p>
+<div class="steps">
+<article><small>01</small><h2>Checkout</h2><p>I built separate views for customers, administrators and delivery partners. Customers can pay through Razorpay or choose cash on delivery. The server verifies online payments.</p></article>
+<article><small>02</small><h2>Dispatch</h2><p>An administrator manages stock and orders. When an order is ready, the system looks for delivery partners within 10 km. A partner can accept an assignment and update its status.</p></article>
+<article><small>03</small><h2>Handoff</h2><p>A separate Socket.IO service sends location updates and chat messages. Customers can follow the delivery on a Leaflet map, and a one-time code confirms the handoff.</p></article>
+</div>
+<div class="actions"><a class="pill" href="https://github.com/VairagPatel/snapcart">View on GitHub ↗</a><a href="/work/rydex/">Next · Rydex →</a></div>
+</main></body></html>
