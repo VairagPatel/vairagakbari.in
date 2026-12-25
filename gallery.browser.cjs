@@ -22,6 +22,7 @@ async function run(){
         assert.equal(new URL(page.url()).search,new URL(url).search)
         assert.equal(new URL(page.url()).pathname,'/work/'+slug+'/')
         await page.locator('header a').last().click()
+        await page.waitForSelector("#filters:visible")
         assert.equal(page.url(),url)
         assert.equal(await cards.count(),1)
       }
