@@ -52,11 +52,12 @@ test('Netlify output includes styles, portrait variants and unchanged routes', (
     assert.ok(html.includes('<style>'))
     assert.ok(!html.includes('href="/style.css"'))
   }
+  assert.ok(deployed('sitemap.xml').startsWith(read('sitemap.xml').split('</urlset>')[0]))
   const bio = deployed('experience/index.html')
   assert.match(bio, /srcset="[^"]*432w/)
   assert.match(bio, /src="\/profile.webp"/)
   assert.match(bio, /fetchpriority="high"/)
-  for(const file of ['_redirects','scene.js','world.js','vendor/three.js','robots.txt','sitemap.xml']){
+  for(const file of ['_redirects','scene.js','world.js','vendor/three.js','robots.txt']){
     assert.equal(deployed(file),read(file))
   }
 })

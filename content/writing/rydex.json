@@ -1,0 +1,9 @@
+{
+  "title": "What counts as nearby in Rydex?",
+  "slug": "rydex-nearby-search",
+  "summary": "A rider asks for a vehicle within 10 km. The first query looks for people. Here’s how two MongoDB queries shape what appears on the map.",
+  "topic": "Engineering",
+  "date": "2026-12-25",
+  "status": "approved",
+  "related": {"Rydex case study":"/work/rydex/","Nearby search on GitHub":"https://github.com/VairagPatel/Rydex/blob/1f9264e22ee3a4c7d46549d3f72783e62451935a/rydex/src/app/api/vehicles/near-by/route.ts"}
+}

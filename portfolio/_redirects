@@ -4,4 +4,6 @@
 /projects/snapcart/  /work/snapcart/    301
 /projects/rydex/     /work/rydex/       301
 /assets/profile.webp /profile.webp      301
+/article/Job-To-Be-Done/ /writing/jobs-to-be-done/ 301
+/article/ /writing/ 301
 /*                   /404.html          404
