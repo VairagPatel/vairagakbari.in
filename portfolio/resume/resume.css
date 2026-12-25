@@ -1,0 +1,39 @@
+body {background:radial-gradient(ellipse at 15% 0,#192e57,transparent 54%),#070d18;padding-bottom:5vw}
+header {position:static;max-width:980px;margin:auto;padding:0 20px;gap:22px}
+header a:first-child {margin-right:auto}
+.download {background:#a2f4da;color:#071d21;padding:14px 20px;border-radius:28px;font-weight:bold}
+main {max-width:940px;margin:auto;background:white;color:#172437;padding:clamp(24px,6vw,70px);border-radius:12px;font:17px/1.52 Arial,sans-serif}
+main a {color:#075e72;text-decoration:underline;text-underline-offset:.14em}
+main a:focus-visible {outline-color:#075e72;box-shadow:none}
+.identity,.row {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.identity {align-items:center;border-bottom:3px solid #122840;padding-bottom:22px;gap:16px}
+h1,h2,h3,p {margin:0;color:inherit;max-width:none;font-size:inherit;line-height:inherit}
+h1 {font-size:3.1em;letter-spacing:-.055em;line-height:1.1}
+.role {font-size:1.35em;color:#075e72}
+nav {display:flex;flex-wrap:wrap;gap:2px 16px;max-width:15em;font-size:.92em;justify-content:end}
+nav a:first-child {width:100%;text-align:right}
+h2 {font-size:.87em;letter-spacing:.13em;text-transform:uppercase;color:#075e72;border-bottom:1px solid #a0b5c1;margin:1.7em 0 .65em;padding-bottom:.3em}
+h3 {font-size:1.08em;letter-spacing:-.02em}
+.row span {color:#43566b;font-size:.9em}
+ul {padding-left:1.12em;margin:.4em 0 0}
+li+li,p+p {margin-top:.3em}
+article+article {margin-top:1em}
+@media screen and (max-width:810px){
+ header {gap:12px;font-size:13px;padding:0 4vw}
+ .download {padding:13px 10px}
+ main {font-size:16px;padding:6vw}
+ h1 {font-size:clamp(34px,9vw,50px)}
+ nav {justify-content:start;max-width:100%}
+ nav a:first-child {text-align:left}
+ .row {flex-direction:column}
+}
+@page {size:A4;margin:14mm 16mm}
+@media print {
+ :root,body,main {background:white;color:#152438;margin:0;padding:0}
+ header {display:none}
+ main {font:11.5pt/1.42 Arial,sans-serif;max-width:none}
+ .identity {padding-bottom:11pt}
+ h2 {margin:1.25em 0 .45em;break-after:avoid}
+ article+article {margin-top:.65em}
+ article,li,.row {break-inside:avoid}
+}

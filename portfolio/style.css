@@ -283,3 +283,4 @@ html:has(#directory[open]) { overflow:hidden }
 .ask-link {display:inline-flex;align-items:center;min-height:44px;border:1px solid #9eb8ff88;background:#101935cc;padding:0 15px;border-radius:30px;color:#dae5ff;font-weight:bold}
 @media(min-width:1021px){.ask-link {order:3}}
 @media(max-width:1020px){.ask-link {margin-left:auto;margin-right:20px}}
+.about-links {flex-wrap:wrap;row-gap:0} .resume-link {display:inline-flex;align-items:center;min-height:44px;margin-left:12px}

@@ -79,7 +79,7 @@ async function verify() {
       await page.keyboard.press('Tab')
       assert.equal(await page.evaluate(()=>document.activeElement.className),'skip')
       await page.keyboard.press('Enter')
-      for(const href of ['#work','#experience','#work','#contact','/experience/','/work/snapcart/','/work/rydex/','/work/graph/']){
+      for(const href of ['#work','/resume/','#experience','#work','#contact','/experience/','/resume/','/work/snapcart/','/work/rydex/','/work/graph/']){
         await page.keyboard.press('Tab')
         const focused=await page.evaluate(()=>{
           const link=document.activeElement
