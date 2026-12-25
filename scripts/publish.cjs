@@ -32,4 +32,8 @@ function publish(dir = '') {
     fs.writeFileSync(to, html)
   }
 }
-publish()
+require("./repos.cjs").load().then(repos=>{
+  publish()
+  const target=path.join(output,"work/index.html")
+  fs.writeFileSync(target,fs.readFileSync(target,"utf8").replace("<!--gallery-->",()=>require("./gallery.cjs")(repos)))
+})
