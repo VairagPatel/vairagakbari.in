@@ -133,6 +133,8 @@
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
+<link rel="stylesheet" href="/routing.css">
+<script defer src="/routing.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -159,11 +161,75 @@
     </div>
   </section>
   <nav class="jump" aria-label="Diagrams on this page">
+    <a href="#walkthrough">Walkthrough ↓</a>
     <a href="#hld">High-Level Design <span aria-hidden="true">↓</span></a>
     <a href="#sequence">Sequence Diagram <span aria-hidden="true">↓</span></a>
     <a href="#lld">Low-Level Design <span aria-hidden="true">↓</span></a>
     <a href="#class-diagram">Class Diagram <span aria-hidden="true">↓</span></a>
   </nav>
+
+  <section id="walkthrough" aria-labelledby="walk-title">
+    <div class="route-title"><h2 id="walk-title">Follow a parcel</h2>
+    <p>Simulated order VA-042 · Synthetic parcels only. No live systems. The timing and retry steps illustrate one possible design.</p></div>
+    <div id="player" hidden>
+      <div id="scenarios" role="group" aria-label="Routing scenario"></div>
+      <div class="console">
+        <div class="track">
+          <div id="components" role="group" aria-label="Inspect a component"></div>
+          <div id="inspection" aria-live="polite"></div>
+        </div>
+        <div class="playback">
+          <div aria-live="polite" aria-atomic="true">
+            <div id="position"></div><progress aria-label="Scenario progress"></progress>
+            <h3 id="event"></h3><p id="explain"></p>
+            <dl><div><dt>Parcel A</dt><dd></dd></div><div><dt>Parcel B</dt><dd></dd></div><div><dt>Shopify</dt><dd></dd></div></dl>
+          </div>
+          <div class="controls"><button id="previous">Previous</button><button id="next">Next →</button><button id="reset">Reset</button></div>
+        </div>
+      </div>
+    </div>
+    <details id="transcript" open>
+      <summary>Read all scenarios as text</summary>
+      <article id="normal"><h3>Change destination</h3><ol>
+        <li data-at="0"><b>Request pickup</b> Staff ask to move parcel A from home delivery to North Store. Parcel B stays home throughout.</li>
+        <li data-at="1"><b>Validate the request</b> A is still awaiting dispatch. Its recorded destination matches the original address.</li>
+        <li data-at="2" data-state="North Store|Home|Pending"><b>Save the change</b> After the courier confirms cancellation, record North Store for A. Shopify still shows home delivery.</li>
+        <li data-at="3" data-state="North Store|Home|Synced"><b>Sync Shopify</b> Shopify acknowledges the pickup destination for A.</li>
+        <li data-at="4" data-state="North Store|Home|Synced"><b>Ready for pickup</b> The order view and North Store pickup queue agree on A. Dispatch keeps B on its home route.</li>
+      </ol></article>
+      <article id="split"><h3>Split destinations</h3><ol>
+        <li data-at="0"><b>Choose two stores</b> Both parcels start on home delivery. Staff request North Store for A and South Store for B.</li>
+        <li data-at="1"><b>Check each parcel</b> Both are eligible for pickup and neither has a courier booking. Validate each change independently.</li>
+        <li data-at="2" data-state="North Store|Home|Pending"><b>Route A first</b> Save North Store for A. B still shows home delivery because the change belongs to one parcel.</li>
+        <li data-at="2" data-state="North Store|South Store|Pending"><b>Route B separately</b> Save South Store for B without overwriting A.</li>
+        <li data-at="3" data-state="North Store|South Store|Synced"><b>Send both destinations</b> Shopify acknowledges the two parcel updates.</li>
+        <li data-at="4" data-state="North Store|South Store|Synced"><b>Separate pickup queues</b> North Store sees only A and South Store sees only B. The order still contains both parcels.</li>
+      </ol></article>
+      <article id="reverse"><h3>Reverse a change</h3><ol>
+        <li data-at="0" data-state="North Store|Home|Synced"><b>Undo pickup</b> A is assigned to North Store and B is going home. Staff request a reversal for A.</li>
+        <li data-at="1" data-state="North Store|Home|Synced"><b>Check the history</b> A has not left the store. Its previous destination was home delivery.</li>
+        <li data-at="2" data-state="Home|Home|Pending"><b>Restore the prior route</b> Record home delivery for A. The store removes A from pickup while Shopify still shows North Store.</li>
+        <li data-at="3"><b>Confirm the reversal</b> Shopify accepts home delivery for A. B has not changed.</li>
+        <li data-at="4"><b>Back to delivery</b> Both parcels now appear on the home dispatch list. Neither is waiting for pickup.</li>
+      </ol></article>
+      <article id="retry"><h3>Shopify retry</h3><ol>
+        <li data-at="0"><b>Request a change</b> Staff request North Store for A. Both parcels currently show home delivery.</li>
+        <li data-at="1"><b>Check eligibility</b> A is still awaiting dispatch and has no active courier booking.</li>
+        <li data-at="2" data-state="North Store|Home|Pending"><b>Save pickup locally</b> The order view and pickup queue now show North Store for A. B stays home.</li>
+        <li data-at="3" data-state="North Store|Home|Failed"><b>Shopify is unavailable</b> Shopify still shows home delivery. Keep the confirmed local change and flag the sync for retry.</li>
+        <li data-at="3" data-state="North Store|Home|Synced"><b>Retry only the sync</b> Read the current route and resend it to Shopify. The acknowledgement clears the failure without a second pickup request.</li>
+        <li data-at="4" data-state="North Store|Home|Synced"><b>Views agree again</b> Shopify and North Store show A for pickup. B remains on home delivery.</li>
+      </ol></article>
+      <article id="rollback"><h3>Courier failure</h3><ol>
+        <li data-at="0"><b>Request pickup</b> Staff ask to move A from home delivery to North Store. B stays home.</li>
+        <li data-at="1"><b>Check the booking</b> A has not dispatched but its courier booking must be cancelled first.</li>
+        <li data-at="3"><b>Cancellation fails</b> The courier refuses cancellation. The existing delivery booking remains active.</li>
+        <li data-at="2"><b>Roll back</b> Discard the proposed pickup change. Home delivery remains effective and no Shopify update is needed.</li>
+        <li data-at="4"><b>Keep the original route</b> Both parcels remain on home delivery. North Store gets no pickup request.</li>
+      </ol></article>
+    </details>
+    <p class="related">Related public projects · <a href="https://github.com/VairagPatel/Shopify-POS">Shopify-POS billing demo ↗</a> · <a href="/work/snapcart/">SnapCart delivery tracking ↗</a></p>
+  </section>
 
   <section class="study-section" id="hld" aria-labelledby="hld-title">
     <div class="intro"><h2 id="hld-title">High-Level Design</h2><p>Keep routing at parcel level. An order can contain multiple parcels with different destinations.</p></div>
