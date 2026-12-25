@@ -110,7 +110,7 @@ p { max-width:34ch; line-height:1.5; color:#c8cfe0; font-size:clamp(16px,1.4vw,2
 .skip:focus { transform:none }
 .home nav a,.social a,.more { display:inline-flex; align-items:center; min-height:36px }
 .home nav a[aria-current] { padding-bottom:0 }
-section>div:has(:focus-visible) { opacity:1 !important; transform:none !important }
+section>div:first-child:has(:focus-visible) { opacity:1 !important; transform:none !important }
 @media(max-width:740px) {
  .home nav a,.social a,.more { min-height:44px }
  .social,.more { margin-top:6px }
@@ -219,3 +219,64 @@ section>div:has(:focus-visible) { opacity:1 !important; transform:none !importan
  .entries article { padding-left:20px; scroll-margin-top:105px; min-height:unset }
  .career small { letter-spacing:.06em }
 }
+
+/* Skills and the text-only directory share a single selection. */
+#skills { position:relative; --mint:#6bffc4 }
+#skills button,#directory button { cursor:pointer; font:inherit; background:none; color:inherit; border:none; padding:0; min-height:44px }
+#skills button { pointer-events:auto; touch-action:pan-y pinch-zoom }
+#skills h2 { font-size:clamp(36px,5.3vw,90px); color:white; margin:.35em 0 }
+#skills h2:after { content:'.'; color:var(--mint) }
+#skills .evidence p { min-height:4.5em; margin-bottom:.6em }
+.evidence a,#directory a { color:#7fffd3; font-weight:bold; display:inline-block; line-height:2 }
+.skill-options { display:flex; flex-wrap:wrap; gap:6px; margin:22px 0 14px }
+#skills .skill-options button { font:14px Arial; border:1px solid #ffffff42; padding:0 14px; border-radius:30px }
+#skills .skill-options button[aria-pressed=true] { color:#051a16; background:var(--mint) }
+#skills .browse { display:none; font-weight:bold }
+#skills.interactive .browse { display:inline-block }
+.browse span { color:var(--mint); margin-left:10px }
+#skills .star-map { width:min(47vw,80vh); height:min(42vw,68vh); position:absolute; left:71.5%; top:50%; transform:translate(-50%,-50%); display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,1fr); align-items:center; justify-items:center; transform-origin:center }
+#skills .star-map button { font-size:clamp(14px,1.16vw,19px); position:relative; background:#061614de; border:1px solid #68eabc66; padding:0 .9em; border-radius:24px; box-shadow:0 0 26px #29ffac17; white-space:nowrap }
+#skills .star-map button:before { content:''; display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:#a5ffdd; box-shadow:0 0 10px #00ffa2 }
+#skills .star-map button:nth-child(3) { justify-self:start }
+#skills .star-map button:nth-child(4) { justify-self:end }
+#skills .star-map button[aria-pressed=true],#skills button:hover { border-color:var(--mint); color:var(--mint); background:#12382d; box-shadow:0 0 25px #1cff982b }
+#skills .star-map button[aria-pressed=true]:before { background:white; box-shadow:0 0 12px 3px #00ffa2 }
+#directory { --mint:#6bffc4; border:1px solid #37584e; background:#091319; color:white; width:min(92vw,700px); max-height:88dvh; padding:clamp(16px,3vw,32px); border-radius:22px }
+#directory[open] { display:flex; flex-direction:column }
+#directory::backdrop { background:#020609dd }
+html:has(#directory[open]) { overflow:hidden }
+.dir-heading,.filters { display:flex; justify-content:space-between; align-items:center; gap:10px }
+.dir-heading h2 { margin:0; font-size:clamp(28px,4vw,44px); letter-spacing:-.05em }
+.filters { margin:18px 0 10px; flex-wrap:wrap }
+.filters input,.filters select { font:16px Arial; background:#14252b; color:white; border:1px solid #426259; border-radius:10px; padding:11px; min-width:0 }
+.filters input { flex:1 1 200px }
+.filters input::placeholder { color:#becdc7 }
+#directory output { font-size:14px; color:#b6cfc7 }
+#directory ul { list-style:none; padding:0 6px; overflow:auto; overscroll-behavior:contain; margin-bottom:0 }
+#directory li { border-top:1px solid #28443d; padding:14px 0 }
+#directory li button { font-size:21px; font-weight:bold }
+#directory button:hover { color:var(--mint); text-decoration:underline }
+#directory li span { color:#bdd2cb; font-size:13px; margin-left:14px }
+#directory p { font-size:16px; max-width:none; margin:.25em 0 }
+@media(max-width:1020px){
+ #skills .skill-options button { padding:0 9px; font-size:13px }
+}
+@media(max-width:740px){
+ #skills { padding-bottom:48svh }
+ #skills .star-map { top:auto; bottom:6svh; width:min(90vw,470px); height:40svh; left:50%; transform:translateX(-50%) }
+ #skills .star-map button { font-size:13px; padding:0 10px }
+ #skills h2 { font-size:clamp(32px,6svh,54px); margin:.2em 0 }
+ #skills .skill-options { margin:8px 0 0; gap:4px }
+ #skills .skill-options button { padding:0 8px; font-size:12px }
+ #skills .evidence p { margin-bottom:0; min-height:0 }
+ #skills .browse,.evidence a { font-size:14px }
+}
+@media(max-height:720px) and (max-width:740px){
+ #skills { padding:72px 5vw 42svh }
+ #skills .star-map { bottom:7svh; height:34svh }
+ #skills .evidence p { font-size:13px; line-height:1.35 }
+ #skills .skill-options { margin:0 }
+ #skills .skill-options button { font-size:11px; padding:0 6px; min-height:36px }
+}
+
+#skills .star-map:focus-within { opacity:1 !important }

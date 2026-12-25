@@ -45,10 +45,18 @@
 <a href="/work/graph/">SAP Graph Explorer <em>Order-to-cash analysis with AI</em></a>
 </div>
 <a class="more" href="https://github.com/VairagPatel?tab=repositories">All repositories ↗</a></div></section>
-<section id="skills" data-label="Skills" data-hue="151" tabindex="-1"><div><small>Technical skills</small>
-<h2>My toolkit<span>.</span></h2>
-<p>I use TypeScript and Next.js for store tools, PostgreSQL for inventory records and Socket.IO for live delivery updates.</p>
-<a class="pill" href="/work/snapcart/">Inside SnapCart <b>↗</b></a></div></section>
+<section id="skills" data-label="Skills" data-hue="151" tabindex="-1">
+<div class="skills-panel">
+<div class="evidence" aria-live="polite" aria-atomic="true">
+<small>Technical skills</small><h2>My toolkit</h2>
+<p>I use TypeScript for store tools, PostgreSQL for inventory records and Socket.IO for live delivery updates.</p>
+<a href="/work/snapcart/">SnapCart ↗</a>
+</div>
+<div class="skill-options" role="group" aria-label="Related technologies"></div>
+<button type="button" class="browse" aria-haspopup="dialog">Search all skills <span aria-hidden="true">↗</span></button>
+</div>
+<div class="star-map" role="group" aria-label="Select a technology by category"></div>
+</section>
 <section id="system-design" data-label="System design" data-hue="235" tabindex="-1"><div><small>System design</small>
 <h2>One parcel,<br>two systems<span>.</span></h2>
 <p>What happens when a parcel changes destination before dispatch? Follow the update through the order and store tools, including the path it takes when a sync fails.</p>
@@ -64,4 +72,15 @@
 <div class="social"><a href="#top">Back to top ↑</a><a href="https://www.linkedin.com/in/vairag-akbari">LinkedIn ↗</a><a href="https://github.com/VairagPatel">GitHub ↗</a></div></div></section>
 </main>
 <div class="caption"><span hidden><b></b> / <span class="total"></span></span><span class="hint">Drag to turn</span></div>
+<dialog id="directory" aria-labelledby="directory-title">
+<div class="dir-heading"><h2 id="directory-title">Skills index</h2><button type="button" class="close">Close ×</button></div>
+<div class="filters">
+<input type="search" placeholder="Search skills or projects" aria-label="Search skills or projects">
+<select aria-label="Category"><option value="">All categories</option></select>
+<button type="button" class="reset">Reset</button>
+</div>
+<output aria-live="polite"></output>
+<ul></ul>
+</dialog>
+<script type="module" src="/skills.js"></script>
 <script src="/start.js"></script></body></html>
