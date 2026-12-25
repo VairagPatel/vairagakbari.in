@@ -52,6 +52,9 @@ function syncSection() {
   current=next
   links.forEach((link,i)=>i===next?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'))
   counter.textContent=number(next+1)
+  document.querySelector('.hint').textContent=sections[next].id==='about'
+    ? (matchMedia('(pointer:coarse)').matches ? 'Touch to scatter' : 'Move to scatter')
+    : 'Drag to turn'
   document.body.style.setProperty('--blue','hsl('+sections[next].dataset.hue+' 92% 74%)')
 }
 addEventListener('scroll',syncSection,{passive:true})
