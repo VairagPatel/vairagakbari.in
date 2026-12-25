@@ -66,3 +66,15 @@ test('About keeps a semantic portrait and links to three sections', () => {
   for (const id of ['experience','work','contact']) assert.ok(about.includes('href="#'+id+'"'))
   assert.match(read('scene.js'), /import .*portrait.js/)
 })
+test('experience timeline keeps six public milestones readable without scripts', () => {
+  const page=read('experience/index.html')
+  const milestones=[...page.matchAll(/<article id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)]
+  assert.deepEqual(milestones.map(m=>m[1]),['inventory','stations','routing','quality','rollout','search'])
+  for(const [,id,story] of milestones){
+    assert.match(story,/<time datetime="2026-/,id)
+    assert.match(story,/<h2>/,id)
+  }
+  assert.ok(page.includes('href="/system-design.html"'))
+  assert.doesNotMatch(page.split('<body')[1],/ELU-\d+|docs\.google\.com|\b[a-f0-9]{7,40}\b/i)
+  assert.ok(read('timeline.js').includes('prefers-reduced-motion'))
+})
