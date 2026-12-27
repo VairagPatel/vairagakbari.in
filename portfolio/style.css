@@ -180,7 +180,13 @@ section>div:first-child:has(:focus-visible) { opacity:1 !important; transform:no
 .journey { display:grid; grid-template-columns:42% 1fr; gap:6%; align-items:start; border-top:1px solid #263544 }
 .career aside { position:sticky; top:6vh; padding:4vh 0; display:none }
 .enhanced aside { display:grid; justify-items:center; gap:15px }
-.career:not(.enhanced) .journey { display:block }
+/* Reserve the timeline rail while its deferred module loads. */
+@media(min-width:741px) {
+ .career .entries { grid-column:2 }
+}
+@media(scripting:none) {
+ .career .journey { display:block }
+}
 .assembly { width:min(100%,49vh); aspect-ratio:1; display:grid; place-items:center; background:radial-gradient(#0d4870,transparent 68%); perspective:920px }
 .rack { width:58%; aspect-ratio:1; position:relative; transform-style:preserve-3d; transform:rotateX(63deg) rotateZ(calc(45deg + var(--turn,0deg))) }
 .slab { position:absolute; inset:0; border:2px solid #459de2; background-color:#0b3158e0; background-image:linear-gradient(#8bceff30 1px,transparent 1px),linear-gradient(90deg,#8bceff30 1px,transparent 1px); background-size:12.5% 12.5%; border-radius:5%; transform:translateZ(calc(var(--level)*min(3.4vw,5vh))); box-shadow:inset 0 0 25px #0077ff55 }
