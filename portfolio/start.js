@@ -14,6 +14,12 @@ const links = sections.map(section => {
   nav.append(link)
   return link
 })
+const tours = ['Recruiter tour','Engineering tour'].map(label=>{
+  const link=document.createElement('a')
+  link.textContent=label
+  nav.append(link)
+  return link
+})
 function layoutMenu() {
   menu.open = !compactMenu.matches
 }
@@ -37,7 +43,7 @@ menu.addEventListener('focusout',event=>{
 })
 nav.addEventListener('click',event=>{
   const link=event.target.closest('a')
-  if (!link || !compactMenu.matches) return
+  if (!links.includes(link) || !compactMenu.matches) return
   menu.open=false
   document.getElementById(link.hash.slice(1)).focus({preventScroll:true})
 })
@@ -50,6 +56,9 @@ function syncSection() {
   }
   if (next===current) return
   current=next
+  const origin = '&from='+sections[next].id
+  tours[0].href='/?tour=recruiter'+origin
+  tours[1].href='/?tour=engineering'+origin
   links.forEach((link,i)=>i===next?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'))
   counter.textContent=number(next+1)
   document.querySelector('.hint').textContent=sections[next].id==='about'
