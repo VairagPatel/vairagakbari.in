@@ -47,7 +47,12 @@ function render(message=''){
     const text=normalize([action.label,action.kind,action.tags,action.command].join(' '))
     return query.split(/\s+/).every(word=>text.includes(word))
   })
-  if(!terminal&&query) items.sort((a,b)=>Number(b.command===query)-Number(a.command===query))
+  if(!terminal&&query){
+    const score=action=>action.command===query?3:
+      action.prompts?.some(prompt=>normalize(prompt)===query)?2:
+      normalize(action.label).endsWith(' · '+query)?1:0
+    items.sort((a,b)=>score(b)-score(a))
+  }
   status.textContent=message||(terminal?'Type help or a listed command.':items.length?items.length+' destinations':'No matches. Try “Rydex”, “skills” or “writing”.')
   input.removeAttribute('aria-activedescendant')
   results.replaceChildren(...items.map((action,i)=>{
@@ -98,6 +103,9 @@ function visit(action){
     link.download=''
     link.click()
     return
+  }
+  if(['Scenario','Architecture','Tour','Comparison'].includes(action.kind)){
+    history.replaceState({...history.state,paletteReturn:{command:action.command,terminal}},'')
   }
   location.assign(action.url)
   if(action.kind==='Section'&&location.pathname==='/home/'){
@@ -152,3 +160,18 @@ if(view==='search'||view==='terminal'){
   open()
   if(view==='terminal') mode(true)
 }
+
+// Restore the chosen destination on Back without retaining free-form input.
+window.addEventListener('pageshow',()=>{
+  const saved=history.state?.paletteReturn
+  if(!saved) return
+  const {paletteReturn,...state}=history.state
+  history.replaceState(state,'')
+  const action=commands.find(item=>item.command===saved.command)
+  if(!action) return
+  open()
+  if(saved.terminal) mode(true)
+  input.value=action.command
+  render()
+  input.select()
+})
