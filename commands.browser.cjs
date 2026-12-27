@@ -68,7 +68,7 @@ async function run(){
     }
     const plain=await browser.newPage({javaScriptEnabled:false})
     await plain.goto(base+'home/')
-    await plain.locator('a[href="/work/"]').click()
+    await plain.locator('#work a[href="/work/"]').click()
     assert.equal(plain.url(),base+'work/')
     console.log('Static navigation passed')
   } finally {await browser.close()}

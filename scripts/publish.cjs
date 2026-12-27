@@ -26,6 +26,14 @@ function publish(dir = '') {
       html = html.replace('<link rel="stylesheet" href="life.css">',
         () => '<style>'+fs.readFileSync(path.join(source,'life/life.css'),'utf8')+'</style>')
     }
+    if (file === 'life/index.html' && process.env.NETLIFY === 'true') {
+      // Use the image CDN only on Netlify. Keep the original JPEG for the lightbox.
+      const photo = '/.netlify/images?url=/life/convocation-980.jpg&amp;fm=webp&amp;q=75&amp;w='
+      html = html.replace('convocation-480.jpg 480w, convocation-980.jpg 980w',
+        [360,540,720,980].map(w=>photo+w+' '+w+'w').join(', '))
+        .replace('<img src="convocation-480.jpg"', '<img fetchpriority="high" src="convocation-480.jpg"')
+        .replace('<img src="portrait-320.jpg"', '<img fetchpriority="low" src="portrait-320.jpg"')
+    }
     if (file === 'experience/index.html') {
       const variants = [240,432,480,720,820].map(width =>
         '/.netlify/images?url=/profile.webp&amp;w='+width+'&amp;fm=webp '+width+'w')
