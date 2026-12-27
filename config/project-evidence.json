@@ -1,0 +1,46 @@
+[
+  {
+    "id": "rydex",
+    "name": "Rydex",
+    "reviewed": "2026-12-27",
+    "problem": "Which vehicles are close enough for a rider to consider?",
+    "contribution": "I built the nearby vehicle search and the rider’s map view.",
+    "decision": "The MongoDB query limits results to vehicles within 10 km of the pickup point.",
+    "limitation": "A vehicle just beyond the boundary disappears even if it is easy to reach by road.",
+    "proposal": "Offer a wider radius when the first search returns no vehicles.",
+    "commit": "1f9264e22ee3a4c7d46549d3f72783e62451935a",
+    "sources": [
+      {"label":"Distance filter","file":"rydex/src/app/api/vehicles/near-by/route.ts","lines":[21,28]}
+    ]
+  },
+  {
+    "id": "snapcart",
+    "name": "SnapCart",
+    "reviewed": "2026-12-27",
+    "problem": "How can an order keep its payment state while a courier moves?",
+    "contribution": "I separated checkout from live delivery tracking.",
+    "decision": "Checkout creates an unpaid order and saves its Razorpay order ID. Location updates write to a user record separately.",
+    "limitation": "A location update alone cannot tell a customer whether payment cleared or the order arrived.",
+    "proposal": "Show when the last location arrived so a disconnected rider’s marker is easy to spot.",
+    "commit": "187ff6ca4c80bdbc9d065d46e50bcd1f63bd0eac",
+    "sources": [
+      {"label":"Order creation","file":"snapcart/src/app/api/user/payment/route.ts","lines":[33,56]},
+      {"label":"Location update","file":"snapcart/src/app/api/socket/update-location/route.ts","lines":[8,16]}
+    ]
+  },
+  {
+    "id": "graph",
+    "name": "SAP Graph Explorer",
+    "reviewed": "2026-12-27",
+    "problem": "How can a reviewer check whether a delivery has a matching bill?",
+    "contribution": "I built a document tracer and a separate anomaly view for an engineering assignment.",
+    "decision": "The anomaly query counts deliveries without matching billing items. The tracer starts from a billing document and links back to delivery records.",
+    "limitation": "A missing match in the loaded data cannot establish why a bill is absent.",
+    "proposal": "Let reviewers compare a complete example with a missing bill side by side.",
+    "commit": "8cf0f869678e587e8d3c2674d9ff4e23f06b89eb",
+    "sources": [
+      {"label":"Missing bills","file":"src/App.jsx","lines":[129,140]},
+      {"label":"Document trace","file":"src/App.jsx","lines":[224,239]}
+    ]
+  }
+]
