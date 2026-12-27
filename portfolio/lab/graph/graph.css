@@ -73,3 +73,11 @@ td button[aria-pressed=true] {border-color:var(--mint);color:var(--mint)}
  td,th {padding:4px 1px}
  td button {font:12px monospace;padding:3px}
 }
+/* Reserve the interactive area during module loading. The text example remains
+   readable if a script fails and uses its natural height without scripting. */
+@media (scripting:enabled){
+ #example {min-height:740px}
+}
+@media (scripting:enabled) and (max-width:800px){
+ #example {min-height:1100px}
+}

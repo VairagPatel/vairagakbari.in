@@ -68,6 +68,7 @@ function update(){
   render()
 }
 function restore(){
+  prior='complete'
   const params=new URLSearchParams(location.search)
   scenario.value=cases.includes(params.get('case'))?params.get('case'):'complete'
   question.value=questions.includes(params.get('ask'))?params.get('ask'):'paid'
