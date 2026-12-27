@@ -54,3 +54,5 @@ input {accent-color:var(--mint);width:19px;height:19px;margin:0;cursor:pointer}
 .lab header>a:nth-child(2) {margin-left:auto}
 .lab .nav-search:not([hidden]) {order:3;margin:0;width:clamp(106px,21vw,188px)}
 @media(max-width:740px){.lab .nav-search kbd {display:none}}
+.lab nav {display:flex;gap:0 24px;flex-wrap:wrap}
+.lab nav a:not([aria-current]) {border-color:transparent}

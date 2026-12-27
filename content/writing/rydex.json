@@ -5,5 +5,5 @@
   "topic": "Engineering",
   "date": "2026-12-25",
   "status": "approved",
-  "related": {"Rydex case study":"/work/rydex/","Nearby search on GitHub":"https://github.com/VairagPatel/Rydex/blob/1f9264e22ee3a4c7d46549d3f72783e62451935a/rydex/src/app/api/vehicles/near-by/route.ts"}
+  "related": {"Try the radius map":"/lab/rydex/","Rydex case study":"/work/rydex/","Nearby search on GitHub":"https://github.com/VairagPatel/Rydex/blob/1f9264e22ee3a4c7d46549d3f72783e62451935a/rydex/src/app/api/vehicles/near-by/route.ts"}
 }

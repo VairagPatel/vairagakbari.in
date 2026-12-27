@@ -37,6 +37,7 @@ function index(read){
     const title=read(url.slice(1)+'index.html').match(/<h1>(.*?)<\/h1>/)[1]
     add(title.replaceAll('&amp;','&'),url,'Article','',url)
   }
+  if(pages.includes('/lab/rydex/')) add('Rydex radius playground','/lab/rydex/','Lab','radius','nearby search map')
   return actions
 }
 function install(output){

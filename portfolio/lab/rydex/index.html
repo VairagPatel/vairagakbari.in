@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232c46de'/%3E%3Ctext x='9' y='43' fill='white' font-family='Georgia' font-size='36'%3Eva%3C/text%3E%3C/svg%3E">
+<title>Rydex radius playground · Vairag Akbari</title>
+<meta name="description" content="Move the pickup and test Rydex’s 10 km partner search on a fictional map. Compare distance, online status and scooter availability.">
+<link rel="canonical" href="https://vairagakbari.in/lab/rydex/">
+<meta property="og:image" content="https://vairagakbari.in/profile.webp">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab/lab.css"><link rel="stylesheet" href="map.css">
+<script type="module" src="play.js"></script>
+</head><body class="lab">
+<header><a href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/lab/">← Lab</a>
+<label class="nav-search" hidden><input id="nav-query" type="search" placeholder="Search" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" autocomplete="off"><kbd></kbd></label></header>
+<main>
+<small>Engineering Lab &nbsp; / &nbsp; 02 &nbsp; / &nbsp; Rydex</small>
+<h1>What counts as nearby<span>?</span></h1>
+<p class="lead">Move the pickup to see which scooters qualify. The closest partner might be offline.</p>
+<div class="bench">
+<div class="city">
+<svg viewBox="0 0 500 400" aria-hidden="true" id="city">
+<defs>
+<pattern id="grid" width="92" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
+<rect width="92" height="72" fill="#101e2a"/>
+<path d="M0 0H92V72H0Z M30 0V72 M30 42H92" fill="none" stroke="#283e50" stroke-width="2"/>
+<path d="M5 5h20v61H5z M35 5h51v32H35z M35 47h20v19H35z" fill="#192e3c"/>
+</pattern>
+<radialGradient id="coverage"><stop stop-color="#50fcd3" stop-opacity=".02"/><stop offset="1" stop-color="#50fcd3" stop-opacity=".19"/></radialGradient>
+<g id="scooter" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="-8" cy="4" r="3"/><circle cx="8" cy="4" r="3"/><path d="M-11 0h6l3 4h6l2-12H2M6-5l3 9M-5 0l-2-4h-3"/></g>
+</defs>
+<rect width="500" height="400" fill="url(#grid)"/>
+<path d="M-20 80Q62 136 77 226T249 311Q370 285 384 195T530 104" fill="none" stroke="#0b3b5b" stroke-width="25"/>
+<path d="M-10 290L195 186Q263 155 301 95L376 -10M79 -15L224 260L342 410M339 410L311 318L524 208" stroke="#3b5263" stroke-width="6" fill="none"/>
+<g fill="#abc6d9" font-size="11" letter-spacing="2" text-anchor="middle"><text x="94" y="52">WEST END</text><text x="408" y="67">EAST BANK</text><text x="141" y="343">SOUTHSIDE</text></g>
+<circle id="ring" cx="250" cy="200" r="120" fill="url(#coverage)" stroke="#72ffda" stroke-width="2" stroke-dasharray="7 4"/>
+<path id="measure" d="M250 200L382 200" stroke="#ffe1b9" stroke-width="2" stroke-dasharray="2 5"/>
+<g id="spots">
+<g transform="translate(173.2 142.4)" class="eligible"><circle r="17"/><use href="#scooter"/><text x="-26" y="6">A</text></g>
+<g transform="translate(382 200)"><circle r="17"/><use href="#scooter"/><text x="27" y="6">B</text></g>
+<g transform="translate(250 224)" class="offline"><circle r="17"/><use href="#scooter"/><text x="28" y="6">C</text></g>
+</g>
+<g id="reading" transform="translate(382 149)">
+<rect x="-63" y="-17" width="126" height="34" rx="10" fill="#0a1721" stroke="currentColor"/>
+<text id="distance" y="6" fill="currentColor" font-size="17" font-weight="bold" text-anchor="middle">B · 11 km</text>
+</g>
+<g id="pin" transform="translate(250 200)"><path d="M0 0 Q-18 -19 -18 -29 A18 18 0 1 1 18 -29 Q18 -19 0 0" fill="#ffc075" stroke="#241629" stroke-width="2"/><circle cy="-29" r="7" fill="#281c28"/></g>
+</svg>
+<div class="legend"><span>● Pickup</span><span>● Match</span><span>○ Outside</span><span>◌ Offline</span></div>
+</div>
+<div class="controls">
+<div id="settings" hidden>
+<div class="row"><span>Search radius</span><button id="reset" type="button">↺ Reset</button></div>
+<div id="radii" role="group" aria-label="Search radius"><button data-km="5">5 km</button><button data-km="10">10 km</button><button data-km="15">15 km</button></div>
+<fieldset><legend>B’s 10 km cutoff</legend><div id="places">
+<button data-x="9">Outside</button><button data-x="10">On edge</button><button data-x="11">Inside</button>
+</div></fieldset>
+<p class="hint-map">Tap the map or drag the pin. Presets use 10 km and move the rider in 100 m steps.</p>
+</div>
+<div role="status" aria-atomic="true" class="summary"><h2 id="count">1 scooter available</h2><p id="why">B is 1 km beyond the cutoff. C is offline.</p></div>
+<ol id="matches" aria-label="Partner distances, nearest first">
+<li>C · Park <b>2 km</b> Offline</li><li>A · West <b>8 km</b> Match</li><li>B · East <b>11 km</b> Outside</li>
+</ol><div id="sharing" hidden><button id="share">Copy scenario link</button><span role="status" id="feedback"></span></div>
+</div></div>
+<div class="notes"><div><h3>Why the partner comes first</h3>
+<p>Rydex looks for online, approved partners within 10 km, then checks their vehicles for type, approval and active status. Here each fictional partner owns one approved, active scooter. The 5 and 15 km settings are experiments.</p>
+<p>This map measures straight lines on a flat grid and includes the boundary. MongoDB uses spherical distance for GeoJSON points. Neither distance tells you how long a ride takes across the river.</p></div>
+<div><h3>Explore the source</h3>
+<a href="https://github.com/VairagPatel/Rydex/blob/1f9264e22ee3a4c7d46549d3f72783e62451935a/rydex/src/app/api/vehicles/near-by/route.ts#L17-L46">Partner and vehicle queries ↗</a>
+<a href="/writing/rydex-nearby-search/">Read my engineering note →</a>
+<a href="/work/rydex/">Rydex case study →</a></div></div>
+</main></body></html>
