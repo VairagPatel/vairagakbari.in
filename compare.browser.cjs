@@ -21,6 +21,11 @@ async function checkPage(browser,width){
     const headings=await rows.evaluateAll(list=>list.map(row=>Array.from(row.querySelectorAll('h3'),h=>h.textContent.trim())))
     for(const titles of headings) assert.deepEqual(titles,[names[left],names[right]])
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+'px overflow')
+    const stacked=await rows.evaluateAll(list=>list.every(row=>{
+      const [first,second]=Array.from(row.querySelectorAll('h3'),h=>h.getBoundingClientRect())
+      return second.top>first.bottom
+    }))
+    assert.equal(stacked,width<=760)
     const query=new URL(page.url()).searchParams
     assert.equal(query.get('left'),left)
     assert.equal(query.get('right'),right)
