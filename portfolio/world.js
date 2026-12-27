@@ -37,14 +37,20 @@ export function landscape() {
   `), 21*21)
   group.add(grid)
   const cell = new Object3D()
-  group.animate = (t,angle) => {
+  group.animate = (t,angle,fit,mode) => {
     group.scale.multiplyScalar(.9)
+    const blend=mode?.blend(t) || 0
+    cell.rotation.set(0,0,0)
     group.rotation.set(.49+.07*Math.sin(.6*t),.68+angle+.15*Math.sin(.45*t),-.12,'XYZ')
+    group.rotation.x*=1-blend
+    group.rotation.y*=1-blend
+    group.rotation.z*=1-blend
     let i=0
     for(let x=-10;x<=10;x++) for(let z=-10;z<=10;z++) {
       const h=.34+.85*(1+Math.sin(x*.4+t)*Math.cos(z*.33-t*.65))+.22*Math.cos(z*.6+x*.3+t)
       cell.position.set(x*.155,h/2-.84,z*.155)
-      cell.scale.y=h
+      cell.scale.set(1,h,1)
+      if(blend) mode.place(group,cell,i,t,angle,blend)
       cell.updateMatrix()
       grid.setMatrixAt(i++,cell.matrix)
     }

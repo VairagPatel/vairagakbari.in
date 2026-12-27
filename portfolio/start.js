@@ -63,3 +63,23 @@ addEventListener('pageshow',syncSection)
 syncSection()
 document.body.classList.add('starting')
 import('/scene.js').catch(()=>document.body.classList.remove('starting'))
+
+const work=document.querySelector('#work')
+const explore=document.querySelector('#explore')
+explore.hidden=false
+async function openArchitecture(id) {
+  if(explore.disabled || work.architecture) return
+  explore.disabled=true
+  try {
+    const module=await import('/architecture.js')
+    await module.open(work,explore,id)
+  } catch {
+    explore.textContent='Retry architecture ↻'
+  } finally { explore.disabled=false }
+}
+explore.onclick=()=>openArchitecture('snapcart')
+const project=new URLSearchParams(location.search).get('architecture')
+if(project && location.hash==='#work') {
+  work.scrollIntoView({behavior:'instant'})
+  openArchitecture(project)
+}

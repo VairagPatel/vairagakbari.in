@@ -64,6 +64,7 @@ async function start() {
   const photo=portrait(canvas)
   const build={top:()=>knot,about:()=>photo,experience:layers,work:landscape,
     skills:constellation,'system-design':network,life:bloom,contact:system}
+  const workSection=document.querySelector("#work")
   const worlds=sections.map(section=>build[section.id]())
   await yieldTask()
   const stars=sky(scene)
@@ -116,9 +117,10 @@ async function start() {
       if(world===photo) {
         photo.animate(time,delta,paused)
       } else if(world===knot) knot.rotation.set(.32+.32*Math.sin(time*.46)+tilt,time*.26+angle,-.42+time*.12)
-      else world.animate(time,angle,fit)
+      else world.animate(time,angle,fit,sections[i].architecture)
     })
     renderer.render(scene,camera)
+    workSection.architecture?.project(camera)
   }
   function tick(now) {
     const dt = last ? Math.min((now-last)/1000,.06) : 0

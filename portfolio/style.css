@@ -355,3 +355,32 @@ html:has(#directory[open]) { overflow:hidden }
 }
 .lab-link {margin-inline-start:clamp(10px,2vw,28px);color:#79f7e2;min-height:44px}
 @media(max-width:360px){#work .more {font-size:13px}}
+
+#explore,.flow button,.flow select,.node-map button {
+ pointer-events:auto; cursor:pointer; font:600 14px system-ui; color:var(--blue);
+ background:#09171e; border:1px solid #79f7eb66; border-radius:25px; padding:0 16px; min-height:44px
+}
+#explore {margin-top:8px}
+#work.inspecting {position:relative}
+.inspecting>div:first-child {visibility:hidden}
+.flow {position:absolute; top:50svh; transform:translateY(-50%); right:var(--edge); width:min(40vw,560px);
+ max-height:calc(100svh - 190px); overflow:auto; pointer-events:auto; color:white; font:16px/1.45 system-ui}
+.flow>div {display:flex; align-items:center; justify-content:space-between; gap:8px}
+.flow h2 {font-size:clamp(30px,4vw,64px); margin:0 0 16px}
+.flow p {color:#bccbd5; margin:14px 0; font:inherit}
+.flow ol {margin:0; padding:0;list-style:none}
+.flow li button {width:100%; text-align:left; border-radius:14px; padding:12px 16px; margin:4px 0; font-size:17px}
+.flow button span {display:block; font:15px/1.5 system-ui; color:#dfebed}
+.flow [aria-pressed=false] {background:#10131c; color:white; border-color:#ffffff24}
+.flow [aria-pressed=true],.node-map [aria-pressed=true] {border-color:var(--blue);background:#0b343b;box-shadow:inset 4px 0 var(--blue)}
+.flow a {color:var(--blue); padding:12px 0; font-weight:600}
+.node-map,.node-map svg {position:fixed; inset:0; width:100%; height:100%; pointer-events:none}
+.node-map button {position:absolute; transform:translate(-50%,-50%);white-space:nowrap}
+.node-map polyline {fill:none; stroke:#88f9eb;stroke-width:2;stroke-dasharray:5 7}
+body.simple-flow .stage,body.simple-flow .hint {visibility:hidden}
+.simple-flow .flow {width:min(540px,90vw);right:50%;transform:translate(50%,-50%);max-height:calc(100svh - 162px)}
+@media(max-width:520px){
+ .flow select,.flow button {padding:0 10px;font-size:13px}
+ .flow li button {padding:9px 12px;font-size:15px}
+ .flow button span,.flow p,.flow a {font-size:14px}
+}
