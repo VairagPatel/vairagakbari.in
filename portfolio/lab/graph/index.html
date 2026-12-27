@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232c46de'/%3E%3Ctext x='9' y='43' fill='white' font-family='Georgia' font-size='36'%3Eva%3C/text%3E%3C/svg%3E">
+<title>SAP reasoning playground · Vairag Akbari</title>
+<meta name="description" content="Follow a fictional SAP order to payment, remove an invoice and see which claims the remaining records can support.">
+<link rel="canonical" href="https://vairagakbari.in/lab/graph/">
+<meta property="og:image" content="https://vairagakbari.in/profile.webp">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab/lab.css"><link rel="stylesheet" href="graph.css">
+<link rel="modulepreload" href="evidence.mjs">
+<script type="module" src="play.js"></script>
+</head><body class="lab">
+<header><a href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/lab/">← Lab</a>
+<label class="nav-search" hidden><input id="nav-query" type="search" placeholder="Search" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" autocomplete="off"><kbd></kbd></label></header>
+<main>
+<small>Engineering Lab &nbsp; / &nbsp; 04 &nbsp; / &nbsp; SAP Graph Explorer</small>
+<h1>Can you prove it<span>?</span></h1>
+<p class="lead">Follow one order from checkout to payment. Remove the invoice and see which answers still hold.</p>
+<div id="app" hidden>
+<div class="toolbar">
+<label for="case">Records</label>
+<select id="case" autocomplete="off"><option value="complete">Complete chain</option><option value="missing">Missing invoice</option><option value="mismatch">Inconsistent totals</option></select>
+<button id="toggle">Remove invoice</button><button id="reset">↺ Reset</button>
+</div>
+<div class="board">
+<div class="bar"><b>Order to cash</b><span>Fictional data · INR</span></div>
+<div id="graph" role="group" aria-label="Inspect a document"></div>
+<div class="keyline">Select a document to trace its references back to the order.</div>
+</div>
+<div class="split">
+<div class="reason">
+<label for="question">Ask the records</label>
+<select id="question" autocomplete="off"><option value="paid">Was the order paid in full?</option><option value="billed">Was this delivery invoiced?</option><option value="totals">Do the amounts agree?</option></select>
+<div role="status" aria-atomic="true"><h2 id="verdict"></h2><p id="why"></p></div>
+<div id="citations" role="group" aria-label="Supporting records"></div>
+</div>
+<div class="inspect" id="inspector" tabindex="-1" aria-live="polite">
+<small>Document inspector</small><h2 id="record"></h2>
+<dl><dt>Status</dt><dd id="status"></dd><dt>Amount</dt><dd id="amount"></dd><dt>References</dt><dd id="parent"></dd></dl>
+<p id="path"></p>
+</div>
+</div>
+<details><summary>Document table</summary><table>
+<caption>Choose a record to inspect it above.</caption>
+<thead><tr><th scope="col">Record</th><th scope="col">Refers to</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead>
+<tbody id="rows"></tbody></table></details>
+</div>
+<div id="example"><h2>Tracing a missing bill</h2><p>Order SO-104 has a delivery, DL-206. A cleared ₹12,000 payment refers to journal JE-421. That journal points to invoice INV-318. Without the invoice, the payment cannot be traced back to the delivery.</p></div>
+<div class="notes">
+<div><h3>How this works</h3>
+<p>For a Dodge AI engineering assignment, I built SAP Graph Explorer with a document tracer and a Llama chat interface powered by Groq.</p>
+<p>This playground answers three fixed questions with local rules. It uses invented records and makes no AI requests. The example assumes one invoice, one payment and no adjustments or partial settlements.</p></div>
+<div><h3>Explore the original</h3>
+<a href="/work/graph/">SAP Graph Explorer case study →</a>
+<a href="https://github.com/VairagPatel/context-graph-system/blob/8cf0f869678e587e8d3c2674d9ff4e23f06b89eb/src/App.jsx#L224-L247">Document trace ↗</a>
+<a href="https://github.com/VairagPatel/context-graph-system/blob/8cf0f869678e587e8d3c2674d9ff4e23f06b89eb/src/App.jsx#L129-L140">Missing invoice check ↗</a>
+</div></div>
+</main></body></html>

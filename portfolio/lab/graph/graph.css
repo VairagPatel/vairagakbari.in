@@ -1,0 +1,83 @@
+.lab {background:radial-gradient(ellipse at 10% 0,#1f2346,transparent 52%),#080c15}
+.lab main {margin-top:12px}
+.lab h1 {font-size:clamp(38px,6vw,80px);margin:12px 0}
+.lab .lead {max-width:74ch}
+.toolbar,.bar,#citations {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.toolbar {margin:24px 0 16px}
+.toolbar select {max-width:270px}
+label,.bar,code {font:14px monospace}
+label,.bar span {color:#c5c8e4}
+button {cursor:pointer;min-height:44px;padding:8px 14px;border:1px solid #60718d;border-radius:10px;background:#162537;color:white;font:600 15px Arial}
+button:hover {border-color:var(--mint)}
+#toggle {background:var(--mint);color:#071624}
+#reset {margin-left:auto;background:transparent}
+.board,.split>div,details,#example {background:#101924;border:1px solid #374862;border-radius:20px}
+.board {padding:22px;background:radial-gradient(#ffffff13 1px,transparent 1px) 0 0/16px 16px,linear-gradient(125deg,#0b1726,#151931)}
+.bar {justify-content:space-between}
+#graph {display:grid;grid-template-columns:repeat(5,1fr);gap:4%;margin:24px 0 18px}
+#graph button {display:grid;justify-items:center;align-content:center;gap:8px;position:relative;min-width:0;padding:18px 4px;background:#142136;border-radius:16px}
+#graph button+button:before {content:"";position:absolute;right:100%;top:50%;width:25%;border-top:2px dashed #62728a}
+#graph .linked {border-color:#52cab6}
+#graph .linked+.linked:before {border-top:2px solid var(--mint)}
+#graph button[aria-pressed=true] {outline:2px solid var(--mint);outline-offset:3px;background:#0d393a}
+#graph button:focus-visible {box-shadow:0 0 0 7px #6559c8;outline:3px solid white}
+#graph svg {width:28px;fill:none;stroke:var(--mint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#graph code {color:#bdcde2;font-size:13px}
+#graph .absent,#graph .conflict {color:#ffcd90;background:#34271e;border-color:#ffbd72}
+#graph .absent {border-style:dashed}
+#graph :is(.absent,.conflict) svg {stroke:#ffbd72}
+#graph :is(.absent,.conflict)[aria-pressed=true] {outline-color:#ffbd72;background:#402a19}
+.keyline {font-size:14px;color:#becde1}
+.split,.notes {display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:16px 0}
+.split>div,#example {padding:22px;min-width:0}
+.reason select {margin-top:10px}
+.lab h2 {font-size:clamp(21px,2vw,28px);line-height:1.15;letter-spacing:-.04em;margin:14px 0 8px}
+#verdict {color:#ffca8e}
+#verdict[data-kind=verified] {color:var(--mint)}
+#citations {margin-top:14px;gap:6px}
+#citations button {padding:6px;font:13px monospace;color:#ccdaff}
+dl {display:grid;grid-template-columns:auto 1fr;gap:12px;margin:18px 0}
+dt {color:#c0cbdf}
+dd {margin:0;text-align:right}
+#path {border-top:1px solid #34475d;padding-top:12px;font:14px/1.7 monospace;color:#b1f9e9}
+details {padding:6px 18px}
+summary {cursor:pointer;color:var(--mint);line-height:44px}
+table {width:100%;border-collapse:collapse;text-align:left}
+caption {text-align:left;color:#bfd0e1;padding:10px 0}
+td,th {padding:6px;border-bottom:1px solid #34475d}
+td button[aria-pressed=true] {border-color:var(--mint);color:var(--mint)}
+.notes {margin-top:30px}
+.notes p {max-width:56ch;margin-bottom:14px}
+@media(prefers-reduced-motion:no-preference){#graph button {transition:background .22s,border-color .22s}}
+@media(max-width:800px){
+ .split,.notes {grid-template-columns:100%}
+ .toolbar select {max-width:none;flex:1}
+ .toolbar {gap:8px}
+ .toolbar label {flex-basis:100%}
+ .board,.split>div {padding:14px}
+ #graph {grid-template-columns:100%;gap:10px;margin:14px 0}
+ #graph button {grid-template-columns:24px 1fr 1fr 1fr;padding:10px 6px;align-items:center;gap:3px;font-size:14px}
+ #graph button+button:before {width:0;height:10px;top:auto;bottom:100%;right:50%;border-left:2px dashed #62728a;border-top:none}
+ #graph .linked+.linked:before {border-left:2px solid var(--mint);border-top:none}
+ #graph svg {width:20px}
+ #graph code {font-size:12px}
+ .bar {font-size:12px;gap:6px}
+}
+@media(max-width:560px){
+ .lab main {width:94%}
+ .toolbar label {flex-basis:auto}
+ .toolbar select {flex-basis:65%}
+ #toggle {flex:1}
+ details {padding:6px}
+ table {font-size:12px}
+ td,th {padding:4px 1px}
+ td button {font:12px monospace;padding:3px}
+}
+/* Reserve the interactive area during module loading. The text example remains
+   readable if a script fails and uses its natural height without scripting. */
+@media (scripting:enabled){
+ #example {min-height:740px}
+}
+@media (scripting:enabled) and (max-width:800px){
+ #example {min-height:1100px}
+}
