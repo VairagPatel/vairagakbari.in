@@ -69,6 +69,18 @@ async function run(){
     const probes=[marker,...demos.flatMap(d=>d.slice(2,4))]
     assert.ok(requests.every(r=>probes.every(q=>!r.includes(q))))
     console.log('Unknown prompts and privacy passed across',requests.length,'requests')
+    // Check the actual selected project or pair, including script-driven routes.
+    await page.setViewportSize({width:390,height:850})
+    const links=await page.locator('[id^=example-] a:last-child').evaluateAll(as=>as.map(a=>a.href))
+    assert.equal(links.length,11)
+    for(const href of links.slice(3)){
+    const q=new URL(href).searchParams
+    assert.equal((await page.goto(href)).status(),200)
+    if(q.has('architecture'))assert.equal(await page.inputValue('.flow select'),q.get('architecture'))
+    if(q.has('tour'))await page.locator('body.tour').waitFor()
+    if(q.has('left'))for(const k of ['left','right'])assert.equal(await page.inputValue('#'+k),q.get(k))
+    console.log(href)
+    }
   }finally{await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1})
