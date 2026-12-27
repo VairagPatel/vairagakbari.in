@@ -50,3 +50,8 @@
  #components button[aria-current=step] {animation:signal .52s ease-out}
  @keyframes signal {from{transform:scale(.95);box-shadow:0 0 36px #89f3cd}}
 }
+/* Keep the transcript below the fold while the interactive player initializes.
+   With scripting disabled the transcript is available immediately. */
+@media (scripting: enabled) and (min-width: 741px) {
+  #player[hidden] + #transcript { margin-top: 34rem }
+}

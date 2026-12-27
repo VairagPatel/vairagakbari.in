@@ -26,7 +26,10 @@ if(navbar){
   navbar.onkeydown=e=>{
     if(['Enter','ArrowDown'].includes(e.key)){e.preventDefault();open()}
   }
-}else get('kbd').textContent=shortcut
+}else {
+  get('kbd').textContent=shortcut
+  launch.setAttribute('aria-label','Search '+shortcut+' · Search portfolio')
+}
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
 
 function select(index){

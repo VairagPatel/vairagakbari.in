@@ -42,12 +42,14 @@ function install(output){
   const read=file=>fs.readFileSync(path.join(output,file),'utf8')
   const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8')
   const data=index(read)
+  // Make the cross-document transition opt-in available before first paint.
+  const motion='<style>'+read('motion.css')+'</style>'
   const template='<style>'+source('palette.css')+'</style>'+source('panel.html')
   const bundle='const actions='+JSON.stringify(data)+'\nconst template='+JSON.stringify(template)+'\n'+source('client.js')
   fs.writeFileSync(path.join(output,'commands.js'),bundle)
   for(const file of fs.readdirSync(output,{recursive:true}).filter(f=>f.endsWith('.html'))){
     fs.writeFileSync(path.join(output,file),read(file)
-      .replace('</head>','<link rel="stylesheet" href="/motion.css"></head>')
+      .replace('</head>',()=>motion+'</head>')
       .replace('</body>','<script type="module" src="/commands.js"></script></body>'))
   }
 }
