@@ -38,6 +38,7 @@ function index(read){
     add(title.replaceAll('&amp;','&'),url,'Article','',url)
   }
   if(pages.includes('/lab/rydex/')) add('Rydex radius playground','/lab/rydex/','Lab','radius','nearby search map')
+  if(pages.includes('/lab/snapcart/')) add('SnapCart delivery simulator','/lab/snapcart/','Lab','delivery','tracking disconnect replay')
   return actions
 }
 function install(output){

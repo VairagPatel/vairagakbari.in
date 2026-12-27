@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232c46de'/%3E%3Ctext x='9' y='43' fill='white' font-family='Georgia' font-size='36'%3Eva%3C/text%3E%3C/svg%3E">
+<title>SnapCart delivery simulator · Vairag Akbari</title>
+<meta name="description" content="Disconnect SnapCart tracking during a fictional grocery delivery. Compare what the customer, admin and courier see when location updates stop.">
+<link rel="canonical" href="https://vairagakbari.in/lab/snapcart/">
+<meta property="og:image" content="https://vairagakbari.in/profile.webp">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab/lab.css"><link rel="stylesheet" href="delivery.css">
+<script type="module" src="delivery.js"></script>
+</head><body class="lab">
+<header><a href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/lab/">← Lab</a>
+<label class="nav-search" hidden><input id="nav-query" type="search" placeholder="Search" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" autocomplete="off"><kbd></kbd></label></header>
+<main>
+<small>Engineering Lab &nbsp; / &nbsp; 03 &nbsp; / &nbsp; SnapCart</small>
+<h1>Follow the order<span>.</span></h1>
+<p class="lead">Disconnect tracking, then move the courier. Watch what changes for each person.</p>
+<article id="demo" hidden>
+<div class="toolbar">
+<label for="scenario">Start at</label>
+<select aria-label="Start at" autocomplete="off" id="scenario"><option value="route">In transit</option><option value="checkout">Checkout</option><option value="busy">No couriers free</option><option value="offline">Tracking interrupted</option></select>
+<button id="replay">↺ Replay from checkout</button>
+</div>
+<div class="board">
+<div class="bar"><b>SC-1042 · Demo</b><span>Grocery delivery</span><strong id="paid"></strong></div>
+<div class="scene">
+<svg viewBox="0 0 660 236" aria-hidden="true">
+<defs>
+<pattern id="blocks" width="82" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)">
+<rect width="82" height="56" fill="#101e2b"/>
+<path d="M0 0H82V56H0ZM30 0V56 M30 32H82" stroke="#273a4c" stroke-width="2" fill="none"/>
+<path d="M5 5H25V51H5Z M35 5H77V27H35Z" fill="#192b3a"/>
+</pattern>
+<path id="road" d="M64 153H139Q156 153 166 135L197 83Q207 65 224 65H302Q320 65 330 84L360 136Q370 153 390 153H460Q475 153 487 134L516 84Q528 65 546 65H596"/>
+</defs>
+<rect width="660" height="236" fill="url(#blocks)"/>
+<path d="M162 -20Q295 95 213 156T204 270" fill="none" stroke="#134262" stroke-width="28"/>
+<path d="M378 57L441 30L471 87L409 120Z" fill="#183e37"/>
+<g fill="none" stroke-linecap="round">
+<use href="#road" stroke="#06121c" stroke-width="18"/>
+<use href="#road" stroke="#587185" stroke-width="5"/>
+<use id="travel" href="#road" stroke="#71f4ce" stroke-width="5"/>
+</g>
+<g fill="#122333" stroke="#a8bfd1" stroke-width="3">
+<circle cx="64" cy="153" r="8"/><circle cx="236" cy="65" r="8"/><circle cx="418" cy="153" r="8"/><circle cx="596" cy="65" r="8"/>
+</g>
+<g text-anchor="middle" font-weight="bold" font-size="20" fill="white" stroke="#101e2b" stroke-width="5" paint-order="stroke">
+<text x="64" y="208">Market</text><text x="236" y="25">Bridge</text><text x="418" y="208">Park</text><text x="596" y="25">Home</text>
+</g>
+<g id="stale"><circle r="32" fill="#482f1d" stroke="#ffc078" stroke-width="3" stroke-dasharray="4 3"/><path d="M0 -10V0L7 4" stroke="#ffc078" stroke-width="3" fill="none"/></g>
+<g id="bike"><circle r="26" fill="#70f7d4" stroke="#09212b" stroke-width="4"/>
+<g fill="none" stroke="#102331" stroke-width="3" stroke-linejoin="round"><circle cx="-11" cy="7" r="4"/><circle cx="11" cy="7" r="4"/><path d="M-15 2H-5L0 7H5L9 -10H4M8 -6L12 6M-7 1V-4"/><rect x="-15" y="-11" width="11" height="10" rx="2"/></g></g>
+</svg>
+<div class="legend"><span>● Courier</span><span id="last">◷ Last known location</span><b id="network"></b></div>
+</div>
+<div class="actions50">
+<button id="next"></button><button id="connection"></button>
+<button id="late">Send old location</button><button id="duplicate">Repeat last event</button>
+</div>
+<div id="update" role="status" aria-atomic="true"></div>
+</div>
+<div id="panels">
+<div><h2>Customer</h2><p id="customer"></p></div>
+<div><h2>Admin</h2><p id="admin"></p></div>
+<div><h2>Delivery partner</h2><p id="partner"></p></div>
+</div>
+<details><summary>Event transcript <span id="total"></span></summary><ol id="events"></ol></details>
+</article>
+<div id="fallback"><h2>Tracking interrupted</h2><p>Payment is confirmed. Mira passes the bridge and the customer loses tracking. At the park, Mira sees her current location while the customer still sees the bridge. Reconnecting brings the map up to date. Only the handoff confirms delivery.</p></div>
+<div class="notes"><div><h3>What the simulation adds</h3>
+<p>The customer loses only the location feed. Payment, dispatch and handoff still work. The demo proposes restoring the latest position and ignoring older or repeated events. These recovery rules are illustrative.</p>
+<p>All events run locally. No live payments, verification codes, GPS or socket connections.</p></div>
+<div><h3>Inside SnapCart</h3>
+<a href="/work/snapcart/">Read the case study →</a>
+<a href="/lab/#dispatch">Try courier selection →</a>
+<a href="https://github.com/VairagPatel/snapcart/blob/187ff6ca4c80bdbc9d065d46e50bcd1f63bd0eac/snapcart/src/app/api/user/razorpay/verify/route.ts#L25-L36">Payment confirmation ↗</a>
+<a href="https://github.com/VairagPatel/snapcart/blob/187ff6ca4c80bdbc9d065d46e50bcd1f63bd0eac/snapcart/src/app/api/delivery/assignment/%5Bid%5D/accept-assignment/route.ts#L36-L50">Partner assignment ↗</a>
+<a href="https://github.com/VairagPatel/snapcart/blob/187ff6ca4c80bdbc9d065d46e50bcd1f63bd0eac/socketServer/index.js#L26-L32">Socket.IO location update ↗</a>
+<a href="https://github.com/VairagPatel/snapcart/blob/187ff6ca4c80bdbc9d065d46e50bcd1f63bd0eac/snapcart/src/app/api/delivery/otp/verify/route.ts#L33-L40">Delivery confirmation ↗</a>
+</div></div></main></body></html>
