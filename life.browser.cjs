@@ -49,7 +49,7 @@ async function run(){
       page.setDefaultTimeout(5000)
       if(mode==='missing')await page.route(url=>{
         const image=url.searchParams.get('url')||url.pathname
-        return /\/convocation-\d+\.jpg$/.test(image)
+        return /\/convocation-\d+\.(jpg|webp)$/.test(image)
       },r=>r.abort())
       if(['single','multiple'].includes(mode)) await page.route('**/life/',async route=>{
         const response=await route.fetch()
