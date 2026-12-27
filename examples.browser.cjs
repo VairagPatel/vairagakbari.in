@@ -74,12 +74,15 @@ async function run(){
     const links=await page.locator('[id^=example-] a:last-child').evaluateAll(as=>as.map(a=>a.href))
     assert.equal(links.length,11)
     for(const href of links.slice(3)){
-    const q=new URL(href).searchParams
-    assert.equal((await page.goto(href)).status(),200)
-    if(q.has('architecture'))assert.equal(await page.inputValue('.flow select'),q.get('architecture'))
-    if(q.has('tour'))await page.locator('body.tour').waitFor()
-    if(q.has('left'))for(const k of ['left','right'])assert.equal(await page.inputValue('#'+k),q.get(k))
-    console.log(href)
+      const q=new URL(href).searchParams
+      assert.equal((await page.goto(href)).status(),200)
+      if(q.has('architecture'))assert.equal(await page.inputValue('.flow select'),q.get('architecture'))
+      if(q.has('tour'))await page.locator('body.tour').waitFor()
+      if(q.has('left')){
+        await page.locator('#answers section').nth(6).waitFor()
+        for(const k of ['left','right'])assert.equal(await page.inputValue('#'+k),q.get(k))
+      }
+      console.log(href)
     }
   }finally{await browser.close()}
 }
