@@ -39,6 +39,7 @@ function index(read){
   }
   if(pages.includes('/lab/rydex/')) add('Rydex radius playground','/lab/rydex/','Lab','radius','nearby search map')
   if(pages.includes('/lab/snapcart/')) add('SnapCart delivery simulator','/lab/snapcart/','Lab','delivery','tracking disconnect replay')
+  if(pages.includes('/lab/graph/')) add('SAP reasoning playground','/lab/graph/','Lab','trace','AI graph missing invoice')
   return actions
 }
 function install(output){
