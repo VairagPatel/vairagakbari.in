@@ -29,7 +29,13 @@ function publish(dir = '') {
     if (file === 'life/index.html' && process.env.NETLIFY === 'true') {
       // Use the image CDN only on Netlify. Keep the original JPEG for the lightbox.
       const photo = '/.netlify/images?url=/life/convocation-980.jpg&amp;fm=webp&amp;q=75&amp;w='
-      const small = '/.netlify/images?url=/life/convocation-480.jpg&amp;fm=webp&amp;q=68&amp;w=480'
+      // Avoid an extra high-latency request on phones. If the original changes,
+      // use its current CDN version until the matching WebP is refreshed.
+      const digest = require('node:crypto').createHash('sha256')
+        .update(fs.readFileSync(path.join(source,'life/convocation-480.jpg'))).digest('hex')
+      const small = digest === "870aa40301bd77aaeca9765cb3aab1db585449dd0a030a03b191532e6940ed86"
+        ? 'data:image/webp;base64,'+fs.readFileSync(path.join(__dirname,'../content/convocation-480.webp'),'base64')
+        : '/.netlify/images?url=/life/convocation-480.jpg&amp;fm=webp&amp;q=68&amp;w=480'
       html = html.replace('convocation-480.jpg 480w, convocation-980.jpg 980w',
         [540,720,980].map(w=>photo+w+' '+w+'w').join(', '))
         .replace(/<img src="convocation-480.jpg"[^>]+>/, img=>
