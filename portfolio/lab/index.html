@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232c46de'/%3E%3Ctext x='9' y='43' fill='white' font-family='Georgia' font-size='36'%3Eva%3C/text%3E%3C/svg%3E">
+<title>Engineering Lab · Vairag Akbari</title>
+<meta name="description" content="Test engineering decisions from Vairag Akbari’s public projects. Change courier availability and explore how SnapCart chooses who gets a delivery offer.">
+<link rel="canonical" href="https://vairagakbari.in/lab/">
+<meta property="og:image" content="https://vairagakbari.in/profile.webp">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="lab.css">
+<script defer src="lab.js"></script>
+</head><body class="lab">
+<header><a href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/home/#work">← Work</a>
+<label class="nav-search" hidden><input id="nav-query" type="search" placeholder="Search" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" autocomplete="off"><kbd></kbd></label></header>
+<main>
+<h1>Engineering Lab<span>.</span></h1>
+<nav aria-label="Experiments"><a href="#dispatch" aria-current="location"><b>01</b> SnapCart dispatch ↓</a></nav>
+<article id="dispatch" tabindex="-1">
+<div class="intro"><small>SnapCart / Dispatch</small><h2>Who gets the offer?</h2>
+<p>Three couriers are within 10 km of the delivery address. Change who’s free to see where the order goes.</p></div>
+<div class="bench">
+<div class="map" aria-hidden="true">
+<svg viewBox="0 0 500 380" fill="none">
+<defs>
+<pattern id="streets" width="122" height="85" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+<path d="M0 0H122V85H0Z M38 0V85 M38 42H122" stroke="#244252" stroke-width="3"/>
+<path d="M4 4H33V80H4Z M43 4H116V37H43Z M43 47H78V80H43Z" fill="#132a38"/>
+</pattern>
+<radialGradient id="wash"><stop stop-color="#13c9ac" stop-opacity=".23"/><stop offset="1" stop-color="#0c1a29" stop-opacity=".5"/></radialGradient>
+</defs>
+<rect width="500" height="380" fill="url(#streets)"/>
+<path d="M-10 254Q123 294 171 215T285 145Q350 148 389 20L425 -20" stroke="#123955" stroke-width="25"/>
+<circle cx="250" cy="190" r="165" fill="url(#wash)" stroke="#579c9c" stroke-dasharray="4 7"/>
+<circle cx="250" cy="190" r="95" stroke="#70dbc5" stroke-opacity=".32"/>
+<g class="signals" stroke="#6df7d8" stroke-width="3" stroke-dasharray="6 7">
+<path d="M250 190 Q184 107 137 100"/><path hidden d="M250 190 Q296 80 369 124"/><path d="M250 190 Q210 270 278 311"/>
+</g>
+<circle cx="250" cy="190" r="38" fill="#07141f" stroke="#66efd4"/>
+<path d="M228 178L250 166L272 178L250 191Z" fill="#ffdaa3"/>
+<path d="M228 178V203L250 216V191Z" fill="#ffab55"/>
+<path d="M250 191L272 178V203L250 216Z" fill="#ed793c"/>
+<path d="M239 172L261 185V194" stroke="#7d452e" stroke-width="4"/>
+<g class="pins" text-anchor="middle" font-size="19" font-weight="bold">
+<g transform="translate(137 100)"><circle r="23"/><text y="7">A</text></g>
+<g transform="translate(369 124)" class="busy"><circle r="23"/><text y="7">B</text></g>
+<g transform="translate(278 311)"><circle r="23"/><text y="7">C</text></g>
+</g>
+</svg>
+<div class="key">Fictional dispatch · Illustrative distances</div>
+</div>
+<div class="controls">
+<div class="interactive" hidden>
+<div class="row"><label for="scenario">Scenario</label><button type="button" id="reset">↺ Reset</button></div>
+<select autocomplete="off" id="scenario"><option value="normal">Regular shift</option><option value="peak">Rush hour</option><option value="full">All busy</option><option value="clear">All available</option></select>
+<fieldset><legend>Available for delivery</legend>
+<label><input type="checkbox" autocomplete="off" checked> A · Mira <span>2 km</span></label>
+<label><input type="checkbox" autocomplete="off"> B · Dev <span>4 km</span></label>
+<label><input type="checkbox" autocomplete="off" checked> C · Noor <span>8 km</span></label>
+</fieldset>
+</div>
+<div class="result" role="status" aria-atomic="true"><strong>2 eligible couriers</strong><p>Mira and Noor qualify. Dev is already on a delivery.</p></div>
+</div></div>
+<div class="notes"><div><h3>How dispatch works</h3><p>SnapCart checks for nearby couriers, excludes those with an active assignment and creates an offer for the rest. Connected couriers get a notification. The closest courier doesn’t automatically win.</p></div>
+<div><h3>Check the implementation</h3>
+<a href="https://github.com/VairagPatel/snapcart/blob/187ff6ca4c80bdbc9d065d46e50bcd1f63bd0eac/snapcart/src/app/api/admin/update-order-status/%5BorderId%5D/route.ts#L23-L68">Dispatch code ↗</a>
+<a href="/work/snapcart/">SnapCart case study →</a></div></div>
+</article></main></body></html>

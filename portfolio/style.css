@@ -353,3 +353,5 @@ html:has(#directory[open]) { overflow:hidden }
  #contact p {margin-bottom:0}
  #contact h2 {margin:8px 0}
 }
+.lab-link {margin-inline-start:clamp(10px,2vw,28px);color:#79f7e2;min-height:44px}
+@media(max-width:360px){#work .more {font-size:13px}}
