@@ -45,7 +45,7 @@ async function verify() {
       }
     }
     const ids=['top','about','experience','work','skills','system-design','life','contact']
-    assert.deepEqual(await page.locator('nav a').evaluateAll(as=>as.map(a=>a.hash.slice(1))),ids)
+    assert.deepEqual(await page.locator('nav a[href^="#"]').evaluateAll(as=>as.map(a=>a.hash.slice(1))),ids)
     assert.equal(await page.locator('.total').innerText(),'08')
     const frames=[]
     for(const [index,id] of [...ids,'work'].entries()){
