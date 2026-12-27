@@ -27,7 +27,7 @@ async function run(){
       await page.waitForSelector('#launch:focus')
       await page.keyboard.press('Control+k')
       await input.fill('Rydex')
-      assert.equal(await page.locator('#results [role=option]').count(),2)
+      assert.equal(await page.locator('#results [role=option]').count(),3)
       await input.press('Enter')
       await page.waitForURL(base+'work/rydex/')
       await page.keyboard.press('Meta+k')
