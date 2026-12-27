@@ -25,7 +25,8 @@ const sitemap = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>{
   return url.pathname
 })
 assert.equal(new Set(sitemap).size,sitemap.length)
-assert.deepEqual(new Set(sitemap),new Set([...routes].filter(r=>r!='/404.html'&&!r.startsWith('/writing/topic/'))))
+assert.deepEqual(new Set(sitemap),new Set([...routes].filter(r=>r!='/404.html'&&r!='/work/compare/'&&!r.startsWith('/writing/topic/'))))
+assert.match(read('work/compare/index.html'), /<meta name="robots" content="noindex, follow">/)
 assert(!/^Disallow:\s*\/\s*$/m.test(read('robots.txt')))
 const redirects = read('_redirects').trim().split('\n').map(line=>line.trim().split(/\s+/))
 const external = new Set()

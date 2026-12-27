@@ -16,12 +16,13 @@ module.exports=function metadata(dir,context=process.env.CONTEXT){
   const cards=[]
   fs.rmSync(path.join(dir,'social'),{recursive:true,force:true})
   fs.mkdirSync(path.join(dir,'social'))
-  for(const route of [...pages,...filters.map(t=>'/writing/topic/'+t+'/')]){
+  for(const route of [...pages,'/work/compare/',...filters.map(t=>'/writing/topic/'+t+'/')]){
     const file=route.slice(1)+(route.endsWith('/')?'index.html':'')
     let html=read(file)
     const topic=route.startsWith('/writing/topic/')
     const article=route.startsWith('/writing/')&&!topic&&route!=='/writing/'
-    const project=route.startsWith('/work/')&&route!=='/work/'
+    const comparison=route==='/work/compare/'
+    const project=!comparison&&route.startsWith('/work/')&&route!=='/work/'
     const raw=decode(html.match(/<title>(.*?)<\/title>/)[1])
     const name=names[route]||raw.split(/ [·|] Vairag Akbari/)[0]
     const title=route==='/'?'Vairag Akbari · AI Software Engineer':name+' · Vairag Akbari'
@@ -40,7 +41,7 @@ module.exports=function metadata(dir,context=process.env.CONTEXT){
       'og:image':origin+image,'og:image:width':'1200','og:image:height':'630','og:image:alt':title,
       'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':description,
       'twitter:image':origin+image,'twitter:image:alt':title,description,
-      robots:preview?'noindex, nofollow':topic?'noindex, follow':'index, follow, max-image-preview:large'
+      robots:preview?'noindex, nofollow':(topic||comparison)?'noindex, follow':'index, follow, max-image-preview:large'
     }
     const head=Object.entries(tags).map(([k,v])=>`<meta ${k.startsWith('og:')?'property':'name'}="${k}" content="${escape(v)}">`).join('\n')
     html=html.replace(/<title>.*?<\/title>|<meta (?:property="og:[^"]+"|name="(?:twitter:[^"]+|description|robots)") [^>]*>|<link rel="canonical"[^>]*>/g,'')

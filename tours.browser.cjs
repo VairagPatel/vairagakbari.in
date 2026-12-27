@@ -17,7 +17,8 @@ async function run(){
       }
       for(const [tour,total] of [['recruiter',5],['engineering',4]]){
         const start=base+'?tour='+tour
-        await page.goto(start+'&step=99')
+        await page.goto(start+'&step=99&from=unknown')
+        assert.equal(await page.locator('#exit').getAttribute('href'),'/')
         await page.waitForSelector('#next')
         assert.match(page.url(),/step=1$/)
         await page.goto(base)
