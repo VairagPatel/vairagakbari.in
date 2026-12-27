@@ -16,10 +16,16 @@ function render(next) {
     'B is '+distance(Math.abs(gap))+(gap>0?' outside':' inside')+' the radius.')+' C is offline.'
   const px=250+x*1.2, py=200+y*1.2
   const ring=get('ring')
+  get('measure').setAttribute('d','M'+px+' '+py+'L382 200')
+  get('distance').textContent='B · '+distance(Math.sqrt(b.squared)/10)
+  get('reading').classList.toggle('inside',gap<=0)
+  // Keep the reading clear of the pickup when it crosses the east bank.
+  get('reading').setAttribute('transform',px>295 && py<214?'translate(382 252)':'translate(382 149)')
   ring.setAttribute('cx',px)
   ring.setAttribute('cy',py)
   ring.setAttribute('r',km*12)
-  get('pin').setAttribute('transform','translate('+px+' '+py+')')
+  const flip=py<50 || partners.some(p=>Math.abs(p.x-x)<25 && y-p.y>=0 && y-p.y<50)
+  get('pin').setAttribute('transform','translate('+px+' '+py+')'+(flip?' rotate(180)':''))
   buttons.forEach(button=>{
     const selected=button.dataset.km ? km===Number(button.dataset.km) :
       km===10 && y===0 && x===Number(button.dataset.x)

@@ -38,3 +38,10 @@ li b {font:14px monospace}
  #city {max-height:52vh}
 }
 @media(prefers-reduced-motion:no-preference){button {transition:background-color .16s}}
+#reading {color:#ffc075}
+#reading.inside {color:var(--mint)}
+@media(prefers-reduced-motion:no-preference){
+ #ring {transition:r .28s ease-out}
+ #measure {animation:trace .8s linear 2}
+ @keyframes trace {to {stroke-dashoffset:-28}}
+}
