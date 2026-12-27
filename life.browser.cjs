@@ -47,7 +47,10 @@ async function run(){
     for(const mode of ['single','multiple','missing','static']){
       const page=await browser.newPage({javaScriptEnabled:mode!=='static'})
       page.setDefaultTimeout(5000)
-      if(mode==='missing')await page.route('**/convocation-*.jpg',r=>r.abort())
+      if(mode==='missing')await page.route(url=>{
+        const image=url.searchParams.get('url')||url.pathname
+        return /\/convocation-\d+\.jpg$/.test(image)
+      },r=>r.abort())
       if(['single','multiple'].includes(mode)) await page.route('**/life/',async route=>{
         const response=await route.fetch()
         const html=await response.text()

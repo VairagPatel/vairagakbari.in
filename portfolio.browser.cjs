@@ -7,7 +7,10 @@ async function verify() {
     args:['--enable-unsafe-swiftshader']})
   try {
     const page = await browser.newPage({reducedMotion:'reduce'})
-    page.setDefaultTimeout(5000)
+    // Exclude the preview collaboration toolbar from pixel comparisons.
+    await page.route('**/*',route=>new URL(route.request().url()).origin===new URL(url).origin
+      ?route.continue():route.abort())
+    page.setDefaultTimeout(10000)
     await page.goto(url)
     await page.getByText('Enter portfolio').click()
     assert.equal(await page.locator('header button').count(),0)

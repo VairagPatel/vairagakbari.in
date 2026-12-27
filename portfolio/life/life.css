@@ -56,3 +56,4 @@ dialog p {text-align:left;max-width:65ch;font-size:15px}
 }
 figure[inert] .photo:after {display:none}
 .active .photo:is(:hover,:focus-visible) {animation-play-state:paused}
+.photo picture {display:block;width:100%;height:100%}

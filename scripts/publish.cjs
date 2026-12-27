@@ -29,10 +29,15 @@ function publish(dir = '') {
     if (file === 'life/index.html' && process.env.NETLIFY === 'true') {
       // Use the image CDN only on Netlify. Keep the original JPEG for the lightbox.
       const photo = '/.netlify/images?url=/life/convocation-980.jpg&amp;fm=webp&amp;q=75&amp;w='
+      const small = '/.netlify/images?url=/life/convocation-480.jpg&amp;fm=webp&amp;q=68&amp;w=480'
       html = html.replace('convocation-480.jpg 480w, convocation-980.jpg 980w',
-        [360,540,720,980].map(w=>photo+w+' '+w+'w').join(', '))
-        .replace('<img src="convocation-480.jpg"', '<img fetchpriority="high" src="convocation-480.jpg"')
+        [540,720,980].map(w=>photo+w+' '+w+'w').join(', '))
+        .replace(/<img src="convocation-480.jpg"[^>]+>/, img=>
+          '<picture><source media="(max-width: 600px)" srcset="'+small+'">'+
+          img.replace('<img ', '<img fetchpriority="high" ')+'</picture>')
         .replace('<img src="portrait-320.jpg"', '<img fetchpriority="low" src="portrait-320.jpg"')
+        .replace('portrait-320.jpg 320w, portrait-640.jpg 640w',
+          [240,320,540].map(w=>'/.netlify/images?url=/life/portrait-640.jpg&amp;fm=webp&amp;w='+w+' '+w+'w').join(', '))
     }
     if (file === 'experience/index.html') {
       const variants = [240,432,480,720,820].map(width =>
