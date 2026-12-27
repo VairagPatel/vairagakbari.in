@@ -11,6 +11,7 @@ function index(read){
     actions.push({label,url,kind,command,tags})
   }
   const shortcuts=[
+    ['Engineering Lab','/lab/','lab','SnapCart dispatch demo'],
     ['Projects','/work/','projects'],['Résumé','/resume/','resume'],
     ['Writing','/writing/','writing'],['Ask Vairag','/ask/','ask'],
     ['Experience timeline','/experience/','timeline'],['Campus gallery','/life/','gallery'],
