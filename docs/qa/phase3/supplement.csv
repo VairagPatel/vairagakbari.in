@@ -1,0 +1,31 @@
+Page,Profile,Run,Performance,Accessibility,LCP (ms),CLS,TBT (ms),Preview,UTC,Lighthouse,Total bytes,Page origin bytes excluding toolbar,Conditions
+/home/?architecture=snapcart#work,desktop,1,88,100,600,0.22482,0.0,deploy-preview-82--vairagakbari.netlify.app,2026-12-27T21:48:08.206Z,13.9.1,663809,331157,normal
+/home/?architecture=snapcart#work,desktop,2,89,100,407,0.22482,0.0,deploy-preview-82--vairagakbari.netlify.app,2026-12-27T21:48:16.861Z,13.9.1,663118,331108,normal
+/home/?architecture=snapcart#work,desktop,3,88,100,586,0.22482,0.0,deploy-preview-82--vairagakbari.netlify.app,2026-12-27T21:48:24.791Z,13.9.1,663843,331189,normal
+/home/?architecture=snapcart#work,mobile,1,98,100,1187,0.00000,138.0,deploy-preview-82--vairagakbari.netlify.app,2026-12-27T21:47:43.429Z,13.9.1,664096,331134,normal
+/home/?architecture=snapcart#work,mobile,2,100,100,1018,0.01975,29.5,deploy-preview-82--vairagakbari.netlify.app,2026-12-27T21:47:52.318Z,13.9.1,664059,331120,normal
+/home/?architecture=snapcart#work,mobile,3,100,100,1214,0.00000,35.5,deploy-preview-82--vairagakbari.netlify.app,2026-12-27T21:47:59.982Z,13.9.1,663007,331250,normal
+/home/?architecture=snapcart#work,desktop,1,99,100,576,0.01608,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:55:23.179Z,13.9.1,663072,331129,normal
+/home/?architecture=snapcart#work,desktop,2,100,100,411,0.01608,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:55:31.849Z,13.9.1,664074,331206,normal
+/home/?architecture=snapcart#work,desktop,3,99,100,595,0.01608,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:55:39.749Z,13.9.1,663837,331224,normal
+/home/?architecture=snapcart#work,mobile,1,100,100,1225,0.00000,2.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:54:59.709Z,13.9.1,663932,331031,normal
+/home/?architecture=snapcart#work,mobile,2,100,100,1059,0.01975,0.5,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:55:07.818Z,13.9.1,662930,330980,normal
+/home/?architecture=snapcart#work,mobile,3,100,100,1235,0.00000,1.5,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:55:15.251Z,13.9.1,663768,331127,normal
+/work/compare/,desktop,1,99,100,644,0.00000,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:57:24.878Z,13.9.1,383714,50743,normal
+/work/compare/,mobile,1,100,100,1292,0.00000,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:57:17.527Z,13.9.1,383749,50812,normal
+/?tour=engineering,desktop,1,100,100,625,0.00000,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:57:10.938Z,13.9.1,349255,17512,normal
+/?tour=engineering,mobile,1,100,100,1123,0.00000,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:57:04.971Z,13.9.1,350282,17486,normal
+/life/,mobile,1,100,100,1203,0.00000,20.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:56:35.495Z,13.9.1,49047,49047,toolbar blocked
+/life/,mobile,2,99,100,901,0.07550,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:56:40.980Z,13.9.1,49107,49107,toolbar blocked
+/life/,mobile,3,100,100,1123,0.00000,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:56:46.573Z,13.9.1,49020,49020,toolbar blocked
+/home/,desktop,1,100,100,401,0.00499,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:56:11.829Z,13.9.1,660249,327493,normal
+/home/,desktop,2,99,100,600,0.01545,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:56:19.597Z,13.9.1,659206,327425,normal
+/home/,desktop,3,100,100,397,0.01545,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:56:27.845Z,13.9.1,659357,327396,normal
+/home/,mobile,1,99,100,1907,0.00000,13.5,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:55:48.073Z,13.9.1,660169,327508,normal
+/home/,mobile,2,99,100,1934,0.00000,14.5,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:55:56.186Z,13.9.1,659318,327588,normal
+/home/,mobile,3,100,100,1000,0.01975,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:56:04.432Z,13.9.1,659210,327387,normal
+/writing/jobs-to-be-done/,mobile,2,100,100,1407,0.00000,0.0,deploy-preview-83--vairagakbari.netlify.app,2026-12-27T21:59:33.022Z,13.9.1,358852,26896,normal
+/writing/jobs-to-be-done/,mobile,3,100,100,1070,0.00000,0.0,deploy-preview-83--vairagakbari.netlify.app,2026-12-27T21:59:40.595Z,13.9.1,359849,26962,normal
+/?tour=recruiter,desktop,1,100,100,631,0.00000,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:56:58.606Z,13.9.1,350125,17509,normal
+/?tour=recruiter,mobile,1,100,100,1172,0.00000,0.0,deploy-preview-85--vairagakbari.netlify.app,2026-12-27T21:56:52.251Z,13.9.1,350414,17536,normal
+/work/,desktop,2,99,100,741,0.00000,0.0,deploy-preview-83--vairagakbari.netlify.app,2026-12-27T21:58:45.616Z,13.9.1,367699,35127,normal

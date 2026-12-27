@@ -1,0 +1,8 @@
+390 journeys passed
+390 focus, loss and restoration passed
+1440 journeys passed
+1440 focus, loss and restoration passed
+320 journeys passed
+320 focus, loss and restoration passed
+768 journeys passed
+768 focus, loss and restoration passed
