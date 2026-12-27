@@ -40,7 +40,7 @@ if (Object.hasOwn(paths,tour)) {
   const raw = params.get('step')
   const step = /^[1-9]\d*$/.test(raw) && Number(raw)<=steps.length ? Number(raw) : 1
   const from = params.get('from')
-  const exit = /^[a-z-]+$/.test(from || '') ? '/home/#'+from : '/'
+  const exit = ['top','about','experience','work','skills','system-design','life','contact'].includes(from) ? '/home/#'+from : '/'
   const url = n => '/?tour='+tour+'&step='+n+(exit==='/'?'':'&from='+from)
   if (raw!==null && raw!==String(step)) history.replaceState(null,'',url(step))
 

@@ -55,7 +55,8 @@ p { max-width:34ch; line-height:1.5; color:#c8cfe0; font-size:clamp(16px,1.4vw,2
 .caption { color:#b4bbcf; pointer-events:none }
 .caption b { font-weight:normal }
 .home:not(.live) .stage { position:absolute; height:100svh }
-.home:not(.live) #work { justify-content:start }
+/* Reserve the Work column before WebGL initializes on deep links. */
+@media(min-width:741px){ .home #work { justify-content:flex-end } }
 @media(prefers-reduced-motion:no-preference){
  html:has(.home:not(.paused)) { scroll-behavior:smooth }
 }

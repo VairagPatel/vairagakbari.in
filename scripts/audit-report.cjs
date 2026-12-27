@@ -7,15 +7,17 @@ const pages = fs.readdirSync('site-output',{recursive:true})
   .filter(f=>f.endsWith('.html') && f!=='share-preview.html').sort()
 console.log('| Route | Profile | Runs | Performance | Accessibility (min) | LCP (s) | CLS | TBT (ms) |')
 console.log('|---|---|---:|---:|---:|---:|---:|---:|')
+pages.push('home/?architecture=snapcart#work')
 for (const page of pages) {
   const route = '/'+page.replace(/index\.html$/,'')
-  const name = route.slice(1).replace(/\/$/,'').replaceAll('/','-') || 'landing'
-  const count = ['/','/home/','/experience/','/life/'].includes(route)?3:1
+  const name = route.includes("?architecture") ? "architecture" : route.slice(1).replace(/\/$/,'').replaceAll('/','-') || 'landing'
+  const count = ['/','/home/','/experience/','/life/'].includes(route)||name==='architecture'||route.startsWith('/lab/')&&route!=='/lab/'?3:1
   for (const mode of ['mobile','desktop']) {
     const runs = Array.from({length:count},(_,i)=>{
       const file = path.join(directory,name+'-'+mode+'-'+(i+1)+'.json')
       const data = JSON.parse(fs.readFileSync(file))
-      if (data.runtimeError || new URL(data.finalDisplayedUrl).pathname!==route ||
+      if (data.runtimeError || new URL(data.finalDisplayedUrl).pathname!==new URL(route,"https://example.org").pathname ||
+          (name==="architecture" && !data.finalDisplayedUrl.endsWith(route)) ||
           data.configSettings.formFactor!==mode) throw Error('Invalid run: '+file)
       return data
     })
