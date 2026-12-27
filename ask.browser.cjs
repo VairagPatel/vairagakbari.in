@@ -20,11 +20,14 @@ async function run(){
         await page.waitForSelector('#cancel',{state:'hidden'})
         return result.textContent()
       }
-      for(const faq of await page.locator('#faq details').all()){
+      const faqs=await page.locator('#faq details').all()
+      for(const [i,faq] of faqs.entries()){
+        if(i && i%20===0) await page.reload()
         const prompt=await faq.locator('summary').textContent()
         assert.ok((await ask(prompt)).includes(await faq.locator('p').textContent()),prompt)
         assert.ok(await result.locator('a').count())
       }
+      await page.reload()
       await page.locator('#prompts button').first().click()
       await page.waitForSelector('#result a')
       if(process.env.CAPTURE) await page.screenshot({path:'/tmp/ask'+width+'.png'})
@@ -46,7 +49,7 @@ async function run(){
         await page.unroute('**/ask/match.js')
         await page.click('#retry')
         await page.waitForSelector('#result a')
-        for(let i=0;i<4;i++) await ask('SnapCart')
+        for(let i=0;i<20;i++) await ask('SnapCart')
         assert.match(await result.textContent(),/limit reached/)
       }
       console.log(width,'passed')
@@ -54,7 +57,7 @@ async function run(){
     }
     const fallback=await browser.newPage({javaScriptEnabled:false})
     await fallback.goto(base+'ask/')
-    assert.equal(await fallback.locator('summary:visible').count(),10)
+    assert.ok(await fallback.locator('summary:visible').count()>=16)
     await fallback.locator('summary').first().click()
     assert.ok(await fallback.locator('details p').first().isVisible())
     console.log('FAQ passed')

@@ -94,7 +94,7 @@ test('shared command index follows deployed navigation and public project links'
     if(action.url.startsWith('https://github.com/VairagPatel/')){
       assert.ok(readPage('work/index.html').includes('href="'+action.url+'"'))
     }else{
-      const route=action.url.split('#')[0]
+      const route=new URL(action.url,'https://vairagakbari.in').pathname
       assert.ok(route.startsWith('/')&&!route.startsWith('//'))
       const file='site-output'+route+(route.endsWith('/')?'index.html':'')
       assert.ok(fs.existsSync(file),file)
@@ -141,4 +141,29 @@ test('public metadata matches every published route and excludes preview output'
   assert.ok(!fs.existsSync('site-output/share-preview.html'))
   assert.ok(!fs.existsSync('site-output/_headers'))
   assert.doesNotMatch(read('sitemap.xml'),/404|draft|share-preview|\/topic\//)
+})
+
+test('published examples share valid search, answer and evidence destinations',()=>{
+  const readPage=file=>fs.readFileSync('site-output/'+file,'utf8')
+  const actions=require('./scripts/palette/build.cjs').index(readPage).filter(item=>item.prompts)
+  const faq=readPage('ask/index.html')
+  const seen=new Set()
+  for(const {command,url,prompts} of actions){
+    const answer=faq.split('id="example-'+command+'"')[1].split('</details>')[0]
+    assert.ok(answer.includes('href="'+url.replaceAll('&','&amp;')+'"'))
+    for(const prompt of prompts){
+      const key=prompt.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+      assert.ok(!seen.has(key),key)
+      seen.add(key)
+    }
+    for(const [,href] of answer.matchAll(/href="([^"]+)"/g)){
+      const {pathname,hash}=new URL(href,'https://vairagakbari.in')
+      const target=readPage(pathname.slice(1)+'index.html')
+      if(hash) assert.ok(target.includes('id="'+hash.slice(1)+'"'),href)
+    }
+  }
+  assert.equal(actions.length,11)
+  const withoutExtras=file=>['index.html','work/index.html'].includes(file)?'':readPage(file)
+  const filtered=require('./scripts/palette/examples.cjs').examples(withoutExtras,[])
+  assert.deepEqual(filtered,[])
 })

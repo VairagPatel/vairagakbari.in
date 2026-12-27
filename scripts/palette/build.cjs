@@ -2,7 +2,8 @@ const fs=require('node:fs')
 const path=require('node:path')
 
 // Only index destinations that survived the public build.
-function index(read){
+const {examples,answers}=require('./examples.cjs')
+function index(read, reviewed=[]){
   const actions=[]
   const pages=[...read('sitemap.xml').matchAll(/<loc>https:\/\/vairagakbari\.in(.*?)<\/loc>/g)].map(m=>m[1])
   const add=(label,url,kind,command='',tags='')=>{
@@ -40,12 +41,22 @@ function index(read){
   if(pages.includes('/lab/rydex/')) add('Rydex radius playground','/lab/rydex/','Lab','radius','nearby search map')
   if(pages.includes('/lab/snapcart/')) add('SnapCart delivery simulator','/lab/snapcart/','Lab','delivery','tracking disconnect replay')
   if(pages.includes('/lab/graph/')) add('SAP reasoning playground','/lab/graph/','Lab','trace','AI graph missing invoice')
+  for(const item of examples(read,pages)){
+    const {label,url,kind,command,prompts}=item
+    add(label,url,kind,command,prompts.join(' '))
+    actions.at(-1).prompts=prompts
+    reviewed.push(item)
+  }
   return actions
 }
 function install(output){
   const read=file=>fs.readFileSync(path.join(output,file),'utf8')
   const source=file=>fs.readFileSync(path.join(__dirname,file),'utf8')
-  const data=index(read)
+  const reviewed=[]
+  const data=index(read,reviewed)
+  const prompts=reviewed.flatMap(({command,prompts})=>prompts.map(q=>[q,'example-'+command]))
+  fs.writeFileSync(path.join(output,'ask/match.js'),'const examples='+JSON.stringify(prompts)+'\n'+read('ask/match.js'))
+  fs.writeFileSync(path.join(output,'ask/index.html'),read('ask/index.html').replace('<details id="eluno">',()=>answers(reviewed)+'<details id="eluno">'))
   // Make the cross-document transition opt-in available before first paint.
   const motion='<style>'+read('motion.css')+'</style>'
   const template='<style>'+source('palette.css')+'</style>'+source('panel.html')

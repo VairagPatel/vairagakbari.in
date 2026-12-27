@@ -23,6 +23,10 @@ function answer(id){
   }
   const content=document.createDocumentFragment()
   for(const child of source.querySelectorAll('p,a')) content.append(child.cloneNode(true))
+  // Store only a public FAQ identifier, never the question.
+  for(const link of content.querySelectorAll('a')){
+    link.onclick=()=>history.replaceState({...history.state,faqId:id},'')
+  }
   finish(content)
 }
 function ask(){
@@ -73,3 +77,16 @@ for(const item of faq.slice(0,3)){
   get('prompts').append(button)
 }
 get('panel').hidden=false
+
+window.addEventListener('pageshow',()=>{
+  const id=history.state?.faqId
+  const item=faq.find(entry=>entry.id===id)
+  if(!item) return
+  const {faqId,...state}=history.state
+  history.replaceState(state,'')
+  question.value=item.querySelector('summary').textContent
+  update()
+  answer(id)
+  question.focus()
+  question.select()
+})
