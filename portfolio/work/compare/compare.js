@@ -1,6 +1,6 @@
 const scenarios = {
   rydex: {
-    state: 'The search uses a pickup point and vehicle locations. The reviewed query leaves live refresh timing undocumented.',
+    state: 'Rydex checks which approved, online partners are within 10 km of pickup, then finds their vehicles. The query does not show how often partner locations update.',
     failure: 'Move the pickup point until partner B falls just outside the search radius.',
     demo: '?x=9'
   },
