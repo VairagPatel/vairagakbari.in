@@ -14,8 +14,8 @@ async function run() {
       await page.waitForSelector('body.live.paused')
       assert.equal(await page.getByRole('button',{name:/pause animation/i}).count(),0)
       assert.equal(await page.getByText(/powered by netlify/i).count(),0)
-      const hint = await page.locator('.hint').boundingBox()
-      assert(await page.locator('.hint').isVisible() && hint.x>width/2 && hint.y>height*.75)
+      const hint = await page.locator('.caption .hint').boundingBox()
+      assert(await page.locator('.caption .hint').isVisible() && hint.x>width/2 && hint.y>height*.75)
       for (const [i,id] of scenes.entries()) {
         if (width<1200) await page.locator('.menu summary').click()
         await page.locator('nav a[href="#'+id+'"]').click()

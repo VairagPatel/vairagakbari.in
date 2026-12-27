@@ -36,7 +36,7 @@ function publishWriting(output,source=path.join(__dirname,'../content/writing'))
 <title>${escape(title)} · Vairag Akbari</title><meta name="description" content="${escape(summary)}">
 <link rel="canonical" href="${base+url}"><link rel="alternate" type="application/rss+xml" title="Writing" href="/writing/feed.xml">
 <link rel="stylesheet" href="/writing.css"></head><body>
-<header><a class="logo" href="/home/" aria-label="Portfolio home">VA<span>.</span></a><a href="/writing/">Writing</a><a href="/work/">Projects</a><a href="/writing/feed.xml">RSS ↗</a></header>
+<header><a class="logo" href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/writing/">Writing</a><a href="/work/">Projects</a><a href="/writing/feed.xml">RSS ↗</a></header>
 <main>${body}</main></body></html>`)
   }
   const topics=['All',...new Set(articles.map(p=>p.topic))]
