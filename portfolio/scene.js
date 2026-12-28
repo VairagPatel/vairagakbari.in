@@ -176,15 +176,15 @@ async function start() {
   }).observe(canvas)
   window.addEventListener('scroll',()=>{ if(paused) draw() },{passive:true})
   document.addEventListener('visibilitychange',update)
-  canvas.onwebglcontextlost = e => {
+  canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault()
     cancelAnimationFrame(frame)
     document.body.classList.remove('live')
-  }
-  canvas.onwebglcontextrestored = () => {
+  })
+  canvas.addEventListener('webglcontextrestored', () => {
     resize()
     document.body.classList.add('live')
     update()
-  }
+  })
   update()
 }

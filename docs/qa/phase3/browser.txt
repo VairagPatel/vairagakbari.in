@@ -1,0 +1,136 @@
+START ask.browser.cjs
+1440 passed
+390 passed
+320 passed
+FAQ passed
+RESULT 0 ask.browser.cjs
+START commands.browser.cjs
+1440 passed
+390 passed
+320 passed
+Static navigation passed
+RESULT 0 commands.browser.cjs
+START compare.browser.cjs
+1440 passed
+640 passed
+320 passed
+RESULT 0 compare.browser.cjs
+START contact.browser.cjs
+1440 passed
+768 passed
+390 passed
+320 passed
+Static email passed
+RESULT 0 contact.browser.cjs
+START delivery.browser.cjs
+390 passed
+1440 passed
+320 passed
+768 passed
+Static example passed
+RESULT 0 delivery.browser.cjs
+START examples.browser.cjs
+cutoff passed
+disconnect passed
+invoice passed
+Unknown prompts and privacy passed across 741 requests
+https://deploy-preview-83--vairagakbari.netlify.app/home/?architecture=rydex#work
+https://deploy-preview-83--vairagakbari.netlify.app/home/?architecture=snapcart#work
+https://deploy-preview-83--vairagakbari.netlify.app/home/?architecture=graph#work
+https://deploy-preview-83--vairagakbari.netlify.app/?tour=recruiter
+https://deploy-preview-83--vairagakbari.netlify.app/?tour=engineering
+https://deploy-preview-83--vairagakbari.netlify.app/work/compare/?left=rydex&right=snapcart
+https://deploy-preview-83--vairagakbari.netlify.app/work/compare/?left=rydex&right=graph
+https://deploy-preview-83--vairagakbari.netlify.app/work/compare/?left=snapcart&right=graph
+RESULT 0 examples.browser.cjs
+START gallery.browser.cjs
+1440 passed
+390 passed
+320 passed
+RESULT 0 gallery.browser.cjs
+START graph.browser.cjs
+390 passed
+1440 passed
+320 passed
+768 passed
+Static example passed
+RESULT 0 graph.browser.cjs
+START lab.browser.cjs
+1440 passed
+320 passed
+390 passed
+768 passed
+Static case study entry passed
+RESULT 0 lab.browser.cjs
+START life.browser.cjs
+1440 passed
+390 passed
+320 passed
+single passed
+multiple passed
+missing passed
+static passed
+RESULT 0 life.browser.cjs
+START metadata.browser.cjs
+21 pages and cards verified with third-party requests blocked
+Redirects and HTTP 404 passed
+RESULT 0 metadata.browser.cjs
+START navigation.browser.cjs
+1440 passed
+1200 passed
+390 passed
+320 passed
+RESULT 0 navigation.browser.cjs
+START portfolio.browser.cjs
+Navigation, motion, drag, viewport widths and static fallback passed
+RESULT 0 portfolio.browser.cjs
+START resume.browser.cjs
+1440 passed
+390 passed
+320 passed
+RESULT 0 resume.browser.cjs
+START routing.browser.cjs
+1440 passed
+390 passed
+320 passed
+Static fallback passed
+RESULT 0 routing.browser.cjs
+START rydex.browser.cjs
+1440 passed
+390 passed
+320 passed
+768 passed
+Static fallback passed
+RESULT 0 rydex.browser.cjs
+START scenes.browser.cjs
+390 passed
+1440 passed
+320 passed
+768 passed
+RESULT 0 scenes.browser.cjs
+START skills.browser.cjs
+768 passed
+1440 passed
+375 passed
+390 passed
+320 passed
+RESULT 0 skills.browser.cjs
+START tours.browser.cjs
+1440 recruiter 132 2982
+1440 engineering 184 2351
+390 recruiter 132 3444
+390 engineering 184 2766
+1200 recruiter 132 5048
+1200 engineering 184 3797
+320 recruiter 132 2971
+320 engineering 184 2645
+RESULT 0 tours.browser.cjs
+START writing.browser.cjs
+1440 passed
+390 passed
+320 passed
+RESULT 0 writing.browser.cjs
+START scripts/scroll-check.cjs
+390 {"sections":["01","02","03","04","05","06","07","08"],"medianMs":17,"p95Ms":17,"over100ms":0}
+1440 {"sections":["01","02","03","04","05","06","07","08"],"medianMs":17,"p95Ms":17,"over100ms":0}
+RESULT 0 scripts/scroll-check.cjs
