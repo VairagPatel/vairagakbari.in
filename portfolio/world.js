@@ -2,6 +2,18 @@ import {Group, BoxGeometry, SphereGeometry, TorusGeometry, Mesh, MeshBasicMateri
   Points, PointsMaterial, BufferGeometry, Float32BufferAttribute, InstancedMesh,
   Object3D, ShaderMaterial} from './vendor/three.js'
 
+// Night and day colours share one set of materials, so a theme change recompiles nothing.
+export const day = {value:0}
+const painted = []
+function paint(material, night, light) {
+  painted.push([material, night, light])
+  return material
+}
+export function setTheme(light) {
+  day.value = light ? 1 : 0
+  for(const [material, night, bright] of painted) material.color.setHex(light ? bright : night)
+}
+
 const vertexShader = `
   varying vec3 N, V;
   varying vec2 coord;
@@ -17,7 +29,8 @@ const vertexShader = `
     gl_Position = projectionMatrix * p;
   }`
 function surface(fragment) {
-  return new ShaderMaterial({vertexShader, fragmentShader:`
+  return new ShaderMaterial({uniforms:{day}, vertexShader, fragmentShader:`
+    uniform float day;
     varying vec3 N,V;
     varying vec2 coord;
     void main(){ ${fragment} }`})
@@ -33,7 +46,10 @@ export function landscape() {
     color*=.72+.28*n.x;
     color+=vec3(.22,.7,.9)*(rim+.46*smoothstep(.45,.5,edge));
     if(n.y>.7) color=vec3(.56,1.,.98);
-    gl_FragColor=vec4(color,1.);
+    vec3 paper=mix(vec3(.008,.17,.23),vec3(.02,.55,.62),pow(coord.y,2.))*(.82+.2*n.x);
+    paper=mix(paper,vec3(.62,.9,.9),.6*smoothstep(.45,.5,edge));
+    if(n.y>.7) paper=vec3(.19,.7,.67);
+    gl_FragColor=vec4(mix(color,paper,day),1.);
   `), 21*21)
   group.add(grid)
   const cell = new Object3D()
@@ -69,7 +85,8 @@ export function system() {
     float bands=.52+.19*sin(lat*82.)+.09*cos(lat*160.)+.07*sin(lat*360.);
     vec3 warm=mix(vec3(.83,.14,.045),vec3(1.,.91,.6),bands);
     vec3 color=vec3(.075,.022,.075)+warm*pow(light,.7)+rim*vec3(1.,.48,.21);
-    gl_FragColor=vec4(color,1.);
+    vec3 lit=mix(vec3(.36,.1,.08),warm,pow(light,.6))+rim*vec3(.16,.03,0.);
+    gl_FragColor=vec4(mix(color,lit,day),1.);
   `))
   group.add(planet)
   const orbits=new Group()
@@ -78,7 +95,7 @@ export function system() {
   for(let i=0;i<32;i++){
     if(i===18 || i===19) continue
     const ring = new Mesh(new TorusGeometry(1.29+i*.029,.004+i%5*.0016,6,144),
-      new MeshBasicMaterial({color:[0xff9859,0xfcd3a2,0xb95737,0xffb064][i%4]}))
+      paint(new MeshBasicMaterial(),[0xff9859,0xfcd3a2,0xb95737,0xffb064][i%4],[0xc2551c,0xd8954d,0x7e3320,0xb4641c][i%4]))
     orbits.add(ring)
   }
   const moons = [1.51,1.99,2.32].map((r,i)=>{
@@ -104,7 +121,7 @@ export function sky(scene) {
   for(let i=0;i<4200;i++) vertices.push(random()*36-18,random()*22-11,random()*54-46)
   const geometry=new BufferGeometry()
   geometry.setAttribute('position',new Float32BufferAttribute(vertices,3))
-  const stars=new Points(geometry,new PointsMaterial({size:.025,color:0xbadfff,transparent:true,opacity:.54}))
+  const stars=new Points(geometry,paint(new PointsMaterial({size:.025,transparent:true,opacity:.54}),0xbadfff,0x56628f))
   scene.add(stars)
   return stars
 }
@@ -113,9 +130,9 @@ export function sky(scene) {
 export function gates(scene) {
   const geometry=new TorusGeometry(1,.004,5,128)
   const loops=Array.from({length:12},(_,i)=>{
-    const mesh=new Mesh(geometry,new MeshBasicMaterial({
-      color:0x91bbff,transparent:true,depthWrite:false
-    }))
+    const mesh=new Mesh(geometry,paint(new MeshBasicMaterial({
+      transparent:true,depthWrite:false
+    }),0x91bbff,0x3450c8))
     const j=i
     mesh.position.set(Math.sin(j*.36)*.4,Math.cos(j*.36)*.32,4.1-j*.65)
     mesh.scale.setScalar(1.42+j*.05)
@@ -143,7 +160,9 @@ function enamel(rgb) {
     float key=max(0.,dot(n,normalize(vec3(-.35,.84,.55))));
     float glint=pow(max(0.,dot(reflect(-v,n),normalize(vec3(.4,.65,.5)))),12.);
     vec3 base=vec3(${rgb});
-    gl_FragColor=vec4(base*(.23+.8*key)+rim*(.25+base)+glint*.8,1.);
+    vec3 night=base*(.23+.8*key)+rim*(.25+base)+glint*.8;
+    vec3 noon=mix(base*(.3+.55*key),base*.25,rim*.7)+glint*.55;
+    gl_FragColor=vec4(mix(night,noon,day),1.);
   `)
 }
 
@@ -179,15 +198,15 @@ export function constellation() {
   }
   const cloud=new BufferGeometry()
   cloud.setAttribute('position',new Float32BufferAttribute(dust,3))
-  core.add(new Points(cloud,new PointsMaterial({color:0x99ffdb,size:.014})))
+  core.add(new Points(cloud,paint(new PointsMaterial({size:.014}),0x99ffdb,0x0a7a5a)))
   const rings=[0,1,2].map(i=>{
     const ring=new Mesh(new TorusGeometry(.54+i*.11,.014,8,80),i===1?ice:mint)
     ring.rotation.x=i*1.05
     core.add(ring)
     return ring
   })
-  const dim=new MeshBasicMaterial({color:0x408e86})
-  const bright=new MeshBasicMaterial({color:0x8fffd2})
+  const dim=paint(new MeshBasicMaterial(),0x408e86,0x7fb0a2)
+  const bright=paint(new MeshBasicMaterial(),0x8fffd2,0x066251)
   const beam=new BoxGeometry(.009,.009,1)
   const bead=new SphereGeometry(.049,14,10)
   const forward=group.position.clone().set(0,0,1)
@@ -240,7 +259,7 @@ export function network() {
   const node=new SphereGeometry(.125,16,12)
   const wire=new BoxGeometry(.016,.016,2.12)
   const material=enamel('.44,.54,1.')
-  const line=new MeshBasicMaterial({color:0x8199ff})
+  const line=paint(new MeshBasicMaterial(),0x8199ff,0x4556cc)
   for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
     const joint=new Mesh(node,material)
     joint.position.set(x,y,z)

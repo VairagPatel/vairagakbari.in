@@ -64,7 +64,7 @@ function syncSection() {
   document.querySelector('.hint').textContent=sections[next].id==='about'
     ? (matchMedia('(pointer:coarse)').matches ? 'Touch to scatter' : 'Move to scatter')
     : sections[next].id==='skills' ? 'Select a star' : 'Drag to turn'
-  document.body.style.setProperty('--blue','hsl('+sections[next].dataset.hue+' 92% 74%)')
+  document.body.style.setProperty('--hue',sections[next].dataset.hue)
 }
 addEventListener('scroll',syncSection,{passive:true})
 addEventListener('resize',syncSection)

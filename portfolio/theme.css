@@ -33,8 +33,7 @@
 @font-face { font-family:"Inter Display"; font-weight:700 900; font-display:optional; src:url(/fonts/inter-latin-800-normal.woff2) format("woff2") }
 @font-face { font-family:"Inter fallback"; font-weight:700 900; src:local("Arial Bold"),local("Arial-BoldMT"); size-adjust:103.5%; ascent-override:93.7%; descent-override:23.2%; line-gap-override:0% }
 
-/* The 3D scenes and drawn maps stay on the night palette in both themes. */
-html:has(body.home) { color-scheme:dark }
+/* Drawn maps stay on the night palette in both themes. */
 .lab .map,.lab .city,.board .scene,.career .assembly,#player .console { color-scheme:dark; color:var(--ink) }
 
 :where(h1,h2,h3) { font-family:var(--font-display); font-weight:800 }

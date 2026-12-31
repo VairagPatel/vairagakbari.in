@@ -42,7 +42,7 @@ The first build swapped the font in late and pushed mobile LCP on the home to 5.
 
 ## Limitations
 
-- The 3D home stays dark and has no toggle until #73. Drawn maps, the routing console and the experience rack stay dark in both themes (#75, #77).
+- The 3D home gained both themes later, in [#73](../scenes/README.md). Drawn maps, the routing console and the experience rack stay dark in both themes (#75, #77).
 - The résumé sheet stays white paper in both themes.
 - Heading sizes are still set per page. The shared type scale is defined for the page redesigns (#72 to #77).
 - On a slow first visit the heading may stay in Arial until the next page.
