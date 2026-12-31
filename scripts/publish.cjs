@@ -52,5 +52,6 @@ require("./repos.cjs").load().then(repos=>{
   require("./evidence.cjs").publish(output,repos)
   require("./palette/build.cjs").install(output)
   require("./metadata.cjs")(output)
+  require("./footer.cjs")(output)
   require("./theme.cjs")(output)
 })
