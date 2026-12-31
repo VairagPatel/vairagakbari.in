@@ -22,6 +22,10 @@ function publish(dir = '') {
     // Avoid a blocking round trip for the small shared stylesheet.
     let html = fs.readFileSync(from, 'utf8').replace(
       '<link rel="stylesheet" href="/style.css">', () => '<style>'+css+'</style>')
+    if (file === 'index.html') {
+      html = html.replace('<link rel="stylesheet" href="/landing.css">',
+        () => '<style>'+fs.readFileSync(path.join(source,'landing.css'),'utf8')+'</style>')
+    }
     if (file === 'life/index.html') {
       html = html.replace('<link rel="stylesheet" href="life.css">',
         () => '<style>'+fs.readFileSync(path.join(source,'life/life.css'),'utf8')+'</style>')

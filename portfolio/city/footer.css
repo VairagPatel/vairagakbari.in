@@ -11,8 +11,6 @@ footer.city-footer {
 }
 /* Browsers without light-dark() keep the night palette, as theme.css does. */
 @supports not (color:light-dark(#000,#fff)) { footer.city-footer { --sky-top:#0d1028; --sky-low:#1c2158 } }
-/* The landing's own caption strip stays at the foot of its first screen. */
-body.entry > footer:not(.city-footer) { top:calc(100svh - 84px); bottom:auto }
 body:has(> footer.city-footer) { padding-bottom:0 }
 body.home header { z-index:5 }
 
