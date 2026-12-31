@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 4 mockups · Vairag Akbari</title>
+<style>
+/* Design mockups for #65. Not part of the site build. */
+@font-face{font-family:Display;font-weight:800;src:url(../../../../node_modules/@expo-google-fonts/inter/800ExtraBold/Inter_800ExtraBold.ttf)}
+@font-face{font-family:Text;font-weight:400;src:url(../../../../node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf)}
+@font-face{font-family:Text;font-weight:600;src:url(../../../../node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 Text,Arial,sans-serif;background:#8b8d94;width:1440px}
+.light{--bg:#f7f4ec;--surface:#fffdf8;--ink:#14131a;--soft:#55535f;--line:#14131a1f;--blue:#2945d8;--on-blue:#fff;--mint:#08705c;--warm:#a4500c;
+  --sky1:#cfe0ff;--sky2:#ffe4c4;--far:#a9b6e6;--near:#4b57a8;--win:#fff3c4;--road:#2d3156;--sun:#ff9b54;--glow:#2945d840}
+.dark{--bg:#07080f;--surface:#11131f;--ink:#f4f3ee;--soft:#b6bad0;--line:#ffffff24;--blue:#8aa2ff;--on-blue:#080a18;--mint:#75f5d8;--warm:#ffb45e;
+  --sky1:#07080f;--sky2:#1c2158;--far:#1b2150;--near:#0e1130;--win:#ffd27a;--road:#05060c;--sun:#e9ecff;--glow:#6f8cff80}
+h1,h2,h3{font-family:Display,Arial,sans-serif;font-weight:800;letter-spacing:-.05em;line-height:1}
+em{font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;font-style:italic;font-weight:400;color:var(--blue);letter-spacing:-.025em}
+.row{display:grid;grid-template-columns:720px 720px}
+.board{zoom:.5;width:1440px;background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
+.tag{position:absolute;left:28px;bottom:20px;font:600 22px Text,Arial;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;z-index:5}
+nav{display:flex;align-items:center;gap:38px;font-size:17px}
+.logo{font:800 36px Display,Arial;letter-spacing:-3px}.logo i{font-style:normal;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:14px;border-radius:40px;padding:15px 28px;font-weight:600;font-size:18px;white-space:nowrap}
+.primary{background:var(--blue);color:var(--on-blue);box-shadow:0 10px 34px var(--glow)}
+.quiet{border:1px solid var(--line);background:var(--surface)}
+.search{border:1px solid var(--line);border-radius:30px;padding:9px 18px;color:var(--soft);font-size:15px;width:190px;display:flex;justify-content:space-between}
+.theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px}
+.wide{display:flex;align-items:center;justify-content:space-between;padding:0 72px;height:112px}
+.pillnav{width:900px;margin:26px auto 0;height:76px;border-radius:50px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:0 18px 50px #0003;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 30px}
+.pillnav nav{gap:28px;font-size:16px}.pillnav .btn{padding:11px 22px;font-size:16px}
+.current{border-bottom:3px solid var(--blue);padding-bottom:2px}
+.label{font:600 15px Text,Arial;color:var(--soft);padding:34px 72px 0;letter-spacing:.06em;text-transform:uppercase}
+.hero{padding:74px 72px 96px;display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:center}
+.eyebrow{font:600 27px Text,Arial;color:var(--blue);margin-bottom:18px}
+.hero h1{font-size:112px}.hero em{font-size:128px}
+.hero p{font-size:23px;color:var(--soft);max-width:660px;margin:34px 0 36px}
+.actions{display:flex;gap:18px}
+.photo{width:340px;height:420px;border-radius:200px 200px 24px 24px;object-fit:cover;border:1px solid var(--line)}
+.scene{height:820px}
+.scene .art{position:absolute;right:20px;top:60px;width:700px;height:620px;object-fit:contain}
+.light .art{mix-blend-mode:multiply;filter:invert(1) hue-rotate(180deg) saturate(1.3)}
+.dark .art{mix-blend-mode:screen}
+.scene .copy{padding:76px 72px;position:relative;width:660px}
+.scene h2{font-size:96px}.scene h2 em{font-size:106px}
+.list{margin-top:44px}.list div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:19px 0;font:800 31px Display,Arial;letter-spacing:-.04em}
+.list span{font:400 16px Text,Arial;color:var(--soft);letter-spacing:0}
+.counter{position:absolute;right:60px;bottom:28px;font:600 16px monospace;color:var(--soft)}
+.city{height:660px;background:linear-gradient(var(--sky1),var(--sky2) 80%)}
+.city .words{text-align:center;padding-top:54px;position:relative;z-index:2}
+.city h2{font-size:70px}.city h2 em{font-size:78px}
+.city .actions{justify-content:center;margin-top:28px}
+.city canvas{position:absolute;left:0;bottom:0;width:1440px;height:384px;image-rendering:pixelated}
+.city .tag{color:#fff;mix-blend-mode:difference}
+.phones{background:#8b8d94;display:grid;grid-template-columns:repeat(4,360px)}
+.phone{width:390px;height:780px;zoom:.923;background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
+.bar{margin:12px;height:60px;border-radius:40px;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px}
+.bar .logo{font-size:28px}.bar .theme{width:44px;height:44px}
+.group{display:flex;gap:8px;align-items:center}
+.burger{height:44px;padding:0 18px;border-radius:30px;background:var(--blue);color:var(--on-blue);display:grid;place-items:center;font-weight:600;font-size:14px}
+.phone .hero2{padding:42px 24px}
+.phone .eyebrow{font-size:17px}
+.phone h1{font-size:52px}.phone h1 em{font-size:60px;display:block}
+.phone p{color:var(--soft);font-size:16px;margin:22px 0 26px}
+.phone .btn{width:100%;justify-content:center;margin-bottom:12px;font-size:16px}
+.phone canvas{position:absolute;left:0;bottom:0;width:390px;height:150px;image-rendering:pixelated}
+.sheet{margin:0 12px;border:1px solid var(--line);border-radius:28px;background:var(--surface);padding:16px 20px;box-shadow:0 20px 50px #0004}
+.sheet .search{width:100%;margin-bottom:8px;padding:12px 18px}
+.sheet a{display:flex;justify-content:space-between;min-height:48px;align-items:center;border-bottom:1px solid var(--line);font:800 22px Display,Arial;letter-spacing:-.03em}
+.sheet a:last-child{border:0}
+</style></head><body>
+<div id="boards"></div>
+<template id="t-header"><div class="board" data-name="header">
+  <div class="label">At the top of the page · full width</div>
+  <header class="wide"><span class="logo">VA<i>.</i></span><nav><span class="current">Home</span><span>Work</span><span>Experience</span><span>Lab</span><span>Writing</span></nav>
+    <div class="group"><span class="search">Search <b>⌘K</b></span><span class="theme">◐</span><span class="btn primary">Ask Vairag ↗</span></div></header>
+  <div class="label">After scrolling · floating pill</div>
+  <div class="pillnav"><span class="logo">VA<i>.</i></span><nav><span>Home</span><span class="current">Work</span><span>Experience</span><span>Lab</span><span>Writing</span></nav>
+    <div class="group"><span class="theme">⌕</span><span class="theme">◐</span><span class="btn primary">Ask ↗</span></div></div>
+  <div style="height:80px"></div></div></template>
+<template id="t-hero"><div class="board" data-name="hero"><div class="hero"><div>
+  <div class="eyebrow">Vairag Akbari · AI Software Engineer</div>
+  <h1>I build software<br>for retail teams,<br><em>parcel by parcel.</em></h1>
+  <p>At ELUNO I build the tools that track inventory, route parcels and check orders across stores. Try the engineering decisions behind my public projects.</p>
+  <div class="actions"><span class="btn primary">Enter portfolio →</span><span class="btn quiet">60s recruiter tour →</span></div>
+  </div><img class="photo" src="../../../../portfolio/profile.webp" alt="Vairag Akbari"></div></div></template>
+<template id="t-scene"><div class="board scene" data-name="scene">
+  <img class="art" src="../../../../portfolio/knot.webp" alt="">
+  <div class="copy"><div class="eyebrow">Public projects</div><h2>Selected<br><em>work.</em></h2>
+    <div class="list"><div>SnapCart <span>Grocery delivery</span></div><div>Rydex <span>Rental and ride booking</span></div><div>Graph Explorer <span>Order-to-cash with AI</span></div></div>
+    <div class="actions" style="margin-top:20px"><span class="btn primary">Explore architecture →</span><span class="btn quiet">Try a demo ↗</span></div></div>
+  <div class="counter">04 / 08 · Drag to turn</div></div></template>
+<template id="t-city"><div class="board city" data-name="city">
+  <div class="words"><h2>Let’s build something<br><em>that arrives.</em></h2><div class="actions"><span class="btn primary">Get in touch →</span><span class="btn quiet">View résumé ↗</span></div></div>
+  <canvas width="480" height="128"></canvas></div></template>
+<script>
+// Original pixel art drawn on a 480 × 128 grid. Three vignettes stand for the three projects.
+function city(canvas){
+  const style=getComputedStyle(canvas), c=name=>style.getPropertyValue('--'+name).trim()
+  const g=canvas.getContext('2d'), W=canvas.width, H=canvas.height
+  const box=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)}
+  let seed=7; const rand=n=>(seed=(seed*16807)%2147483647)%n
+  // sun or moon
+  for(let y=-9;y<=9;y++)for(let x=-9;x<=9;x++)if(x*x+y*y<=81)box(W-58+x,18+y,1,1,c('sun'))
+  for(let x=0;x<W;){const w=14+rand(18),h=26+rand(34);box(x,100-h,w,h,c('far'));x+=w+1}
+  for(let x=4;x<W;){const w=20+rand(22),h=16+rand(30);box(x,108-h,w,h,c('near'));box(x+w/2-1|0,104-h,2,4,c('near'))
+    for(let yy=112-h;yy<102;yy+=6)for(let xx=x+3;xx<x+w-3;xx+=5)if(rand(3)===0)box(xx,yy,2,2,c('win'))
+    x+=w+3+rand(8)}
+  // metro viaduct and train
+  box(0,70,W,3,c('near'));for(let x=18;x<W;x+=46)box(x,73,4,35,c('near'))
+  for(let i=0;i<4;i++){box(166+i*25,62,23,8,c('mint'));for(let k=0;k<3;k++)box(169+i*25+k*7,64,4,3,c('road'))}
+  box(0,108,W,20,c('road'));for(let x=4;x<W;x+=22)box(x,118,9,1,c('far'))
+  const wheel=(x,y)=>{box(x,y,5,5,'#05060c');box(x+2,y+2,1,1,'#fff')}
+  // SnapCart: delivery scooter with a box
+  box(52,103,14,11,c('warm'));box(54,106,10,1,c('road'));box(66,109,16,5,c('mint'));box(79,100,3,10,c('mint'));box(76,99,8,2,c('mint'));box(70,101,6,8,c('win'));wheel(64,113);wheel(79,113)
+  // Rydex: car under a pickup pin with a radius
+  box(228,105,30,9,c('blue'));box(234,99,17,7,c('blue'));box(237,101,5,4,c('win'));box(244,101,5,4,c('win'));wheel(231,112);wheel(250,112)
+  box(239,82,9,9,c('warm'));box(241,91,5,3,c('warm'));box(243,94,1,3,c('warm'));box(242,85,3,3,c('road'))
+  for(let a=0;a<360;a+=15)box(Math.round(243+34*Math.cos(a*Math.PI/180)),Math.round(115+8*Math.sin(a*Math.PI/180)),2,1,c('mint'))
+  // Graph Explorer: order → invoice → payment billboard
+  box(382,78,62,28,c('road'));box(384,80,58,24,c('near'));box(396,106,3,4,c('road'));box(427,106,3,4,c('road'))
+  const nodes=[[390,93],[410,84],[430,93]]
+  for(let i=0;i<2;i++){const [a,b]=nodes[i],[d,e]=nodes[i+1];for(let t=0;t<=20;t++)box(Math.round(a+2+(d-a)*t/20),Math.round(b+2+(e-b)*t/20),1,1,c('win'))}
+  nodes.forEach(([x,y],i)=>box(x,y,6,6,c(['mint','warm','mint'][i])))
+}
+const host=document.querySelector('#boards')
+function board(id,theme){const node=document.querySelector('#t-'+id).content.firstElementChild.cloneNode(true)
+  node.classList.add(theme);node.insertAdjacentHTML('beforeend','<div class="tag">'+theme+'</div>');return node}
+for(const id of ['header','hero','scene','city']){
+  const row=document.createElement('div');row.className='row';row.id='row-'+id
+  row.append(board(id,'light'),board(id,'dark'));host.append(row)
+}
+const phones=document.createElement('div');phones.className='phones';phones.id='row-phones'
+const bar=label=>'<div class="bar"><span class="logo">VA<i style="font-style:normal;color:var(--blue)">.</i></span><div class="group"><span class="theme">⌕</span><span class="theme">◐</span><span class="burger">'+label+'</span></div></div>'
+for(const theme of ['light','dark']){
+  phones.insertAdjacentHTML('beforeend','<div class="phone '+theme+'">'+bar('Menu')+'<div class="hero2"><div class="eyebrow">AI Software Engineer · ELUNO</div><h1>I build retail software, <em>parcel by parcel.</em></h1><p>Inventory, parcel routing and order checks, plus public projects you can try.</p><span class="btn primary">Enter portfolio →</span><span class="btn quiet">60s recruiter tour →</span></div><canvas width="160" height="62"></canvas></div>')
+  phones.insertAdjacentHTML('beforeend','<div class="phone '+theme+'">'+bar('Close')+'<div class="sheet"><div class="search">Search portfolio</div>'+['Home','Work','Experience','Lab','Writing','Ask Vairag','Résumé','Contact'].map(t=>'<a>'+t+' <span>→</span></a>').join('')+'</div></div>')
+}
+host.append(phones)
+document.querySelectorAll('.city canvas').forEach(city)
+// Phone horizon: a crop of the same artwork so both sizes stay consistent.
+document.querySelectorAll('.phone canvas').forEach(small=>{
+  const full=document.createElement('canvas');full.width=480;full.height=128
+  small.parentElement.append(full);city(full)
+  small.getContext('2d').drawImage(full,200,66,160,62,0,0,160,62);full.remove()
+})
+</script>
+</body></html>
