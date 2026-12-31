@@ -1,7 +1,9 @@
 body {background:radial-gradient(ellipse 70% 590px at 85% 0,var(--tint-accent),transparent)}
 main {padding:130px var(--edge) 90px;max-width:1660px;margin:auto}
 header span,h1 span {color:var(--mint)}
-h1 {font-size:clamp(64px,8vw,132px)}
+h1 {font-size:var(--text-h1);letter-spacing:-.055em;line-height:1;margin:.3em 0 .25em}
+h1 .accent {display:block;color:var(--accent);letter-spacing:-.02em}
+.lede {max-width:52ch;color:var(--soft);font-size:var(--text-body);line-height:1.55}
 small,output,.info span {color:var(--soft);font:13px monospace}
 small:before {border-color:var(--mint)}
 #filters {display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:end;gap:14px}
@@ -37,3 +39,16 @@ output {min-height:1.25em}
 @media (scripting:none) {
   #filters[hidden],output:empty {display:none}
 }
+/* Project decisions: one column, in reading order, at every width. */
+h2,dd {overflow-wrap:anywhere}
+dl {margin:0 0 20px;font:15px/1.55 Arial}
+dl div {border-top:1px solid var(--line);padding:12px 0}
+dt,.sources b {color:var(--accent);font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.08em}
+dd {margin:4px 0 0;color:var(--soft)}
+.sources,.paths {display:flex;flex-wrap:wrap;align-items:center;column-gap:18px}
+.sources {margin-bottom:14px}
+.sources b {width:100%}
+.sources a,.paths a {display:inline-flex;align-items:center;gap:6px;min-height:44px;font:15px Arial;text-decoration:underline;text-underline-offset:4px}
+.sources code {font:12px monospace;color:var(--muted)}
+.paths a {font-weight:bold}
+a:focus-visible {color:var(--accent)}

@@ -18,5 +18,7 @@ test('rate limits and offline builds retain reviewed push dates',async()=>{
     assert.ok(html.includes(snapshot.find(r=>r.name==='Rydex').pushed.slice(0,10)))
     assert.equal((html.match(/class="case-link"/g)||[]).length,3)
     assert.match(html,/Planning/)
+    // The command palette parses this exact opening tag.
+    assert.equal((html.match(/<article data-category="[^"]+" data-stack="[^"]*" data-repo="[^"]+">/g)||[]).length,(html.match(/<article/g)||[]).length)
   }
 })

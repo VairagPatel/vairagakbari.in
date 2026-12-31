@@ -22,8 +22,13 @@ function render(){
       (!!fields.tech.value&&!card.dataset.stack.split('|').includes(fields.tech.value)) ||
       (!!fields.category.value&&card.dataset.category!==fields.category.value)
     if(!card.hidden) count++
-    const link=card.querySelector('a.case-link')
-    if(link) link.search=query
+  }
+  // Carry the filters through case studies and comparisons, keeping each link's own choices.
+  for(const link of document.querySelectorAll('main a[href^="/work/"]')){
+    const next=new URLSearchParams(link.search)
+    for(const key of Object.keys(fields)) next.delete(key)
+    for(const [key,value] of state) next.set(key,value)
+    link.setAttribute('href',link.pathname+(next.size?'?'+next:'')+link.hash)
   }
   document.querySelector('output').textContent=count?count+' of '+cards.length+' projects':'No matching projects. Try another keyword or reset the filters.'
 }

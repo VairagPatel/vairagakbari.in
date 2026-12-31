@@ -38,8 +38,20 @@ function drawing(index){
   }).join('')
   return '<svg aria-hidden="true" viewBox="-160 -100 320 200"><g>'+lines+'</g></svg>'
 }
+const {headings}=require('./evidence.cjs')
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-module.exports=function gallery(repos){
+// Decision summary, pinned sources and next steps for projects in the evidence index.
+function review(entry,entries){
+  const other=entries[(entries.indexOf(entry)+1)%entries.length]
+  const rows=headings.map(([key,title])=>`<div><dt>${title}</dt><dd>${escape(entry[key])}</dd></div>`).join('')
+  const sources=entry.sources.map(s=>`<a href="${s.url}">${escape(s.label)} ↗ <code>${entry.commit.slice(0,7)}</code></a>`).join('')
+  return `<dl>${rows}</dl>
+      <div class="sources"><b>Pinned source</b>${sources}</div>
+      <nav class="paths" aria-label="Explore ${escape(entry.name)}"><a href="/work/${entry.id}/#evidence">Evidence</a>
+      <a href="/lab/${entry.id}/">Lab</a><a href="/home/?architecture=${entry.id}#work">Architecture</a>
+      <a href="/work/compare/?left=${entry.id}&amp;right=${other.id}">Compare</a></nav>`
+}
+module.exports=function gallery(repos,entries=[]){
   const records=new Map(repos.map(r=>[r.name,r]))
   return Object.entries(projects).filter(([key])=>records.has(key)).map(([key,entry],i)=>{
     const r=records.get(key)
@@ -48,9 +60,11 @@ module.exports=function gallery(repos){
     const date=Date.parse(r.pushed)
     const activity=Number.isFinite(date)?'Last push '+new Date(date).toISOString().slice(0,10):''
     const tech=escape(stack||r.language||'')
+    const reviewed=entries.find(e=>e.id===slug)
     return `<article data-category="${category}" data-stack="${tech}" data-repo="${key}">
       ${slug?drawing(i):''}<div class="info">
       <small>${category} · ${status}</small><h2>${title}</h2><p>${summary}</p>
+      ${reviewed?review(reviewed,entries):''}
       <div class="stack">${tech.split('|').join(' · ')}</div>
       <div class="links">${slug?'<a class="case-link" href="/work/'+slug+'/">Case study →</a>':''}
       <a href="https://github.com/VairagPatel/${key}">GitHub ↗</a>

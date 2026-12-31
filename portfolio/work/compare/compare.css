@@ -1,18 +1,22 @@
 main {max-width:1320px;overflow-wrap:anywhere}
-h1 {font-size:clamp(36px,7vw,88px)}
+h1 {font-size:clamp(40px,7vw,96px)}
 p {color:var(--soft);line-height:1.55}
 #choices:not([hidden]),#answers section {display:grid;grid-template-columns:1fr 1fr auto;gap:22px;align-items:end}
 #choices {margin-top:32px}
 #swap {grid-area:auto;padding-inline:24px}
 #status {font:14px/1.5 monospace;margin:24px 0;color:var(--soft)}
-#answers section {border-top:1px solid var(--line-strong);padding:26px 0;grid-template-columns:20% repeat(2,minmax(0,1fr));align-items:start}
-#answers h2 {font:600 21px/1.25 Arial;letter-spacing:-.03em;margin:0}
+#answers section>div {width:auto}
+#answers section {min-height:0;perspective:none;border-top:1px solid var(--line-strong);padding:22px 0;grid-template-columns:18% repeat(2,minmax(0,1fr));align-items:stretch}
+#answers h2 {font:600 12px/1.5 monospace;color:var(--ink);text-transform:uppercase;letter-spacing:.08em;margin:18px 0 0}
+#answers section>div {border:1px solid var(--line-strong);border-top:3px solid var(--mint);background:var(--surface);border-radius:var(--radius-card);padding:16px 20px}
+#answers section>div+div {border-top-color:var(--violet)}
 #answers h3 {font:600 17px/1.5 Arial;margin:0;color:var(--mint)}
 #answers div+div h3 {color:var(--violet)}
-#answers p {margin:8px 0}
-#answers a {display:inline-block;padding:8px 0;margin-right:14px;text-decoration:underline;text-underline-offset:4px;font:15px/1.5 Arial}
+#answers p {margin:8px 0;max-width:none;font-size:16px}
+#answers a {display:inline-flex;align-items:center;min-height:44px;margin-right:18px;text-decoration:underline;text-underline-offset:4px;font:15px/1.5 Arial}
+#answers [data-key=proposal]>div {border-style:dashed;background:none}
 @media(max-width:760px){
   #choices:not([hidden]),#answers section {grid-template-columns:100%;gap:16px}
-  #answers section {padding:22px 0}
+  #answers h2 {margin-top:0}
   header {flex-wrap:wrap}
 }
