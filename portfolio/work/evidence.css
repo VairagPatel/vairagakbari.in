@@ -1,11 +1,11 @@
-.jump-proof,#evidence a {display:inline-flex;align-items:center;min-height:44px;color:#78f9e4}
-#evidence {margin:48px 0 30px;padding:clamp(20px,4vw,56px);border:1px solid #36545a;border-radius:24px;background:radial-gradient(ellipse at top right,#103035,transparent 65%),#0b131c;scroll-margin-top:24px}
-#evidence .stamp,#evidence h3 {font:600 12px/1.5 monospace;color:#78f9e4;text-transform:uppercase;letter-spacing:.09em;margin:0}
-#evidence .stamp:before {content:"";display:inline-block;width:8px;height:8px;background:#78f9e4;border-radius:50%;margin-right:10px}
+.jump-proof,#evidence a {display:inline-flex;align-items:center;min-height:44px;color:var(--mint)}
+#evidence {margin:48px 0 30px;padding:clamp(20px,4vw,56px);border:1px solid var(--line-strong);border-radius:24px;background:radial-gradient(ellipse at top right,var(--tint-mint),transparent 65%),var(--surface);scroll-margin-top:24px}
+#evidence .stamp,#evidence h3 {font:600 12px/1.5 monospace;color:var(--mint);text-transform:uppercase;letter-spacing:.09em;margin:0}
+#evidence .stamp:before {content:"";display:inline-block;width:8px;height:8px;background:var(--mint);border-radius:50%;margin-right:10px}
 #evidence h2 {font-size:clamp(32px,5vw,68px);margin:.4em 0}
-#evidence p {margin:8px 0 22px;line-height:1.5;color:#d4dfea}
-#evidence .proof {display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding-top:24px;border-block:1px solid #304752}
-#evidence .proof a {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;border-top:1px solid #304752;padding:14px 0}
-#evidence code {font:13px monospace;color:#bdccdb}
-#evidence .more-proof {display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;padding-top:12px;color:#bdccdb}
+#evidence p {margin:8px 0 22px;line-height:1.5;color:var(--soft)}
+#evidence .proof {display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding-top:24px;border-block:1px solid var(--line-strong)}
+#evidence .proof a {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;border-top:1px solid var(--line-strong);padding:14px 0}
+#evidence code {font:13px monospace;color:var(--soft)}
+#evidence .more-proof {display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;padding-top:12px;color:var(--soft)}
 @media(max-width:800px){#evidence .proof {grid-template-columns:1fr}#evidence .more-proof {align-items:start;flex-direction:column;padding-top:20px}}

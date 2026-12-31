@@ -1,8 +1,8 @@
-body {background:radial-gradient(ellipse at 15% 0,#192e57,transparent 54%),#070d18;padding-bottom:5vw}
+body {background:radial-gradient(ellipse at 15% 0,var(--tint-accent),transparent 54%),var(--bg);padding-bottom:5vw}
 header {position:static;max-width:980px;margin:auto;padding:0 20px;gap:22px}
 header a:first-child {margin-right:auto}
-.download {background:#a2f4da;color:#071d21;padding:14px 20px;border-radius:28px;font-weight:bold}
-main {max-width:940px;margin:auto;background:white;color:#172437;padding:clamp(24px,6vw,70px);border-radius:12px;font:17px/1.52 Arial,sans-serif}
+.download {background:var(--mint);color:var(--on-accent);padding:14px 20px;border-radius:28px;font-weight:bold}
+main {color-scheme:light;max-width:940px;margin:auto;background:white;color:#172437;padding:clamp(24px,6vw,70px);border-radius:12px;font:17px/1.52 Arial,sans-serif}
 main a {color:#075e72;text-decoration:underline;text-underline-offset:.14em}
 main a:focus-visible {outline-color:#075e72;box-shadow:none}
 .identity,.row {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px}

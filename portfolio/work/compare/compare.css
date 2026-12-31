@@ -1,14 +1,14 @@
 main {max-width:1320px;overflow-wrap:anywhere}
 h1 {font-size:clamp(36px,7vw,88px)}
-p {color:#c3cfe1;line-height:1.55}
+p {color:var(--soft);line-height:1.55}
 #choices:not([hidden]),#answers section {display:grid;grid-template-columns:1fr 1fr auto;gap:22px;align-items:end}
 #choices {margin-top:32px}
 #swap {grid-area:auto;padding-inline:24px}
-#status {font:14px/1.5 monospace;margin:24px 0;color:#b7c8da}
-#answers section {border-top:1px solid #334259;padding:26px 0;grid-template-columns:20% repeat(2,minmax(0,1fr));align-items:start}
+#status {font:14px/1.5 monospace;margin:24px 0;color:var(--soft)}
+#answers section {border-top:1px solid var(--line-strong);padding:26px 0;grid-template-columns:20% repeat(2,minmax(0,1fr));align-items:start}
 #answers h2 {font:600 21px/1.25 Arial;letter-spacing:-.03em;margin:0}
-#answers h3 {font:600 17px/1.5 Arial;margin:0;color:#75e8df}
-#answers div+div h3 {color:#c4adff}
+#answers h3 {font:600 17px/1.5 Arial;margin:0;color:var(--mint)}
+#answers div+div h3 {color:var(--violet)}
 #answers p {margin:8px 0}
 #answers a {display:inline-block;padding:8px 0;margin-right:14px;text-decoration:underline;text-underline-offset:4px;font:15px/1.5 Arial}
 @media(max-width:760px){

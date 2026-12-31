@@ -1,0 +1,52 @@
+/* Theme tokens, type scale and shared control states. Dark values come first so
+   browsers without light-dark() keep the night palette. */
+:root {
+  --bg:#07080f; --surface:#11131f; --surface-2:#1a1e2e; --ink:#f4f3ee; --soft:#c3c8db; --muted:#a7aec6;
+  --line:#ffffff24; --line-strong:#6d7794;
+  --accent:#8aa2ff; --on-accent:#080a18; --mint:#75f5d8; --warm:#ffb45e; --violet:#d0b8ff; --danger:#ff9a9a;
+  --tint-accent:#141c45; --tint-mint:#0e2e2d; --tint-warm:#2a1c18;
+}
+@supports (color:light-dark(#000,#fff)) {
+  :root {
+    color-scheme:light dark;
+    --bg:light-dark(#f7f4ec,#07080f); --surface:light-dark(#fffdf8,#11131f); --surface-2:light-dark(#ece8dc,#1a1e2e);
+    --ink:light-dark(#14131a,#f4f3ee); --soft:light-dark(#3f3d49,#c3c8db); --muted:light-dark(#55535f,#a7aec6);
+    --line:light-dark(#14131a24,#ffffff24); --line-strong:light-dark(#77747f,#6d7794);
+    --accent:light-dark(#2945d8,#8aa2ff); --on-accent:light-dark(#fffdf8,#080a18);
+    --mint:light-dark(#066251,#75f5d8); --warm:light-dark(#8a4008,#ffb45e);
+    --violet:light-dark(#6232b4,#d0b8ff); --danger:light-dark(#a51f18,#ff9a9a);
+    --tint-accent:light-dark(#e6e9fb,#141c45); --tint-mint:light-dark(#dfeee6,#0e2e2d); --tint-warm:light-dark(#f8e8da,#2a1c18);
+  }
+  :root[data-theme=light] { color-scheme:light }
+  :root[data-theme=dark] { color-scheme:dark }
+}
+:root {
+  --focus:var(--accent);
+  --code-bg:var(--surface-2); --code-ink:var(--mint);
+  --chart-1:var(--accent); --chart-2:var(--mint); --chart-3:var(--warm); --scene-label:var(--ink);
+  --font-display:"Inter Display","Inter fallback",Arial,sans-serif;
+  --font-accent:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --text-h1:clamp(2.5rem,7vw,7rem); --text-h2:clamp(1.75rem,4vw,3.75rem); --text-h3:clamp(1.2rem,1.8vw,1.6rem);
+  --text-body:clamp(1rem,.95rem + .25vw,1.2rem); --text-caption:.8125rem;
+  --radius-card:20px; --radius-pill:999px; --control:44px;
+}
+@font-face { font-family:"Inter Display"; font-weight:700 900; font-display:optional; src:url(/fonts/inter-latin-800-normal.woff2) format("woff2") }
+@font-face { font-family:"Inter fallback"; font-weight:700 900; src:local("Arial Bold"),local("Arial-BoldMT"); size-adjust:103.5%; ascent-override:93.7%; descent-override:23.2%; line-gap-override:0% }
+
+/* The 3D scenes and drawn maps stay on the night palette in both themes. */
+html:has(body.home) { color-scheme:dark }
+.lab .map,.lab .city,.board .scene,.career .assembly,#player .console { color-scheme:dark; color:var(--ink) }
+
+:where(h1,h2,h3) { font-family:var(--font-display); font-weight:800 }
+:where(.accent) { font-family:var(--font-accent); font-style:italic; font-weight:400; color:var(--accent) }
+:where(button,input,select,textarea) { min-height:var(--control) }
+:where(input[type=checkbox],input[type=radio]) { min-height:0 }
+button.theme-toggle.theme-toggle {
+  display:inline-grid; place-items:center; flex:none; width:var(--control); height:var(--control); padding:0; margin:0;
+  border:1px solid var(--line-strong); border-radius:50%; background:var(--surface); color:var(--ink); cursor:pointer; font:20px/1 Arial,sans-serif;
+}
+.theme-toggle::before { content:'◐' }
+.theme-toggle[aria-pressed=true]::before { content:'◑' }
+@media(scripting:none) { button.theme-toggle.theme-toggle { display:none } }
+@media print { button.theme-toggle.theme-toggle { display:none } }
+button.theme-toggle.floating { position:absolute; z-index:6; top:14px; right:max(14px,3vw) }
