@@ -31,7 +31,7 @@ All of it is already published on the site. The headline is the experience page'
 
 ## Checks
 
-- 34 Node tests, the release check and 24 browser suites pass. `metadata.browser.cjs` needs a Netlify preview and was not run.
+- 34 Node tests, the release check and 24 browser suites pass. On the [preview of #90](https://deploy-preview-90--vairagakbari.netlify.app/), `landing.browser.cjs` and `metadata.browser.cjs` pass.
 - `landing.browser.cjs`: first and repeat visit, keyboard activation and Back for all three actions, no scene requests, readable text at the start of the entrance without the web font, and the no-script page.
 - axe reports no violations at 390 and 1440 px in either theme.
 
@@ -48,7 +48,7 @@ Transfer after scrolling to the footer art: 52.9 KB at 390 px and 88.7 KB at 144
 
 ## Limitations
 
-- Not yet checked on a Netlify preview. Chrome on macOS with emulated sizes; no physical phone, Safari or Firefox.
+- Lighthouse was not run on the Netlify preview. Chrome on macOS with emulated sizes; no physical phone, Safari or Firefox.
 - The floating search button sits over the tour links in the first viewport at 320 px. The compact header (#69) hides it there.
 - The desktop floating header (#68) and compact header (#69) are separate branches and are not in these captures.
 
