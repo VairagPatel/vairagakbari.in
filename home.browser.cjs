@@ -16,6 +16,18 @@ async function verify() {
       page.on('pageerror',e=>errors.push(e.message))
       const counter = () => page.locator('.caption b').textContent()
       const shot = async () => { await page.waitForTimeout(250); return page.screenshot({clip:{x:0,y:100,width:700,height:700}}) }
+      // The GPU can round a background gradient differently by a level or two between frames.
+      const changed = (first,second) => page.evaluate(async images=>{
+        const pixels = await Promise.all(images.map(async data=>{
+          const image = new Image()
+          image.src = 'data:image/png;base64,'+data
+          await image.decode()
+          const context = new OffscreenCanvas(image.width,image.height).getContext('2d')
+          context.drawImage(image,0,0)
+          return context.getImageData(0,0,image.width,image.height).data
+        }))
+        return pixels[0].some((value,i)=>Math.abs(value-pixels[1][i])>4)
+      },[first,second].map(buffer=>buffer.toString('base64')))
       const one = async () => assert.equal(await page.locator('canvas').count(),1)
 
       for (const [i,id] of ids.entries()) {
@@ -33,12 +45,12 @@ async function verify() {
       await page.goto(home())
       await page.waitForSelector('body.live.paused')
       const still = await shot()
-      assert(still.equals(await shot()),scheme+' paused scene moved')
+      assert(!await changed(still,await shot()),scheme+' paused scene moved')
 
       // The toggle recolours the running scene without a reload.
       await page.evaluate(()=>{ window.sameDocument=true })
       await page.locator('.theme-toggle').click()
-      assert(!still.equals(await shot()),scheme+' theme toggle did not repaint')
+      assert(await changed(still,await shot()),scheme+' theme toggle did not repaint')
       await page.locator('.theme-toggle').click()
       assert.equal(await page.evaluate(()=>window.sameDocument),true)
 
@@ -50,7 +62,7 @@ async function verify() {
       await page.mouse.move(520,450,{steps:8})
       await page.mouse.up()
       await page.waitForTimeout(250)
-      assert(!before.equals(await page.screenshot({clip:{x:0,y:200,width:650,height:550}})),scheme+' drag')
+      assert(await changed(before,await page.screenshot({clip:{x:0,y:200,width:650,height:550}})),scheme+' drag')
 
       // Scroll stops follow the viewport.
       for (const [width,height] of [[390,844],[320,568],[768,1024],[1200,800],[1440,900]]) {
@@ -82,7 +94,7 @@ async function verify() {
       await page.waitForSelector('body:not(.live)')
       await page.evaluate(()=>window.loser.restoreContext())
       await page.waitForSelector('body.live')
-      assert(live.equals(await shot()),scheme+' restored scene differs')
+      assert(!await changed(live,await shot()),scheme+' restored scene differs')
 
       await page.emulateMedia({reducedMotion:'no-preference'})
       await page.goto(home('#work'))

@@ -21,7 +21,7 @@ Light on the left, dark on the right. Rows are the eight scenes, then the footer
 ## Checks
 
 - `home.browser.cjs`, both themes: eight deep links, live theme toggle, drag, five viewport sizes, footer handoff, context loss and restore, reduced motion, ten architecture toggles, one canvas, and readable HTML without scripts or WebGL.
-- 34 Node tests pass. 23 of 24 browser suites pass. `metadata.browser.cjs` needs Netlify redirects and returns 404 on a local server.
+- 34 Node tests pass. 23 of 24 browser suites pass. `metadata.browser.cjs` needs Netlify redirects, so it fails on a local server and passes on the [deploy preview](https://deploy-preview-91--vairagakbari.netlify.app/home/). `home.browser.cjs` passes on both.
 - `portfolio.browser.cjs` expected no button in the home header. It now allows the theme toggle.
 
 ## Against the base branch
