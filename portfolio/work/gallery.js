@@ -27,7 +27,7 @@ function render(){
   }
   document.querySelector('output').textContent=count?count+' of '+cards.length+' projects':'No matching projects. Try another keyword or reset the filters.'
 }
-document.querySelector('button').onclick=()=>{
+document.querySelector('#filters button').onclick=()=>{
   for(const field of Object.values(fields)) field.value=''
   render()
   fields.q.focus()
