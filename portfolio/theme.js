@@ -17,6 +17,12 @@
   }
   read()
   apply()
+  // Motion is skipped for deep links, Back, background tabs and keyboard use. Set before first paint.
+  const still = () => { root.dataset.still = '' }
+  if (location.hash || location.search || document.hidden ||
+      performance.getEntriesByType('navigation')[0]?.type === 'back_forward') still()
+  addEventListener('hashchange', still)
+  addEventListener('keydown', event => { if (event.key === 'Tab') still() })
   document.addEventListener('DOMContentLoaded', apply)
   document.addEventListener('click', event => {
     if (!event.target.closest?.('.theme-toggle')) return
