@@ -100,12 +100,13 @@ async function run(){
     assert.ok(inHeader.every((x,i)=>!i||x>inHeader[i-1]),'home tab order '+tabbed)
     await home.close()
 
-    // Below the breakpoint the new parts are hidden and the floating search stays. 720 is 200% zoom at 1440.
+    // Below the breakpoint the new parts are hidden and the compact header (#69) takes over. 720 is 200% zoom at 1440.
     for(const width of [1199,720,390,320]){
       const page=await browser.newPage({viewport:{width,height:800}})
       await page.goto(base+'work/',{waitUntil:'networkidle'})
-      assert.equal(await page.locator('.wide-only:visible').count(),0,String(width))
-      assert.ok(await page.locator('#launch').isVisible())
+      assert.ok(await page.locator('.wide-only').evaluateAll(parts=>parts.every(el=>getComputedStyle(el).display==='none')),String(width))
+      assert.ok(await page.locator('#site-bar .bar-search').isVisible(),String(width))
+      assert.equal(await page.locator('#launch').isVisible(),false,String(width))
       assert.equal(await page.locator('header').evaluate(el=>getComputedStyle(el).position),'absolute')
       await page.close()
     }
