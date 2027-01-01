@@ -14,8 +14,12 @@ h1 {font-size:clamp(40px,6.4vw,92px);margin:10px 0 40px;text-wrap:balance}
 h1 .accent {color:var(--accent);letter-spacing:-.025em}
 h2 {font-size:clamp(28px,3vw,42px);margin:9px auto 12px}
 figure {margin:0 auto 56px;width:min(90vw,640px);display:flex;flex-direction:column;align-items:center}
-.ready {display:grid;isolation:isolate;touch-action:pan-y pinch-zoom}
-.ready figure {grid-area:1/1;margin-bottom:0}
+/* The deck is stacked from the first paint. Until life.js has set it up, only the first milestone
+   shows and the controls keep their space. :where keeps print styles able to override this. */
+.stacked :where(#deck) {display:grid;isolation:isolate;touch-action:pan-y pinch-zoom}
+.stacked :where(#deck) figure {grid-area:1/1;margin-bottom:0}
+.stacked :where(#deck:not(.ready)) figure:not(:first-child) {visibility:hidden}
+.stacked :where(#deck:not(.ready))+.controls {display:flex;visibility:hidden}
 .left,.right {z-index:-1;opacity:.56;transform-origin:50% 30%}
 .left {transform:translateX(-47%) rotate(-13deg) scale(.82)}
 .right {transform:translateX(47%) rotate(13deg) scale(.82)}
@@ -49,7 +53,7 @@ dialog p b {display:block;color:var(--ink);font-size:18px}
 .art.missing span {max-width:44ch;font:14px/1.5 Arial;letter-spacing:0;text-transform:none;color:var(--soft);font-weight:normal}
 @media(prefers-reduced-motion:no-preference){
  .ready figure {transition:transform .5s ease,opacity .4s}
- .active>:first-child {animation:float 6s ease-in-out infinite alternate}
+ .active>:first-child,.stacked :where(#deck:not(.ready)) figure:first-child>:first-child {animation:float 6s ease-in-out infinite alternate}
  @keyframes float {from{transform:translateY(-4px) rotate(-1deg)}to{transform:translateY(5px) rotate(1deg)}}
 }
 @media(max-width:620px){
