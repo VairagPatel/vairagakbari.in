@@ -1,7 +1,7 @@
 profile,run,performance,accessibility,lcp_ms,cls,tbt_ms
-mobile,1,92,100,975,0,338
-mobile,2,100,100,973,0,20
-mobile,3,100,100,987,0,32
-desktop,1,100,100,328,0,0
-desktop,2,100,100,325,0,0
-desktop,3,100,100,325,0,0
+mobile,1,100,100,1053,0,15
+mobile,2,100,100,1051,0,10
+mobile,3,100,100,1052,0,13
+desktop,1,100,100,362,0,0
+desktop,2,100,100,365,0,0
+desktop,3,100,100,363,0,0

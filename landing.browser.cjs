@@ -43,7 +43,7 @@ async function verify() {
       for (const [href,path] of [['/home/','/home/'],['/work/','/work/'],['/resume/','/resume/']]) {
         await page.goto(url,{waitUntil:'networkidle'})
         const link = page.locator('.hero-actions a[href="'+href+'"]')
-        for (let i=0;i<10 && !await link.evaluate(el=>el===document.activeElement);i++) await page.keyboard.press('Tab')
+        for (let i=0;i<30 && !await link.evaluate(el=>el===document.activeElement);i++) await page.keyboard.press('Tab')
         assert.notEqual(await link.evaluate(el=>getComputedStyle(el).outlineStyle),'none',href)
         await page.keyboard.press('Enter')
         await page.waitForURL(at(path))

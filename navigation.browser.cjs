@@ -10,20 +10,25 @@ async function run(){
       page.setDefaultTimeout(9000)
       await page.goto(base+'home/')
       await page.waitForSelector('.live')
-      await page.waitForSelector('header input[type=search]')
-      assert.ok(await page.evaluate(()=>{
-        const boxes=[...document.querySelectorAll('header > *, .caption > *')].map(el=>el.getBoundingClientRect())
+      const compact=width<1200
+      await page.waitForSelector(compact?'#site-bar':'header input[type=search]')
+      assert.ok(await page.evaluate(compact=>{
+        const header=compact?'#site-bar .bar-pill > *':'header > *:not(.wide-only)'
+        const boxes=[...document.querySelectorAll(header+', .caption > *')].map(el=>el.getBoundingClientRect())
         return boxes.every(r=>r.left>=0&&r.right<=innerWidth&&r.width>0&&r.bottom<=innerHeight)&&
-          document.querySelector('.ask-link').offsetHeight===44&&document.querySelector('.hint').textContent==='Drag to turn'
-      }),String(width))
+          (compact||document.querySelector('.ask-link').offsetHeight===44)&&document.querySelector('.hint').textContent==='Drag to turn'
+      },compact),String(width))
       if(process.env.CAPTURE) await page.screenshot({path:'/tmp/nav'+width+'.png'})
-      await page.focus('header input')
+      if(compact) await page.locator('#site-bar .bar-search').tap()
+      else await page.focus('header input')
       await page.keyboard.type('snapcart')
       await page.waitForSelector('#results [role=option]')
       await page.keyboard.press('Enter')
       await page.waitForURL(base+'work/snapcart/')
       await page.goBack()
-      await page.waitForSelector('header input')
+      await page.waitForSelector('header input',{state:'attached'})
+      // The search returns with its words (#76). Close it before moving on.
+      await page.getByRole('combobox',{name:'Search portfolio destinations'}).press('Escape')
       await page.goto(base+'home/#skills')
       await page.reload()
       await page.waitForSelector('nav [aria-current][href="#skills"]',{state:'attached'})

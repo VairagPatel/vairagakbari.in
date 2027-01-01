@@ -24,16 +24,16 @@ All of it is already published on the site. The headline is the experience page'
 
 ## Changes from before
 
-- **Enter 3D Home** is the primary action, with direct **View work** and **Résumé** paths. "Skip to work" now goes to `/work/`.
+- **Enter 3D Home** is the primary action, with direct **View work** and **Résumé** paths. "Skip to work" now goes to `/work/`; the desktop header's Work link takes its place at wide widths.
 - The portrait replaces the orbit drawing. Screens up to 900 px wide do not download it.
 - `/` does not request the scene bundle. Title, description, share card and the tour addresses are unchanged.
 - **Inherited fix:** the footer branch gives `<html>` the id `top`, so the 3D home's `#top h1` size applied to every page's heading. The rule is now `section#top h1`.
 
 ## Checks
 
-- 34 Node tests, the release check and 24 browser suites pass. On the [preview of #90](https://deploy-preview-90--vairagakbari.netlify.app/), `landing.browser.cjs` and `metadata.browser.cjs` pass.
+- 35 Node tests, the release check and the local browser suites pass with `main` merged in (the floating headers from #68 and #69 included). `pages.browser.cjs` and `metadata.browser.cjs` need Netlify redirects and are run on the preview. On the [preview of #90](https://deploy-preview-90--vairagakbari.netlify.app/), `landing.browser.cjs` and `metadata.browser.cjs` pass.
 - `landing.browser.cjs`: first and repeat visit, keyboard activation and Back for all three actions, no scene requests, readable text at the start of the entrance without the web font, and the no-script page.
-- axe reports no violations at 390 and 1440 px in either theme.
+- axe reports no violations at 1440 px. At 390 px it reports the compact header's logo as outside a landmark (`region`), on every page.
 
 ## Speed and size
 
@@ -41,17 +41,14 @@ Local gzip server, Lighthouse 13.9.1, medians of three cold runs ([all runs](lig
 
 | Profile | Performance | Accessibility | LCP (ms) | CLS | TBT (ms) |
 |---|---:|---:|---:|---:|---:|
-| Mobile | 100 | 100 | 975 | 0 | 32 |
-| Desktop | 100 | 100 | 325 | 0 | 0 |
+| Mobile | 100 | 100 | 1052 | 0 | 13 |
+| Desktop | 100 | 100 | 363 | 0 | 0 |
 
-Transfer after scrolling to the footer art: 52.9 KB at 390 px and 88.7 KB at 1440 px (ceiling 110 KB).
+Transfer after scrolling to the footer art: 61.9 KB at 390 px and 101.2 KB at 1440 px (ceiling 110 KB).
 
 ## Limitations
 
 - Lighthouse was not run on the Netlify preview. Chrome on macOS with emulated sizes; no physical phone, Safari or Firefox.
-- The floating search button sits over the tour links in the first viewport at 320 px. The compact header (#69) hides it there.
-- The desktop floating header (#68) and compact header (#69) are separate branches and are not in these captures.
-
 ## Reproduce
 
 Serve `site-output/` on port 8080.

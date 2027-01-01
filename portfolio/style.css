@@ -386,9 +386,6 @@ body.simple-flow .stage,body.simple-flow .hint {visibility:hidden}
 .guide-top,.guide-actions {display:flex;justify-content:space-between;align-items:center}
 .guide-top strong {font-size:32px;letter-spacing:-3px}
 .guide article {align-self:center;width:min(100%,680px);margin:32px auto}
-#progress {display:flex;gap:6px;margin-bottom:28px}
-#progress i {flex:1;height:4px;background:color-mix(in srgb,var(--ink) 19%,transparent)}
-#progress .filled {background:var(--accent)}
 .guide h1 {font-size:clamp(37px,7vw,78px);line-height:1.04;letter-spacing:-.055em}
 .guide p {color:var(--soft);font-size:clamp(17px,2vw,22px);line-height:1.55}
 #evidence {color:var(--accent);text-decoration:underline;text-underline-offset:5px}

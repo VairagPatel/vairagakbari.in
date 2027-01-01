@@ -10,7 +10,9 @@ async function run(){
       const errors=[]
       page.on('pageerror',e=>errors.push(e.message))
       const input=page.getByRole('combobox',{name:/Search portfolio destinations|Portfolio command/})
-      const launch=page.locator('#launch')
+      // Wide pages without a search field use the header button instead of the floating one.
+      const launcher=width<1200?'#site-bar .bar-search':'#launch:visible, .site-search:visible'
+      const launch=page.locator(launcher)
       const click=el=>width<600?el.tap():el.click()
       await page.goto(base+'home/')
       await page.waitForSelector('body.live')
@@ -24,7 +26,7 @@ async function run(){
       await input.fill('no-such-project')
       await page.getByText(/No matches. Try “Rydex”/).waitFor()
       await input.press('Escape')
-      await page.waitForSelector('#launch:focus')
+      await page.waitForSelector(launcher+':focus')
       await page.keyboard.press('Control+k')
       await input.fill('Rydex')
       assert.ok(await page.locator('#results [role=option]').count()>=3)
