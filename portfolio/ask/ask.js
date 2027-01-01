@@ -15,18 +15,37 @@ function finish(message,retry=false){
   result.replaceChildren(message)
   if(restoreFocus) question.focus({preventScroll:true})
 }
+const destination=item=>item.closest('.group').querySelector('h3').textContent
+function element(tag,text,props){
+  return Object.assign(document.createElement(tag),{textContent:text},props)
+}
+// A miss still leads somewhere: the answers for each destination, or Vairag.
+function miss(message){
+  const links=element('nav','')
+  links.setAttribute('aria-label','Browse answers by destination')
+  for(const group of document.querySelectorAll('#faq .group')){
+    links.append(element('a',group.querySelector('h3').textContent,{href:'#'+group.id}))
+  }
+  links.append(element('a','Contact Vairag ↗',{href:'/home/#contact'}))
+  const content=document.createDocumentFragment()
+  content.append(element('p',message),links)
+  return content
+}
+// For the way back, store only which public answer and link were used, never the question.
+function remember(event,id,link,listed){
+  if(event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return
+  history.replaceState({...history.state,faqId:id,faqLink:link.getAttribute('href'),faqList:listed},'')
+}
 function answer(id){
   const source=faq.find(item=>item.id===id)
   if(!source){
-    finish(id==='restricted'?'I can only share public portfolio information. Private details are unavailable.':'I couldn’t verify that from the public portfolio. Try one of the questions below or contact Vairag.')
+    finish(miss(id==='restricted'?'I can only share public portfolio information. Private details are unavailable.':'I couldn’t verify that from the public portfolio. Browse answers by destination, try a question below or contact Vairag.'))
     return
   }
   const content=document.createDocumentFragment()
+  content.append(element('small',destination(source)))
   for(const child of source.querySelectorAll('p,a')) content.append(child.cloneNode(true))
-  // Store only a public FAQ identifier, never the question.
-  for(const link of content.querySelectorAll('a')){
-    link.onclick=()=>history.replaceState({...history.state,faqId:id},'')
-  }
+  for(const link of content.querySelectorAll('a')) link.onclick=event=>remember(event,id,link,false)
   finish(content)
 }
 function ask(){
@@ -70,7 +89,13 @@ function clearPanel(){
 }
 get('clear').onclick=()=>{clearPanel();question.focus()}
 window.addEventListener('pagehide',clearPanel)
-for(const item of faq.slice(0,3)){
+// Opening a link from the list remembers that answer too.
+get('faq').addEventListener('click',event=>{
+  const link=event.target.closest('details a')
+  if(link) remember(event,link.closest('details').id,link,true)
+})
+// The three live examples make the first prompts.
+for(const item of ['example-cutoff','example-disconnect','example-invoice'].map(id=>get(id)).filter(Boolean)){
   const button=document.createElement('button')
   button.textContent=item.querySelector('summary').textContent
   button.onclick=()=>{question.value=button.textContent;update();ask()}
@@ -78,15 +103,18 @@ for(const item of faq.slice(0,3)){
 }
 get('panel').hidden=false
 
+// Back returns to the link that was followed, with its answer showing again.
 window.addEventListener('pageshow',()=>{
-  const id=history.state?.faqId
-  const item=faq.find(entry=>entry.id===id)
+  const {faqId,faqLink,faqList,...state}=history.state||{}
+  const item=faq.find(entry=>entry.id===faqId)
   if(!item) return
-  const {faqId,...state}=history.state
   history.replaceState(state,'')
-  question.value=item.querySelector('summary').textContent
-  update()
-  answer(id)
-  question.focus()
-  question.select()
+  if(faqList) item.open=true
+  else {
+    question.value=item.querySelector('summary').textContent
+    update()
+    answer(faqId)
+  }
+  const link=[...(faqList?item:result).querySelectorAll('a')].find(a=>a.getAttribute('href')===faqLink)
+  ;(link||question).focus()
 })

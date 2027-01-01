@@ -41,7 +41,7 @@ function show(i,n,save=true){
   byId('event').textContent=item.firstElementChild.textContent
   byId('explain').textContent=item.lastChild.textContent.trim()
   const values=(item.dataset.state||'Home|Home|Synced').split('|')
-  document.querySelectorAll('#player dd').forEach((el,j)=>el.textContent=values[j])
+  document.querySelectorAll('#player dd').forEach((el,j)=>el.textContent=el.dataset.value=values[j])
   byId('previous').setAttribute('aria-disabled',step===0)
   byId('next').setAttribute('aria-disabled',done)
   if(save) history.replaceState(null,'','?scenario='+story.id+'&step='+(step+1)+'#walkthrough')

@@ -1,77 +1,80 @@
-.lab {background:radial-gradient(ellipse at 10% 0,var(--tint-accent),transparent 52%),var(--bg)}
-.lab main {margin-top:12px}
-.lab h1 {font-size:clamp(38px,6vw,80px);margin:12px 0}
-.lab .lead {max-width:74ch}
 .toolbar,.bar,#citations {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.toolbar {margin:24px 0 16px}
-.toolbar select {max-width:270px}
-label,.bar,code {font:14px monospace}
-label,.bar span {color:var(--soft)}
-button {cursor:pointer;min-height:44px;padding:8px 14px;border:1px solid var(--line-strong);border-radius:10px;background:var(--tint-accent);color:var(--ink);font:600 15px Arial}
-button:hover {border-color:var(--mint)}
-#toggle {background:var(--mint);color:var(--on-accent)}
-#reset {margin-left:auto;background:transparent}
-.board,.split>div,details,#example {background:var(--surface);border:1px solid var(--line-strong);border-radius:20px}
-.board {padding:22px;background:radial-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(125deg,var(--tint-accent),var(--tint-accent))}
+.toolbar {margin-bottom:12px}
+.lab main .toolbar select {max-width:270px}
+#app label {font:700 12px/1.5 Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.bar,code {font:14px monospace}
 .bar {justify-content:space-between}
-#graph {display:grid;grid-template-columns:repeat(5,1fr);gap:4%;margin:24px 0 18px}
-#graph button {display:grid;justify-items:center;align-content:center;gap:8px;position:relative;min-width:0;padding:18px 4px;background:var(--tint-accent);border-radius:16px}
-#graph button+button:before {content:"";position:absolute;right:100%;top:50%;width:25%;border-top:2px dashed var(--line-strong)}
-#graph .linked {border-color:var(--mint)}
-#graph .linked+.linked:before {border-top:2px solid var(--mint)}
-#graph button[aria-pressed=true] {outline:2px solid var(--mint);outline-offset:3px;background:var(--tint-mint)}
-#graph button:focus-visible {box-shadow:0 0 0 7px #6559c8;outline:3px solid var(--line-strong)}
-#graph svg {width:28px;fill:none;stroke:var(--mint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar span {color:var(--soft)}
+#reset {margin-left:auto}
+.board,.split>div,#example {background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-card)}
+.board {padding:16px 22px;background:radial-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px) 0 0/16px 16px,var(--tint-accent)}
+#graph {display:grid;grid-template-columns:repeat(5,1fr);gap:4%;margin:14px 0 12px}
+#graph button {display:grid;justify-items:center;align-content:center;gap:5px;position:relative;min-width:0;padding:12px 4px;background:var(--surface);border-radius:16px}
+#graph button+button::before {content:"";position:absolute;right:100%;top:50%;width:25%;border-top:2px dashed var(--line-strong)}
+#graph svg {width:26px;fill:none;stroke:var(--mint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #graph code {color:var(--soft);font-size:13px}
-#graph .absent,#graph .conflict {color:var(--warm);background:var(--surface-2);border-color:var(--warm)}
-#graph .absent {border-style:dashed}
+#graph em {font:700 12px/1.4 Arial;white-space:nowrap;padding:2px 9px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);color:var(--soft)}
+#graph .linked {border-color:var(--mint)}
+#graph .linked+.linked::before {border-top:2px solid var(--mint)}
+#graph .linked em {border-color:var(--mint);color:var(--mint)}
+#graph .absent,#graph .conflict {color:var(--warm);background:var(--tint-warm);border-color:var(--warm)}
+#graph .absent {border:2px dashed var(--warm)}
+#graph .conflict {border:4px double var(--warm)}
 #graph :is(.absent,.conflict) svg {stroke:var(--warm)}
+#graph :is(.absent,.conflict) em {border-color:var(--warm);color:var(--warm)}
+#graph button[aria-pressed=true] {outline:2px solid var(--mint);outline-offset:3px;background:var(--tint-mint)}
 #graph :is(.absent,.conflict)[aria-pressed=true] {outline-color:var(--warm);background:var(--tint-warm)}
-.keyline {font-size:14px;color:var(--soft)}
-.split,.notes {display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:16px 0}
-.split>div,#example {padding:22px;min-width:0}
-.reason select {margin-top:10px}
-.lab h2 {font-size:clamp(21px,2vw,28px);line-height:1.15;letter-spacing:-.04em;margin:14px 0 8px}
+#graph button:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+.lab main .keyline {font-size:13px;line-height:1.5;color:var(--soft)}
+.split {display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:12px 0}
+.split>div,#example {padding:18px 22px;min-width:0}
+.lab main .reason select {margin-top:6px}
+.lab main .split h2,.lab main #example h2 {font-size:clamp(21px,2vw,26px);line-height:1.2;letter-spacing:-.03em;margin:10px 0 6px}
 #verdict {color:var(--warm)}
 #verdict[data-kind=verified] {color:var(--mint)}
-#citations {margin-top:14px;gap:6px}
-#citations button {padding:6px;font:13px monospace;color:var(--accent)}
-dl {display:grid;grid-template-columns:auto 1fr;gap:12px;margin:18px 0}
+/* The verdict has its own mark: a solid circle, a dashed circle or a double square. */
+#verdict::before {content:'?';content:'?' / '';display:inline-grid;place-items:center;width:1.3em;height:1.3em;margin-right:10px;border:2px dashed currentColor;border-radius:50%;vertical-align:-.2em;font-size:.8em}
+#verdict[data-kind=verified]::before {content:'✓';content:'✓' / '';border-style:solid}
+#verdict[data-kind=conflict]::before {content:'≠';content:'≠' / '';border:4px double currentColor;border-radius:6px}
+#citations {margin-top:12px;gap:6px}
+.lab main #citations button {padding:6px 12px;font:700 13px monospace;color:var(--accent)}
+.inspect small {font:700 12px/1.5 Arial;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+dl {display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:12px 0}
 dt {color:var(--soft)}
 dd {margin:0;text-align:right}
-#path {border-top:1px solid var(--line-strong);padding-top:12px;font:14px/1.7 monospace;color:var(--mint)}
-details {padding:6px 18px}
-summary {cursor:pointer;color:var(--mint);line-height:44px}
+.lab main #path {border-top:1px solid var(--line-strong);padding-top:10px;font:14px/1.7 monospace;color:var(--mint)}
 table {width:100%;border-collapse:collapse;text-align:left}
 caption {text-align:left;color:var(--soft);padding:10px 0}
 td,th {padding:6px;border-bottom:1px solid var(--line-strong)}
-td button[aria-pressed=true] {border-color:var(--mint);color:var(--mint)}
-.notes {margin-top:30px}
-.notes p {max-width:56ch;margin-bottom:14px}
-@media(prefers-reduced-motion:no-preference){#graph button {transition:background .22s,border-color .22s}}
+.lab main td button[aria-pressed=true] {border-color:var(--mint);color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}
+.lab main .notes p {max-width:56ch;margin-bottom:14px}
+@media(prefers-reduced-motion:no-preference){.lab main #graph button {transition:background .22s,border-color .22s}}
 @media(max-width:800px){
- .split,.notes {grid-template-columns:100%}
- .toolbar select {max-width:none;flex:1}
+ .split {grid-template-columns:100%}
+ .lab main .toolbar select {max-width:none;flex:1}
  .toolbar {gap:8px}
  .toolbar label {flex-basis:100%}
  .board,.split>div {padding:14px}
- #graph {grid-template-columns:100%;gap:10px;margin:14px 0}
- #graph button {grid-template-columns:24px 1fr 1fr 1fr;padding:10px 6px;align-items:center;gap:3px;font-size:14px}
- #graph button+button:before {width:0;height:10px;top:auto;bottom:100%;right:50%;border-left:2px dashed var(--line-strong);border-top:none}
- #graph .linked+.linked:before {border-left:2px solid var(--mint);border-top:none}
- #graph svg {width:20px}
- #graph code {font-size:12px}
+ #graph {grid-template-columns:100%;gap:10px;margin:12px 0}
+ #graph button {grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:'icon name value' 'icon code flag';justify-items:start;align-items:center;gap:1px 10px;padding:7px 12px;font-size:14px;text-align:left}
+ #graph button+button::before {width:0;height:10px;top:auto;bottom:100%;right:50%;border-left:2px dashed var(--line-strong);border-top:none}
+ #graph .linked+.linked::before {border-left:2px solid var(--mint);border-top:none}
+ #graph svg {grid-area:icon;width:20px}
+ #graph b {grid-area:name}
+ #graph code {grid-area:code;font-size:12px}
+ #graph span {grid-area:value;justify-self:end}
+ #graph em {grid-area:flag;justify-self:end}
  .bar {font-size:12px;gap:6px}
 }
 @media(max-width:560px){
  .lab main {width:94%}
  .toolbar label {flex-basis:auto}
- .toolbar select {flex-basis:65%}
+ .lab main .toolbar select {flex-basis:65%}
  #toggle {flex:1}
- details {padding:6px}
+ .lab main details {padding:6px}
  table {font-size:12px}
  td,th {padding:4px 1px}
- td button {font:12px monospace;padding:3px}
+ .lab main td button {font:12px monospace;padding:3px 8px}
 }
 /* Reserve the interactive area during module loading. The text example remains
    readable if a script fails and uses its natural height without scripting. */

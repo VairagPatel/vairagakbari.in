@@ -1,0 +1,11 @@
+build,page,requests,gzip_bytes
+base,/lab/,9,55147
+lab,/lab/,11,61082
+base,/lab/rydex/,11,57791
+lab,/lab/rydex/,12,60566
+base,/lab/snapcart/,11,58361
+lab,/lab/snapcart/,12,60439
+base,/lab/graph/,11,58273
+lab,/lab/graph/,12,60431
+base,/system-design.html,9,53793
+lab,/system-design.html,10,55305

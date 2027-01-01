@@ -39,7 +39,7 @@ function publish(dir = '') {
         '/.netlify/images?url=/profile.webp&amp;w='+width+'&amp;fm=webp '+width+'w')
       variants.push('/profile.webp 928w')
       html = html.replace('<img src="/profile.webp"',
-        '<img src="/profile.webp" sizes="(max-width:740px) 240px, min(32.31vw, 410px)" srcset="'+variants.join(', ')+'"')
+        '<img src="/profile.webp" sizes="42px" srcset="'+variants.join(', ')+'"')
     }
     fs.writeFileSync(to, html)
   }
@@ -54,4 +54,6 @@ require("./repos.cjs").load().then(repos=>{
   require("./metadata.cjs")(output)
   require("./footer.cjs")(output)
   require("./theme.cjs")(output)
+  require("./desktop-header.cjs")(output)
+  require("./header.cjs")(output)
 })

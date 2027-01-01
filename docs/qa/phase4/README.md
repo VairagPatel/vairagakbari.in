@@ -1,6 +1,6 @@
 # Phase 4 direction and Phase 3 baseline · #65
 
-**Status: mockups approved by the owner on 31 December 2026.** #65 itself changes no shared styles or site files. Theme work is in [themes](themes/README.md). The footer is in [footer](footer/README.md) and its motion in [footer-motion](footer-motion/README.md).
+**Status: mockups approved by the owner on 31 December 2026.** #65 itself changes no shared styles or site files. Theme work is in [themes](themes/README.md). Motion is in [motion](motion/README.md). The footer is in [footer](footer/README.md) and its motion in [footer-motion](footer-motion/README.md).
 
 Started before #57 at the owner's request. Production still serves c239644, so the baseline comes from the [preview of #85](https://deploy-preview-85--vairagakbari.netlify.app/), which has the same tree as `main` at 200127f.
 

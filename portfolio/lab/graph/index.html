@@ -9,23 +9,26 @@
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab/lab.css"><link rel="stylesheet" href="graph.css">
 <link rel="modulepreload" href="evidence.mjs">
 <script type="module" src="play.js"></script>
+<script type="module" src="/lab/sim.js"></script>
 </head><body class="lab">
 <header><a href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/lab/">← Lab</a>
 <label class="nav-search" hidden><input id="nav-query" type="search" placeholder="Search" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" autocomplete="off"><kbd></kbd></label></header>
 <main>
-<small>Engineering Lab &nbsp; / &nbsp; 04 &nbsp; / &nbsp; SAP Graph Explorer</small>
-<h1>Can you prove it<span>?</span></h1>
+<div class="page-head">
+<p class="crumb"><a href="/lab/">Engineering Lab</a> / 04 / SAP Graph Explorer</p>
+<h1>Can you <span class="accent">prove it?</span></h1>
 <p class="lead">Follow one order from checkout to payment. Remove the invoice and see which answers still hold.</p>
-<div id="app" hidden>
+</div>
+<div id="app" data-simulation hidden>
 <div class="toolbar">
 <label for="case">Records</label>
 <select id="case" autocomplete="off"><option value="complete">Complete chain</option><option value="missing">Missing invoice</option><option value="mismatch">Inconsistent totals</option></select>
-<button id="toggle">Remove invoice</button><button id="reset">↺ Reset</button>
+<button id="toggle" class="primary">Remove invoice</button><button id="reset">↺ Reset</button>
 </div>
 <div class="board">
 <div class="bar"><b>Order to cash</b><span>Fictional data · INR</span></div>
 <div id="graph" role="group" aria-label="Inspect a document"></div>
-<div class="keyline">Select a document to trace its references back to the order.</div>
+<p class="keyline">Select a document to trace it back to the order. Each of the five records refers to the one before. Solid link: in the trace. Dashed link: not in it. Dashed box: missing. Double border: amounts differ.</p>
 </div>
 <div class="split">
 <div class="reason">
