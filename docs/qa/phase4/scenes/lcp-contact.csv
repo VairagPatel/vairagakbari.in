@@ -1,0 +1,61 @@
+Build,Theme,Run,LCP ms,TBT ms,LCP element
+base,dark,1,753,11,"main#content > section#top > div.intro > h1"
+new,dark,1,2948,2,
+new,light,1,754,1,"main#content > section#top > div.intro > h1"
+base,dark,2,754,4,"main#content > section#top > div.intro > h1"
+new,dark,2,755,11,"main#content > section#top > div.intro > h1"
+new,light,2,753,8,"main#content > section#top > div.intro > h1"
+base,dark,3,756,9,"main#content > section#top > div.intro > h1"
+new,dark,3,2947,12,
+new,light,3,2946,6,
+base,dark,4,754,5,"main#content > section#top > div.intro > h1"
+new,dark,4,754,20,"main#content > section#top > div.intro > h1"
+new,light,4,753,1,"main#content > section#top > div.intro > h1"
+base,dark,5,2945,4,
+new,dark,5,753,6,"main#content > section#top > div.intro > h1"
+new,light,5,2946,6,
+base,dark,6,756,6,"main#content > section#top > div.intro > h1"
+new,dark,6,753,2,"main#content > section#top > div.intro > h1"
+new,light,6,753,6,"main#content > section#top > div.intro > h1"
+base,dark,7,2945,7,
+new,dark,7,2947,10,
+new,light,7,753,3,"main#content > section#top > div.intro > h1"
+base,dark,8,765,80,"main#content > section#top > div.intro > h1"
+new,dark,8,755,16,"main#content > section#top > div.intro > h1"
+new,light,8,755,2,"main#content > section#top > div.intro > h1"
+base,dark,9,2945,7,
+new,dark,9,2945,7,
+new,light,9,753,5,"main#content > section#top > div.intro > h1"
+base,dark,10,2946,7,
+new,dark,10,754,1,"main#content > section#top > div.intro > h1"
+new,light,10,753,1,"main#content > section#top > div.intro > h1"
+base,dark,11,753,4,"main#content > section#top > div.intro > h1"
+new,dark,11,753,0,"main#content > section#top > div.intro > h1"
+new,light,11,755,7,"main#content > section#top > div.intro > h1"
+base,dark,12,754,2,"main#content > section#top > div.intro > h1"
+new,dark,12,754,2,"main#content > section#top > div.intro > h1"
+new,light,12,753,3,"main#content > section#top > div.intro > h1"
+base,dark,13,2946,4,
+new,dark,13,754,4,"main#content > section#top > div.intro > h1"
+new,light,13,754,5,"main#content > section#top > div.intro > h1"
+base,dark,14,2945,0,
+new,dark,14,753,4,"main#content > section#top > div.intro > h1"
+new,light,14,753,2,"main#content > section#top > div.intro > h1"
+base,dark,15,755,3,"main#content > section#top > div.intro > h1"
+new,dark,15,2947,16,
+new,light,15,754,5,"main#content > section#top > div.intro > h1"
+base,dark,16,754,6,"main#content > section#top > div.intro > h1"
+new,dark,16,753,1,"main#content > section#top > div.intro > h1"
+new,light,16,753,0,"main#content > section#top > div.intro > h1"
+base,dark,17,2944,2,
+new,dark,17,753,1,"main#content > section#top > div.intro > h1"
+new,light,17,753,2,"main#content > section#top > div.intro > h1"
+base,dark,18,2945,2,
+new,dark,18,753,6,"main#content > section#top > div.intro > h1"
+new,light,18,2945,9,
+base,dark,19,764,2,"main#content > section#top > div.intro > h1"
+new,dark,19,754,2,"main#content > section#top > div.intro > h1"
+new,light,19,2951,16,
+base,dark,20,2944,6,
+new,dark,20,753,3,"main#content > section#top > div.intro > h1"
+new,light,20,2944,3,

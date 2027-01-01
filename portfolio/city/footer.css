@@ -90,9 +90,6 @@ footer.city-footer .city-day { display:none }
   :root[data-theme=light] footer.city-footer .city-night { display:none }
   :root[data-theme=dark] footer.city-footer .city-day { display:none }
   :root[data-theme=dark] footer.city-footer .city-night { display:block }
-  /* The 3D home stays dark until #73. */
-  html body.home footer.city-footer .city-day { display:none }
-  html body.home footer.city-footer .city-night { display:block }
 }
 
 /* Compact: demos, Ask, the 3D home and other screens people operate. */

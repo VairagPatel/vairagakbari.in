@@ -1,5 +1,5 @@
 import {portrait} from './portrait.js'
-import {landscape, system, sky, gates, layers, constellation, network, bloom} from './world.js'
+import {landscape, system, sky, gates, layers, constellation, network, bloom, day, setTheme} from './world.js'
 import { Scene, PerspectiveCamera, WebGLRenderer, TorusKnotGeometry, Mesh, ShaderMaterial } from './vendor/three.js'
 
 const canvas = document.querySelector('canvas')
@@ -33,6 +33,7 @@ async function start() {
   }
   geometry.computeVertexNormals()
   const material = new ShaderMaterial({
+    uniforms:{day},
     vertexShader: `
       varying vec3 N, V;
       void main(){
@@ -42,6 +43,7 @@ async function start() {
         gl_Position = projectionMatrix * p;
       }`,
     fragmentShader: `
+      uniform float day;
       varying vec3 N, V;
       void main(){
         vec3 n=normalize(N), v=normalize(V), r=reflect(-v,n);
@@ -54,7 +56,14 @@ async function start() {
         c+=vec3(.48,.67,1.)*exp(-abs(r.x+.48*r.y+.56)*16.);
         c+=vec3(.32,.54,1.)*exp(-abs(r.y+.72)*18.);
         c+=edge*vec3(.35,.56,1.);
-        gl_FragColor=vec4(c*smoothstep(-2.,1.,7.7-V.z),1.);
+        // Daylight: blue ceramic with white reflections and ink edges.
+        vec3 d=mix(vec3(.04,.17,.6),vec3(.34,.66,.98),sky);
+        float gloss=.9*exp(-band*12.)+.6*exp(-abs(r.x+.48*r.y+.56)*16.)+.5*exp(-abs(r.y+.72)*18.);
+        d=mix(d,vec3(.93,.96,1.),clamp(gloss,0.,1.));
+        d=mix(d,vec3(.01,.04,.24),edge*.75);
+        // Distance fades into the page: black at night, paper by day.
+        float near=smoothstep(-2.,1.,7.7-V.z);
+        gl_FragColor=vec4(mix(c*near,mix(vec3(.969,.957,.925),d,near),day),1.);
       }`
   })
   const knot = new Mesh(geometry,material)
@@ -71,6 +80,12 @@ async function start() {
   const flyThrough=gates(scene)
   scene.add(...worlds)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const prefersLight = matchMedia('(prefers-color-scheme: light)')
+  // Browsers without light-dark() keep the night page, so keep the night scenes too.
+  const themed = CSS.supports('color','light-dark(#000,#fff)')
+  const main = document.querySelector('main')
+  // Added at publish time, so the source preview has none.
+  const footer = document.querySelector('footer.city-footer')
   let paused = reduced.matches, frame = 0, last = 0
   let time = 0, drag = 0, startX = null, tilt = 0, target = 0
   let stops=[], mobile=false, shortScreen=false
@@ -81,11 +96,17 @@ async function start() {
     const progress=stops.slice(1).reduce((sum,stop,i)=>
       sum+clamp((y-stops[i])/(stop-stops[i])),0)
     const travel=paused?Math.round(progress):progress
+    // Past Contact the scene leaves with the page and the footer follows it.
+    const past=Math.max(0,y+canvas.clientHeight-main.offsetHeight)
+    const exit=clamp(past/Math.min(canvas.clientHeight*.5,footer?.offsetHeight||Infinity))
+    const lift=past/canvas.clientHeight
+    const light=day.value===1
     const wave=Math.sin(travel*Math.PI)
     camera.position.set(wave*.65, wave*.28,7.4-travel*12)
     camera.rotation.z=wave*.115
     stars.rotation.z=time*.006
     stars.position.z=-travel*10
+    stars.material.opacity=(light?.4:.54)*(1-exit)
     flyThrough(travel,time)
     const fraction=travel-Math.floor(travel)
     const mix=ease(fraction)
@@ -94,10 +115,10 @@ async function start() {
     const x=mobile ? .5:.255+.46*shift
     const endHue=hues[start+1]??hues[start]
     const hue=hues[start]+mix*((endHue-hues[start]+540)%360-180)
-    const glow=24-13*Math.abs(wave)
+    const glow=light ? 83+9*Math.abs(wave) : 24-13*Math.abs(wave)
     document.body.style.setProperty('--x',x*100+'%')
     document.body.style.setProperty('--y',mobile?'73%':'50%')
-    document.body.style.setProperty('--glow','hsl('+hue+' 66% '+glow+'%)')
+    document.body.style.setProperty('--glow','hsl('+hue+' 66% '+glow+'% / '+(1-exit)+')')
     worlds.forEach((world,i)=>{
       const delta=i-travel
       const distance=7.4+delta*12
@@ -112,6 +133,7 @@ async function start() {
       const side=mobile?0:i%2?-.245:.215
       world.position.set(side*height*camera.aspect,(mobile ? -(shortScreen ? .27 : .235)*height : 0)+Math.sin(time*.8)*.05,-i*12)
       const fit=mobile ? Math.min(shortScreen ? .32 : .43,camera.aspect*.96) : Math.min(.96,camera.aspect*.55)
+      world.position.y+=lift*height
       world.scale.setScalar(fit*scale*(world===knot ? 1 : .88))
       const angle=drag+delta*1.7+tilt
       if(world===photo) {
@@ -147,8 +169,19 @@ async function start() {
     renderer.setSize(w,h,false)
     draw()
   }
+  function retheme() {
+    const theme=document.documentElement.dataset.theme || (prefersLight.matches ? 'light' : 'dark')
+    setTheme(themed && theme==='light')
+  }
+  retheme()
+  const redraw=()=>{ retheme(); if(paused) draw() }
+  new MutationObserver(redraw).observe(document.documentElement,{attributeFilter:['data-theme']})
+  prefersLight.addEventListener('change',redraw)
   await yieldTask()
   resize()
+  // A late font can move every section after the stops were measured.
+  document.fonts.ready.then(resize)
+  document.fonts.addEventListener('loadingdone',resize)
   document.body.classList.remove('starting')
   document.body.classList.add('live')
   document.querySelector('#skills').addEventListener('skillchange',()=>{if(paused) draw()})

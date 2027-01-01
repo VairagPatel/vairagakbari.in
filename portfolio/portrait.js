@@ -1,4 +1,5 @@
 import {Group,Points,BufferGeometry,Float32BufferAttribute,ShaderMaterial} from './vendor/three.js'
+import {day} from './world.js'
 
 // Sample the same responsive image the browser displays in the static version.
 function sample(image,cols) {
@@ -28,13 +29,13 @@ export function portrait(canvas){
   const group=new Group()
   const image=document.querySelector('.portrait')
   const pointer={x:-10,y:-10}
-  const uniforms={strength:{value:0},cursor:{value:pointer},clock:{value:0},scatter:{value:1},ratio:{value:1},pitch:{value:1}}
+  const uniforms={strength:{value:0},cursor:{value:pointer},clock:{value:0},scatter:{value:1},ratio:{value:1},pitch:{value:1},day}
   const cols=canvas.clientWidth<=740?168:272
   const material=new ShaderMaterial({
     uniforms,
     vertexShader:`
       attribute vec3 pigment;
-      uniform float strength,clock,scatter,ratio,pitch;
+      uniform float strength,clock,scatter,ratio,pitch,day;
       uniform vec2 cursor;
       varying vec3 ink;
       float noise(vec2 uv){return fract(sin(dot(uv,vec2(12.9898,78.233)))*43758.5453);}
@@ -54,7 +55,9 @@ export function portrait(canvas){
         gl_Position=projectionMatrix*view;
         gl_PointSize=max(1.,pitch*length(modelMatrix[0].xyz)/(-view.z));
         vec3 base=pow(pigment,vec3(.87))+vec3(.015,.01,.036);
-        ink=mix(base,vec3(.65+.3*seed,.44+.35*seed,1.),clamp(amount*1.6,0.,1.));
+        // Scattered dots glow at night and turn to violet ink on paper.
+        vec3 spark=mix(vec3(.65+.3*seed,.44+.35*seed,1.),vec3(.22+.22*seed,.1+.16*seed,.62),day);
+        ink=mix(base,spark,clamp(amount*1.6,0.,1.));
       }`,
     fragmentShader:`
       varying vec3 ink;

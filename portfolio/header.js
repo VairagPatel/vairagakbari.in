@@ -87,19 +87,18 @@
   function build() {
     bar = element('div', {id:'site-bar'})
     const logo = home || entry ? ['/', 'VA. Portfolio entrance'] : ['/home/', 'VA. Portfolio home']
-    // The 3D home stays dark until #73, so it has no theme toggle.
     bar.innerHTML = '<div class="scrim" hidden></div><div class="bar-pill">' +
       `<a class="bar-logo" href="${logo[0]}" aria-label="${logo[1]}">VA<span>.</span></a>` +
       '<button type="button" class="bar-search" data-search aria-label="Search portfolio" aria-haspopup="dialog">' +
       '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>' +
-      (home ? '' : '<button type="button" class="theme-toggle" aria-label="Dark theme"></button>') +
+      '<button type="button" class="theme-toggle" aria-label="Dark theme"></button>' +
       '<button type="button" class="bar-menu" aria-expanded="false" aria-controls="site-menu">Menu</button></div>' +
       '<div id="site-menu" role="navigation" aria-label="Site menu" hidden></div>'
     header.before(bar)
     toggle = bar.querySelector('.bar-menu')
     menu = bar.querySelector('#site-menu')
     scrim = bar.querySelector('.scrim')
-    bar.querySelector('.theme-toggle')?.setAttribute('aria-pressed',
+    bar.querySelector('.theme-toggle').setAttribute('aria-pressed',
       (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')) === 'dark')
     toggle.addEventListener('click', () => menu.hidden ? open() : close())
     scrim.addEventListener('click', () => close())
