@@ -17,8 +17,9 @@ async function run() {
       const hint = await page.locator('.caption .hint').boundingBox()
       assert(await page.locator('.caption .hint').isVisible() && hint.x>width/2 && hint.y>height*.75)
       for (const [i,id] of scenes.entries()) {
-        await page.locator('.menu summary').click()
-        await page.locator('nav a[href="#'+id+'"]').click()
+        if (width<1200) await page.locator('#site-bar .bar-menu').click()
+        else await page.locator('.menu summary').click()
+        await page.locator((width<1200?'#site-menu':'nav')+' a[href="#'+id+'"]').click()
         await page.waitForSelector('nav a[aria-current][href="#'+id+'"]',{state:'attached'})
         const counter = page.locator('.caption b')
         assert(await counter.isVisible())

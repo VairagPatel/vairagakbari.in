@@ -3,6 +3,7 @@ if(document.body.matches(".home,.entry")) host.className="center"
 if(location.hostname.startsWith("deploy-preview-")&&location.hostname.endsWith(".netlify.app")) { host.classList.add("preview"); document.body.classList.add("deploy-preview") }
 const root=host.attachShadow({mode:'open'})
 root.innerHTML=template
+if(document.querySelector('body > header')) host.classList.add('compact')
 document.body.append(host)
 const get=selector=>root.querySelector(selector)
 const navbar=document.querySelector('#nav-query')
@@ -83,16 +84,30 @@ function mode(value){
   render()
   input.focus()
 }
+// The on-screen keyboard shrinks only the visual viewport. Size the compact panel to what is left.
+function fit(){
+  const view=window.visualViewport
+  if(!view) return
+  host.style.setProperty('--view-height',view.height+'px')
+  host.style.setProperty('--view-top',view.offsetTop+'px')
+  dialog.classList.toggle('short',view.height<420)
+}
+window.visualViewport?.addEventListener('resize',fit)
+window.visualViewport?.addEventListener('scroll',fit)
+const shown=el=>el?.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'
 function open(){
   if(document.querySelector('dialog[open]')) return
+  // Close the compact menu first. Only one overlay is open at a time.
+  document.dispatchEvent(new Event('site:overlay'))
   previous=document.activeElement
+  fit()
   dialog.showModal()
   mode(false)
 }
 function close(){
   dialog.close()
-  if(previous?.isConnected&&previous!==document.body) previous.focus({preventScroll:true})
-  else (headerSearch?.getClientRects().length?headerSearch:launch).focus({preventScroll:true})
+  if(previous?.isConnected&&previous!==document.body&&shown(previous)) previous.focus({preventScroll:true})
+  else [headerSearch,launch,document.querySelector('#site-bar .bar-search')].find(shown)?.focus({preventScroll:true})
 }
 function visit(action){
   if(!action) return
@@ -115,7 +130,10 @@ function visit(action){
   }
 }
 launch.onclick=open
-// The wide header has its own search button. The floating one stays for narrow screens.
+document.addEventListener('click',event=>{
+  if(event.target.closest?.('[data-search]')) open()
+})
+// The wide header has its own search button.
 const headerSearch=document.querySelector('.site-search')
 if(headerSearch){
   host.classList.add('has-header')

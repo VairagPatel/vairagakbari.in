@@ -3,7 +3,9 @@ const figures=[...deck.querySelectorAll('figure')]
 const controls=document.querySelector('.controls')
 const dialog=document.querySelector('dialog')
 const large=document.querySelector('#large')
-let current=0, opener
+const back=document.querySelector('#back')
+const forward=document.querySelector('#forward')
+let current=0, opener, shown
 function show(index){
   current=(index+figures.length)%figures.length
   figures.forEach((figure,i)=>{
@@ -28,6 +30,10 @@ for(const link of deck.querySelectorAll('.photo')){
     const note=document.createElement('div')
     note.className='art missing'
     note.textContent='Photo unavailable'
+    // Keep the description, so the missing picture is still explained.
+    const about=document.createElement('span')
+    about.textContent=image.alt
+    note.append(about)
     link.replaceWith(note)
   }
   image.onerror=unavailable
@@ -36,15 +42,36 @@ for(const link of deck.querySelectorAll('.photo')){
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!dialog.showModal) return
     e.preventDefault()
     opener=link
-    document.querySelector('#caption').textContent=image.alt
-    const full=new Image()
-    full.alt=image.alt
-    full.onerror=()=>{if(full.isConnected) large.textContent='Full-size photo unavailable.'}
-    large.replaceChildren(full)
+    back.hidden=forward.hidden=photos().length<2
+    enlarge(link)
     dialog.showModal()
-    full.src=link.href
   }
 }
+// Photos that failed to load have no link, so the lightbox steps over them.
+function photos(){ return [...deck.querySelectorAll('.photo')] }
+function enlarge(link){
+  shown=link
+  const image=link.querySelector('img')
+  const title=document.createElement('b')
+  title.textContent=link.closest('figure').querySelector('h2').textContent
+  document.querySelector('#caption').replaceChildren(title,' '+image.alt)
+  const full=new Image()
+  full.alt=image.alt
+  full.onerror=()=>{if(full.isConnected) large.textContent='Full-size photo unavailable.'}
+  large.replaceChildren(full)
+  full.src=link.href
+}
+function step(delta){
+  const list=photos()
+  if(list.length>1) enlarge(list[(list.indexOf(shown)+delta+list.length)%list.length])
+}
+back.onclick=()=>step(-1)
+forward.onclick=()=>step(1)
+dialog.addEventListener('keydown',e=>{
+  if(e.metaKey||e.altKey||e.ctrlKey||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')) return
+  e.preventDefault()
+  step(e.key==='ArrowLeft'?-1:1)
+})
 document.querySelector('#close').onclick=()=>dialog.close()
 dialog.onclose=()=>{
   large.replaceChildren()
@@ -59,7 +86,8 @@ if(figures.length>1){
   document.querySelector('#prev').onclick=()=>move(-1)
   document.querySelector('#next').onclick=()=>move(1)
   document.addEventListener('keydown',e=>{
-    if(dialog.open||e.metaKey||e.altKey||e.ctrlKey) return
+    // Arrow keys keep their usual job inside a text field.
+    if(dialog.open||e.metaKey||e.altKey||e.ctrlKey||e.target.closest?.('input,textarea,select')) return
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault()
       move(e.key==='ArrowLeft'?-1:1)

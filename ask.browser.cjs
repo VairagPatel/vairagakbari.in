@@ -8,7 +8,9 @@ async function run(){
       const page=await browser.newPage({viewport:{width,height:950},isMobile:width<600,hasTouch:width<600})
       page.setDefaultTimeout(7500)
       await page.goto(base+'home/')
-      const entry=page.locator('.ask-link')
+      // Below 1200 px Ask Vairag sits in the compact menu.
+      if(width<1200) await page.locator('#site-bar .bar-menu').click()
+      const entry=page.locator(width<1200?'#site-menu a[href="/ask/"]':'.ask-link')
       assert.ok(await entry.isVisible())
       await entry.click()
       await page.waitForSelector('#panel')
