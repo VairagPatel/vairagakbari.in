@@ -27,10 +27,28 @@ article+article {margin-top:1em}
  nav a:first-child {text-align:left}
  .row {flex-direction:column}
 }
+/* Screen only: the page actions and the timeline rail. The sheet prints and downloads as before (#77). */
+.sheet-tools {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;max-width:940px;margin:0 auto 16px;font:600 15px/1.4 Arial,sans-serif}
+.sheet-tools a {display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);text-decoration:none}
+.sheet-tools a:hover {border-color:var(--accent);text-decoration:none}
+@media screen and (max-width:810px){
+ .sheet-tools {margin:0 4vw 12px}
+ .sheet-tools a {flex:1 1 180px}
+}
+/* The wide header already has a download button. */
+@media(min-width:1200px){ .sheet-tools .sheet-download {display:none} }
+@media screen {
+ .identity .role {font-family:var(--font-accent,Georgia,serif);font-style:italic;font-size:1.55em}
+ main>.row {position:relative;justify-content:space-between;padding-left:24px}
+ main>.row::before {content:'';position:absolute;left:0;top:.38em;width:12px;height:12px;border:3px solid #075e72;border-radius:50%;background:#fff;box-sizing:border-box}
+ main>.row+ul,main>.row+p,main>.row+p+p {margin:0 0 0 5px;border-left:2px solid #a0b5c1}
+ main>.row+ul {padding:.4em 0 0 calc(17px + 1.12em)}
+ main>.row+p,main>.row+p+p {padding:.3em 0 0 17px}
+}
 @page {size:A4;margin:14mm 16mm}
 @media print {
  :root,body,main {background:white;color:#152438;margin:0;padding:0}
- header {display:none}
+ header,.sheet-tools {display:none}
  main {font:11.5pt/1.42 Arial,sans-serif;max-width:none}
  .identity {padding-bottom:11pt}
  h2 {margin:1.25em 0 .45em;break-after:avoid}
