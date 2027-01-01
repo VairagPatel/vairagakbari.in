@@ -17,11 +17,18 @@
 <main><small>Order-to-cash analysis</small><h1>SAP Graph Explorer</h1>
 <p class="question">Which documents belong to the same SAP order, and where does the trail break?</p>
 <p class="tools">JavaScript · React · Groq · Llama 3.3</p>
+<nav class="ways" aria-label="Explore this project">
 <a class="more lab-link" href="/lab/graph/">Try the reasoning playground ↗</a>
+<a class="more" href="/home/?architecture=graph#work">Architecture mode ↗</a>
+<a class="more" href="/work/compare/?left=graph&amp;right=snapcart">Compare →</a>
+<a class="jump-proof" href="#evidence">Check the code ↓</a>
+</nav>
+<section id="glance"></section>
+<h2 id="how">How it works</h2>
 <div class="steps">
-<article><small>01</small><h2>Model the records</h2><p>For a Dodge AI engineering assignment, I built a graph explorer that connects SAP orders with their related documents. Each link represents a relationship a reviewer can follow.</p></article>
-<article><small>02</small><h2>Trace an order</h2><p>The flow tracer follows one order through its connected records. An anomaly view highlights gaps for review, so the reviewer can inspect the affected documents in context.</p></article>
-<article><small>03</small><h2>Ask a question</h2><p>I added a natural-language interface using Llama through Groq. A reviewer can ask about the data in plain English, then check the relationships in the graph. The chat feature requires a Groq API key.</p></article>
+<article><small>01</small><h3>Model the records</h3><p>For a Dodge AI engineering assignment, I built a graph explorer that connects SAP orders with their related documents. Each link represents a relationship a reviewer can follow.</p></article>
+<article><small>02</small><h3>Trace an order</h3><p>The flow tracer follows one order through its connected records. An anomaly view highlights gaps for review, so the reviewer can inspect the affected documents in context.</p></article>
+<article><small>03</small><h3>Ask a question</h3><p>I added a natural-language interface using Llama through Groq. A reviewer can ask about the data in plain English, then check the relationships in the graph. The chat feature requires a Groq API key.</p></article>
 </div>
 <h2>Making answers traceable</h2><p>A fluent answer can hide a missing document. I kept the order tracer and anomaly view separate from the chat interface. That means a reviewer sometimes takes an extra step to check an answer, but they can follow the evidence directly even without a Groq key.</p>
 <aside id="evidence"></aside>

@@ -17,12 +17,19 @@
 <main><small>Grocery delivery</small><h1>SnapCart</h1>
 <p class="question">How does a grocery order move from a customer’s cart to a delivery partner’s phone?</p>
 <p class="tools">Next.js · TypeScript · MongoDB · Socket.IO</p>
+<nav class="ways" aria-label="Explore this project">
 <a class="more lab-link" href="/lab/#dispatch">Try the dispatch demo ↗</a>
 <a class="more lab-link" href="/lab/snapcart/">Simulate delivery ↗</a>
+<a class="more" href="/home/?architecture=snapcart#work">Architecture mode ↗</a>
+<a class="more" href="/work/compare/?left=snapcart&amp;right=rydex">Compare →</a>
+<a class="jump-proof" href="#evidence">Check the code ↓</a>
+</nav>
+<section id="glance"></section>
+<h2 id="how">How it works</h2>
 <div class="steps">
-<article><small>01</small><h2>Checkout</h2><p>I built separate views for customers, administrators and delivery partners. Customers can pay through Razorpay or choose cash on delivery. The server verifies online payments.</p></article>
-<article><small>02</small><h2>Dispatch</h2><p>An administrator manages stock and orders. When an order is ready, the system looks for delivery partners within 10 km. A partner can accept an assignment and update its status.</p></article>
-<article><small>03</small><h2>Handoff</h2><p>A separate Socket.IO service sends location updates and chat messages. Customers can follow the delivery on a Leaflet map, and a one-time code confirms the handoff.</p></article>
+<article><small>01</small><h3>Checkout</h3><p>I built separate views for customers, administrators and delivery partners. Customers can pay through Razorpay or choose cash on delivery. The server verifies online payments.</p></article>
+<article><small>02</small><h3>Dispatch</h3><p>An administrator manages stock and orders. When an order is ready, the system looks for delivery partners within 10 km. A partner can accept an assignment and update its status.</p></article>
+<article><small>03</small><h3>Handoff</h3><p>A separate Socket.IO service sends location updates and chat messages. Customers can follow the delivery on a Leaflet map, and a one-time code confirms the handoff.</p></article>
 </div>
 <h2>Keeping checkout separate from tracking</h2><p>A customer can lose their connection while a rider is on the move. I kept payment verification on the server and used a separate Socket.IO service for live location and chat. That adds a service to deploy, but a map update never counts as payment or proof of delivery. The handoff still requires a code.</p>
 <aside id="evidence"></aside>

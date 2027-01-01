@@ -16,9 +16,11 @@ const scenarios = {
   }
 }
 
+// Problem, decision, limitation and outcome match the case studies. The rest is supporting detail.
 const rows = [
-  ['User problem','problem'], ['My role','contribution'], ['Architecture','decision'],
-  ['State','state'], ['Failure case','failure'], ['Trade-off','limitation'], ['Evidence','reviewed']
+  ['Problem','problem'], ['Decision','decision'], ['Limitation','limitation'], ['Outcome · shipped','outcome'],
+  ['Proposed · not built','proposal'], ['My role','contribution'], ['State','state'],
+  ['Failure case','failure'], ['Evidence','reviewed']
 ]
 
 function add(parent, tag, text, href) {
@@ -43,7 +45,7 @@ function answer(section, project, key) {
     add(cell, 'a', 'Try ' + name + ' demo →', '/lab/' + id + '/' + scenarios[id].demo)
   } else if (key === 'contribution') {
     add(cell, 'a', 'Portfolio account →', caseStudy)
-  } else {
+  } else if (key !== 'proposal') {
     const source = key === 'state' ? sources.at(-1) : sources[0]
     add(cell, 'a', source.label + ' ↗', source.url)
   }
@@ -63,7 +65,11 @@ function start(entries) {
   function show(a,b,push) {
     const invalid = !projects.has(a) || !projects.has(b) || a === b
     if (invalid) [a,b] = ['rydex','snapcart']
-    const query = '?' + new URLSearchParams({left:a,right:b})
+    const next = new URLSearchParams({left:a,right:b})
+    // Keep the gallery filters so the way back restores them.
+    const current = new URLSearchParams(location.search)
+    for (const name of ['q','tech','category']) if (current.has(name)) next.set(name,current.get(name))
+    const query = '?' + next
     if (location.search !== query) {
       history[push ? 'pushState' : 'replaceState'](null,'',query)
     }
@@ -76,6 +82,7 @@ function start(entries) {
     answers.replaceChildren()
     for (const [title,key] of rows) {
       const section = add(answers,'section','')
+      section.dataset.key = key
       add(section,'h2',title)
       for (const project of pair) answer(section,project,key)
     }

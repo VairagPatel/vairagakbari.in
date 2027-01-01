@@ -29,13 +29,17 @@ async function run(){
         assert.equal(page.url(),url)
         assert.equal(await cards.count(),1)
       }
-      await page.fill('input','no-such-project')
-      assert.equal(await cards.count(),0)
-      // The header's theme toggle is the first button on the page. It must leave the filters alone.
+      // The theme toggle is the first button on the page and must leave the filters alone.
+      const filtered=base+'work/?q=grocery'
+      await page.goto(filtered)
       await page.click('.theme-toggle:visible')
+      assert.equal(page.url(),filtered)
+      assert.equal(await page.inputValue('#filters input'),'grocery')
+      await page.fill('#filters input','no-such-project')
       assert.equal(await cards.count(),0)
       await page.click('#filters button')
       assert.equal(await cards.count(),29)
+      assert.equal(page.url(),base+'work/')
       assert.equal(await page.inputValue('#filters input'),'')
       await page.selectOption('#tech','MongoDB')
       await page.selectOption('#category','Mobility')
