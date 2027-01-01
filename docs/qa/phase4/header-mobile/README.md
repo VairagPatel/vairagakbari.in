@@ -1,6 +1,6 @@
 # Phone and tablet header, menu and search · #69
 
-Below 1200 px every page with a header shows the floating pill from the [approved mockup](../mockups/phones.jpg): identity, search, theme and Menu. Wider screens keep the existing header for #68.
+Below 1200 px every page with a header shows the floating pill from the [approved mockup](../mockups/phones.jpg): identity, search, theme and Menu. Wider screens use the desktop header from #68.
 
 ## How it works
 
@@ -25,27 +25,29 @@ Each sheet has light on top and dark below. The 3D home is always dark. Keyboard
 ## Checks
 
 - `header.browser.cjs`: 20 routes at five sizes for overflow and 44 px targets; Escape, outside tap, drag on the backdrop, rotation, resize past 1200 px, search to a lab deep link, Back, home section focus, the section counter, a shortened visual viewport, axe with the menu open in both themes, and no scripting.
-- 32 Node tests and 22 browser suites pass, including the new one. `metadata.browser.cjs` needs a Netlify preview and was not run.
-- Seven older suites now use the compact header or menu below 1200 px.
-- Screenshots at 1200 and 1440 px match #87 on seven routes. The animated landing page differs between two captures of #87 itself.
-- Added transfer: about 4.2 KB gzipped (`header.css` 1.7, `header.js` 2.4).
+- 32 Node tests and 24 browser suites pass on top of `main` with #66, #67 and #68. `metadata.browser.cjs` needs a Netlify preview and is not counted here.
+- Older suites now use the compact header or menu below 1200 px.
+- Screenshots at 1200 and 1440 px match `main` on seven routes. The animated landing page differs between captures.
+- Added transfer: about 4.2 KB gzipped (`header.css` 1.7, `header.js` 2.5).
 
-## Speed against #87
+## Speed against `main` (ac500ab)
 
-Local server, Lighthouse 13.9.1, mobile, medians of three. Performance and accessibility are 100 on both.
+Local server, Lighthouse 13.9.1, mobile, medians of three. Accessibility is 100 on both and performance 99 or 100.
 
-| Page | LCP #87 → branch (ms) | CLS #87 → branch |
+| Page | LCP `main` → branch (ms) | CLS `main` → branch |
 |---|---:|---:|
-| `/` | 1232 → 1232 | 0 → 0 |
-| `/work/` | 1413 → 1414 | 0 → 0 |
-| `/lab/rydex/` | 1053 → 1540 | 0.058 → 0 |
-| `/home/` | 903 → 1054 | 0.003 → 0 |
-| `/system-design.html` | 1253 → 1256 | 0 → 0 |
+| `/` | 1203 → 1206 | 0 → 0 |
+| `/work/` | 1202 → 1202 | 0 → 0 |
+| `/lab/rydex/` | 1203 → 1203 | 0 → 0.054 |
+| `/home/` | 1063 → 1064 | 0.008 → 0 |
+| `/system-design.html` | 1203 → 1203 | 0 → 0 |
+
+- The `/lab/rydex/` shift is the result list filling in. It is intermittent on both builds: repeated runs measured 0 to 0.058 on `main` and 0 to 0.054 here.
+- Blocking time on `/home/` varied widely on a busy machine. Nine alternating runs gave a median of 18 ms on `main` and 24 ms here, with no run over 60 ms.
 
 ## Also fixed
 
 - `/system-design.html`: the theme toggle no longer wraps onto its own line on phones.
-- `/work/`: "Reset" was wired to the first button on the page, which since #66 is the theme toggle. It now resets, and the toggle no longer clears filters.
 
 ## Limitations
 
