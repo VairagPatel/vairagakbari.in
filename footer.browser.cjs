@@ -92,7 +92,7 @@ async function verify() {
       assert.deepEqual(requests,['/city/city-'+theme+'-narrow.svg'])
       assert.equal(await page.evaluate(()=>window.shift),0,'layout shift')
       // The header toggle swaps the art.
-      await page.locator('.theme-toggle').click()
+      await page.locator('.theme-toggle:visible').click()
       assert.equal(await page.locator('.city-'+(theme==='day'?'night':'day')).isVisible(),true)
       assert.equal(await page.locator('.city-'+theme).isVisible(),false)
       await page.emulateMedia({media:'print'})
