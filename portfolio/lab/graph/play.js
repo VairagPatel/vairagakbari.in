@@ -24,7 +24,11 @@ function inspect(id){
   const {path,error}=trace(data,id)
   for(const node of get('graph').children){
     node.setAttribute('aria-pressed',node.dataset.id===id)
-    node.classList.toggle('linked',path.some(item=>item.id===node.dataset.id))
+    const linked=path.some(item=>item.id===node.dataset.id)
+    node.classList.toggle('linked',linked)
+    // Say the state on the node too, so it does not rest on colour.
+    node.querySelector('em').textContent=node.classList.contains('absent')?'✕ No record':
+      node.classList.contains('conflict')?'≠ Differs':linked?'✓ In trace':'Not in trace'
   }
   for(const btn of get('rows').querySelectorAll('button'))btn.setAttribute('aria-pressed',btn.dataset.id===id)
   get('record').textContent=names[chain.indexOf(id)]+' · '+id
@@ -45,13 +49,14 @@ function render(){
     const node=button('',id,false)
     const highlight=!doc?'absent':scenario.value==='mismatch' && (i===2||i===3)?'conflict':''
     node.className=highlight
-    node.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg><b>'+names[i]+'</b><code>'+id+'</code><span>'+(!doc?'Missing':i===1?doc.status:value)+'</span>'
+    node.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg><b>'+names[i]+'</b><code>'+id+'</code><span>'+(!doc?'Missing':i===1?doc.status:value)+'</span><em></em>'
     get('graph').append(node)
     const row=get('rows').insertRow()
     const control=button(id,id)
     control.setAttribute('aria-label',id+' '+names[i])
     row.insertCell().append(control)
-    for(const field of [doc?.parent||'—',value,doc?.status||'Missing'])row.insertCell().textContent=field
+    const status=(doc?.status||'Missing')+(highlight==='conflict'?' · ≠ differs':'')
+    for(const field of [doc?.parent||'—',value,status])row.insertCell().textContent=field
   }
   get('verdict').dataset.kind=result.kind
   get('verdict').textContent=result.title

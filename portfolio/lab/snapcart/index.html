@@ -8,14 +8,18 @@
 <meta property="og:image" content="https://vairagakbari.in/profile.webp">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab/lab.css"><link rel="stylesheet" href="delivery.css">
 <script type="module" src="delivery.js"></script>
+<script type="module" src="/lab/sim.js"></script>
 </head><body class="lab">
 <header><a href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/lab/">← Lab</a>
 <label class="nav-search" hidden><input id="nav-query" type="search" placeholder="Search" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" autocomplete="off"><kbd></kbd></label></header>
 <main>
-<small>Engineering Lab &nbsp; / &nbsp; 03 &nbsp; / &nbsp; SnapCart</small>
-<h1>Follow the order<span>.</span></h1>
+<div class="page-head">
+<p class="crumb"><a href="/lab/">Engineering Lab</a> / 03 / SnapCart</p>
+<h1>Follow the <span class="accent">order.</span></h1>
 <p class="lead">Disconnect tracking, then move the courier. Watch what changes for each person.</p>
-<article id="demo" hidden>
+</div>
+<div class="swap">
+<article id="demo" data-simulation hidden>
 <div class="toolbar">
 <label for="scenario">Start at</label>
 <select aria-label="Start at" autocomplete="off" id="scenario"><option value="route">In transit</option><option value="checkout">Checkout</option><option value="busy">No couriers free</option><option value="offline">Tracking interrupted</option></select>
@@ -52,9 +56,10 @@
 <g fill="none" stroke="#102331" stroke-width="3" stroke-linejoin="round"><circle cx="-11" cy="7" r="4"/><circle cx="11" cy="7" r="4"/><path d="M-15 2H-5L0 7H5L9 -10H4M8 -6L12 6M-7 1V-4"/><rect x="-15" y="-11" width="11" height="10" rx="2"/></g></g>
 </svg>
 <div class="legend"><span>● Courier</span><span id="last">◷ Last known location</span><b id="network"></b></div>
+<p class="diagram-note">The route runs from Market over the Bridge and through the Park to Home. A dashed clock marks the customer’s last known location while tracking is offline.</p>
 </div>
 <div class="actions50">
-<button id="next"></button><button id="connection"></button>
+<button id="next" class="primary"></button><button id="connection"></button>
 <button id="late">Send old location</button><button id="duplicate">Repeat last event</button>
 </div>
 <div id="update" role="status" aria-atomic="true"></div>
@@ -67,6 +72,7 @@
 <details><summary>Event transcript <span id="total"></span></summary><ol id="events"></ol></details>
 </article>
 <div id="fallback"><h2>Tracking interrupted</h2><p>Payment is confirmed. Mira passes the bridge and the customer loses tracking. At the park, Mira sees her current location while the customer still sees the bridge. Reconnecting brings the map up to date. Only the handoff confirms delivery.</p></div>
+</div>
 <div class="notes"><div><h3>What the simulation adds</h3>
 <p>The customer loses only the location feed. Payment, dispatch and handoff still work. The demo proposes restoring the latest position and ignoring older or repeated events. These recovery rules are illustrative.</p>
 <p>All events run locally. No live payments, verification codes, GPS or socket connections.</p></div>

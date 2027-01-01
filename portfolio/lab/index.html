@@ -8,17 +8,19 @@
 <meta property="og:image" content="https://vairagakbari.in/profile.webp">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="lab.css">
 <script defer src="lab.js"></script>
+<script type="module" src="/lab/sim.js"></script>
 </head><body class="lab">
 <header><a href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/home/#work">← Work</a>
 <label class="nav-search" hidden><input id="nav-query" type="search" placeholder="Search" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" autocomplete="off"><kbd></kbd></label></header>
 <main>
-<h1>Engineering Lab<span>.</span></h1>
+<h1>Engineering <span class="accent">Lab.</span></h1>
 <nav aria-label="Experiments"><a href="#dispatch" aria-current="location"><b>01</b> SnapCart dispatch ↓</a><a href="/lab/rydex/"><b>02</b> Rydex radius ↗</a><a href="/lab/snapcart/"><b>03</b> SnapCart delivery ↗</a><a href="/lab/graph/"><b>04</b> SAP reasoning ↗</a></nav>
-<article id="dispatch" tabindex="-1">
-<div class="intro"><small>SnapCart / Dispatch</small><h2>Who gets the offer?</h2>
+<article id="dispatch" tabindex="-1" data-simulation>
+<div class="intro"><small>SnapCart / Dispatch</small><h2>Who gets the <span class="accent">offer?</span></h2>
 <p>Three couriers are within 10 km of the delivery address. Change who’s free to see where the order goes.</p></div>
 <div class="bench">
-<div class="map" aria-hidden="true">
+<div class="map">
+<div class="plot" aria-hidden="true">
 <svg viewBox="0 0 500 380" fill="none">
 <defs>
 <pattern id="streets" width="122" height="85" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
@@ -45,7 +47,8 @@
 <g transform="translate(278 311)"><circle r="23"/><text y="7">C</text></g>
 </g>
 </svg>
-<div class="key">Fictional dispatch · Illustrative distances</div>
+</div>
+<p class="diagram-note">The parcel sits between couriers A, B and C. A solid, joined marker can get the offer. A dashed marker is busy. Illustrative distances.</p>
 </div>
 <div class="controls">
 <div class="interactive" hidden>
