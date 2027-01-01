@@ -12,7 +12,7 @@ async function verify() {
       ?route.continue():route.abort())
     page.setDefaultTimeout(10000)
     await page.goto(url)
-    await page.getByText('Enter portfolio').click()
+    await page.getByText('Enter 3D Home').click()
     assert.equal(await page.locator('header button').count(),0)
     await page.waitForSelector('.live.paused')
     const canvas = page.locator('canvas')

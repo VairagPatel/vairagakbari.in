@@ -11,7 +11,7 @@ addEventListener('touchstart', () => {}, {passive:true})
 // The 3D home moves its own sections on the scene's tick.
 if (!document.body.matches('.home')) {
   const found = [...document.querySelectorAll('.steps>article,#evidence,.entries>article,.background,.study-section,' +
-    'body.lab main>article,#gallery>article,a.card,main>article>section,#faq,.bio')]
+    'body.lab main>article,#gallery>article,a.card,main>article>section,#faq,.bio,.teaser li')]
   const seen = new WeakSet()
   const observer = new IntersectionObserver(entries => {
     let order = 0
