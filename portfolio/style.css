@@ -74,7 +74,7 @@ p { max-width:34ch; line-height:1.5; color:var(--soft); font-size:clamp(16px,1.4
  h2 { font-size:6.4svh }
  p { font-size:14px; line-height:1.35 }
 }
-#top h1 { font-size:min(11vw,17vh); margin-bottom:.19em }
+section#top h1 { font-size:min(11vw,17vh); margin-bottom:.19em }
 .home h2 { font-size:min(6vw,10vh); margin-bottom:.4em }
 .projects { margin-bottom:24px }
 .projects a { display:block; position:relative; padding:clamp(10px,2vh,24px) 32px clamp(10px,2vh,24px) 0; border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent); font-size:clamp(21px,2.3vw,38px); letter-spacing:-.04em }
@@ -95,7 +95,7 @@ p { max-width:34ch; line-height:1.5; color:var(--soft); font-size:clamp(16px,1.4
 .bio { grid-template-columns:1fr 1.6fr }
 .bio img { width:100%; height:auto; border-radius:16px; max-width:410px }
 @media(max-width:740px){
- #top h1 { font-size:min(18vw,9vh) }
+ section#top h1 { font-size:min(18vw,9vh) }
  .home h2 { font-size:min(12vw,6vh) }
  .projects a { padding:9px 0; font-size:20px }
  .projects em { font-size:13px; margin-top:2px }
