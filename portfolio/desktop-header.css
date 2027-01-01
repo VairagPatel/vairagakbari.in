@@ -1,0 +1,90 @@
+/* Wide header (#68): full width at the top of the page, a floating pill after scrolling.
+   Everything above the first rule of the wide query is left alone on narrower screens (#69). */
+@media not all and (min-width:1200px) {
+  .wide-only.wide-only { display:none }
+  /* The 3D home colours header spans. Keep the Menu label as it was. */
+  header.site-header .narrow-only { color:inherit }
+}
+@media screen and (min-width:1200px) {
+  html:not(:has(body.home)) { scroll-padding-top:88px }
+  html header.site-header {
+    --edge-x:clamp(24px,5vw,72px);
+    /* How far each end moves inwards to sit inside the pill. Transforms cause no layout shift. */
+    --tuck:max(0px,calc(max(12px,(100vw - 1120px)/2) + 16px - var(--edge-x)));
+    position:fixed; inset:0 0 auto; z-index:6; display:flex; align-items:center; gap:8px; width:100%; max-width:none; height:96px; margin:0; padding:0 var(--edge-x);
+    border:0; font-size:15px; pointer-events:none; background:linear-gradient(var(--bg) 55%,transparent);
+  }
+  /* These headers took up space in the page before they were fixed. */
+  body:has(>header.site-header.in-flow) { padding-top:96px }
+  header.site-header>*, header.site-header .wrap>* { pointer-events:auto }
+  header.site-header .wrap { display:contents }
+  header.site-header .wrap>nav:not(.site-links) { display:none }
+  header.site-header>a:not(.site-brand,.site-ask,.ask-link,.keep) { display:none }
+
+  header.site-header::before {
+    content:''; position:absolute; inset:12px max(12px,calc(50% - 560px)); z-index:-1; border:1px solid var(--line-strong); border-radius:999px;
+    background:var(--surface); box-shadow:0 14px 40px #0003; opacity:0; transform:scaleX(1.03);
+  }
+  @supports (backdrop-filter:blur(1px)) {
+    header.site-header::before { background:color-mix(in srgb,var(--surface) 92%,transparent); backdrop-filter:blur(12px) }
+  }
+  header.site-header.compact { background:none }
+  header.site-header.compact::before { opacity:1; transform:none }
+  header.site-header.compact .site-brand, header.site-header.compact .wrap>.site-brand { transform:translateX(var(--tuck)) }
+  header.site-header.compact>.at-end, header.site-header.compact .wrap>.at-end { transform:translateX(calc(-1*var(--tuck))) }
+
+  header.site-header .site-brand.site-brand { display:flex; flex:none; align-items:center; gap:10px; min-height:44px; margin:0; order:0; font-size:0; letter-spacing:0; text-decoration:none }
+  header.site-header .site-brand>* { display:none }
+  header.site-header .site-brand::before { content:''; width:40px; height:40px; border-radius:50%; background:url(/portrait-nav.jpg) center/cover }
+  header.site-header .site-brand::after { content:'Vairag Akbari'; color:var(--ink); font:700 16px Arial,sans-serif }
+
+  header.site-header .site-links.site-links { display:flex; flex-wrap:nowrap; justify-content:center; gap:clamp(12px,2vw,28px); order:1; width:auto; max-width:none; margin:0 auto; border:0; padding:0; font-size:15px }
+  header.site-header .site-links.site-links a { display:inline-flex; align-items:center; width:auto; min-height:44px; margin:0; border:0; border-bottom:2px solid transparent; border-radius:0; padding:0; background:none; color:var(--ink); font:15px Arial,sans-serif; letter-spacing:0; text-align:left; text-decoration:none }
+  header.site-header .site-links.site-links a:hover { border-bottom-color:var(--line-strong) }
+  header.site-header .site-links.site-links a[aria-current] { border-bottom-color:var(--accent) }
+
+  header.site-header .at-end.at-end { flex:none; order:2; margin:0; white-space:nowrap }
+  header.site-header .keep.keep { display:inline-flex; align-items:center; min-height:44px; padding:0 8px }
+  header.site-header .site-search.site-search, header.site-header .nav-search.nav-search { order:3 }
+  header.site-header .site-search.site-search { display:inline-flex; align-items:center; gap:10px; width:auto; height:44px; min-height:44px; padding:0 14px; border:1px solid var(--line-strong); border-radius:24px; background:var(--surface); color:var(--ink); font:15px Arial,sans-serif; cursor:pointer }
+  header.site-header .site-search span { color:inherit }
+  .site-search kbd { font:12px monospace; color:var(--soft) }
+  header.site-header .theme-toggle.theme-toggle { order:4 }
+  header.site-header .site-ask.site-ask, header.site-header .ask-link.ask-link { display:inline-flex; align-items:center; order:5; min-height:44px; margin:0; padding:0 18px; border:0; border-radius:30px; background:var(--accent); color:var(--on-accent); font:600 15px Arial,sans-serif; letter-spacing:0; box-shadow:0 6px 22px color-mix(in srgb,var(--accent) 45%,transparent); white-space:nowrap; text-decoration:none }
+  header.site-header .site-ask[aria-current] { outline:2px solid var(--accent); outline-offset:3px }
+
+  header.site-header .narrow-only { display:none }
+  /* Search and the section menu appear once their scripts run. Hold their place so the links stay put. */
+  header.site-header .nav-search.nav-search[hidden], header.site-header .menu[hidden] { display:flex; visibility:hidden }
+  header.site-header .nav-search.nav-search { width:clamp(178px,13vw,200px) }
+  .site-search kbd { min-width:3.4em }
+
+  /* The 3D home keeps its sections and tours under one button. */
+  header.site-header .menu.menu { position:relative; order:4 }
+  header.site-header .menu summary { display:flex; align-items:center; gap:10px; width:124px; min-height:44px; justify-content:center; border:1px solid var(--line-strong); border-radius:24px; background:var(--surface); color:var(--ink); cursor:pointer; list-style:none }
+  header.site-header .menu summary span { color:inherit }
+  header.site-header .menu summary::-webkit-details-marker { display:none }
+  header.site-header .menu summary::after { content:'+'; font-size:22px }
+  header.site-header .menu[open] summary::after { content:'−' }
+  header.site-header .menu nav { position:absolute; top:calc(100% + 16px); right:0; display:grid; gap:0; width:300px; max-height:calc(100svh - 116px); overflow:auto; padding:12px 20px; border:1px solid var(--line-strong); border-radius:18px; background:var(--surface); font-size:15px; counter-reset:chapter }
+  header.site-header .menu nav a { counter-increment:chapter; justify-content:flex-start; gap:18px; min-height:46px; border:0 }
+  header.site-header .menu nav a::before { content:counter(chapter,decimal-leading-zero); font:12px monospace; color:var(--muted) }
+  header.site-header .menu nav a[aria-current] { color:var(--accent) }
+
+  .skip { z-index:7 }
+  .career aside { top:104px }
+}
+@media screen and (min-width:1200px) and (max-width:1279px) {
+  header.site-header .site-search.site-search { width:44px; justify-content:center; padding:0 }
+  .site-search span, .site-search kbd { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  header.site-header .site-search.site-search::before { content:'⌕'; font-size:22px }
+}
+@media screen and (min-width:1200px) and (prefers-reduced-motion:no-preference) {
+  header.site-header.header-ready::before { transition:opacity .25s,transform .25s }
+  header.site-header.header-ready .site-brand, header.site-header.header-ready .at-end { transition:transform .25s }
+}
+/* Without JavaScript the pill cannot follow the scroll, so it stays on. */
+@media screen and (min-width:1200px) and (scripting:none) {
+  header.site-header::before { opacity:1; transform:none }
+  header.site-header .site-search.site-search { display:none }
+}

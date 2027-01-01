@@ -46,7 +46,7 @@ async function run(){
         if(total===5)assert(words>=120&&words<=150)
         await page.goto(base+'home/#skills')
         await page.waitForSelector('nav [aria-current][href="#skills"]',{state:'attached'})
-        if(mobile)await use('.menu summary')
+        await use('.menu summary')
         await use('nav a[href*="'+tour+'"]')
         await use('#next')
         await page.reload()

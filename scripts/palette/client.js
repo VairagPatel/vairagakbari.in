@@ -92,7 +92,7 @@ function open(){
 function close(){
   dialog.close()
   if(previous?.isConnected&&previous!==document.body) previous.focus({preventScroll:true})
-  else launch.focus({preventScroll:true})
+  else (headerSearch?.getClientRects().length?headerSearch:launch).focus({preventScroll:true})
 }
 function visit(action){
   if(!action) return
@@ -115,6 +115,13 @@ function visit(action){
   }
 }
 launch.onclick=open
+// The wide header has its own search button. The floating one stays for narrow screens.
+const headerSearch=document.querySelector('.site-search')
+if(headerSearch){
+  host.classList.add('has-header')
+  headerSearch.querySelector('kbd').textContent=shortcut
+  headerSearch.onclick=open
+}
 get('#close').onclick=close
 get('#terminal').onclick=()=>mode(true)
 get('#search').onclick=()=>mode(false)

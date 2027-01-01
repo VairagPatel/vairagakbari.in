@@ -12,7 +12,7 @@ async function run(){
       await page.waitForSelector('.live')
       await page.waitForSelector('header input[type=search]')
       assert.ok(await page.evaluate(()=>{
-        const boxes=[...document.querySelectorAll('header > *, .caption > *')].map(el=>el.getBoundingClientRect())
+        const boxes=[...document.querySelectorAll('header > *:not(.wide-only), .caption > *')].map(el=>el.getBoundingClientRect())
         return boxes.every(r=>r.left>=0&&r.right<=innerWidth&&r.width>0&&r.bottom<=innerHeight)&&
           document.querySelector('.ask-link').offsetHeight===44&&document.querySelector('.hint').textContent==='Drag to turn'
       }),String(width))
