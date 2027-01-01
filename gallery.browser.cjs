@@ -23,7 +23,7 @@ async function run(){
         assert.equal(new URL(page.url()).pathname,'/work/'+slug+'/')
         if(width<1200) {
           await page.locator('#site-bar .bar-menu').click()
-          await page.locator('#site-menu .chips').first().locator('a').last().click()
+          await page.locator('#site-menu .chips').first().locator('a[href*="/work/"]').click()
         } else await page.locator('header a[href*="/work/"]:visible').click()
         await page.waitForSelector("#filters:visible")
         assert.equal(page.url(),url)
@@ -31,8 +31,8 @@ async function run(){
       }
       await page.fill('input','no-such-project')
       assert.equal(await cards.count(),0)
-      // The theme toggle must leave the filters alone.
-      await page.locator('.theme-toggle:visible').click()
+      // The header's theme toggle is the first button on the page. It must leave the filters alone.
+      await page.click('.theme-toggle:visible')
       assert.equal(await cards.count(),0)
       await page.click('#filters button')
       assert.equal(await cards.count(),29)

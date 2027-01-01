@@ -167,16 +167,16 @@ function visit(action){
   }
 }
 launch.onclick=open
-document.addEventListener('click',event=>{
-  if(event.target.closest?.('[data-search]')) open()
-})
-// The wide header has its own search button.
+// The wide header has its own search button. The floating one stays for narrow screens.
 const headerSearch=document.querySelector('.site-search')
 if(headerSearch){
   host.classList.add('has-header')
   headerSearch.querySelector('kbd').textContent=shortcut
   headerSearch.onclick=open
 }
+document.addEventListener('click',event=>{
+  if(event.target.closest?.('[data-search]')) open()
+})
 get('#close').onclick=close
 get('#terminal').onclick=()=>mode(true)
 get('#search').onclick=()=>mode(false)

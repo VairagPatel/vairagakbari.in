@@ -1,4 +1,4 @@
-/* Compact floating header for phones and tablets. Wide screens keep the page header (#68).
+/* Compact floating header for phones and tablets. Wide screens use desktop-header.css (#68).
    Without scripting the page header stays as it was. */
 #site-bar { display:none }
 @media screen and (max-width:1199px) and (scripting:enabled) {
@@ -43,7 +43,9 @@
   #site-menu .group-label { margin:14px 0 6px; font-size:12px; font-weight:bold; letter-spacing:.08em; text-transform:uppercase; color:var(--muted) }
   #site-menu .chips { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
   #site-menu .chips a { box-sizing:border-box; justify-content:center; height:100%; min-height:44px; padding:6px 10px; border:1px solid var(--line-strong); border-radius:22px; font-size:14px; text-align:center }
-  html:has(#site-menu:not([hidden])) { overflow:hidden }
+  /* Deploy previews raise the counter above the Netlify toolbar. */
+  body.home.deploy-preview #site-menu { max-height:calc(100dvh - 178px - env(safe-area-inset-bottom)) }
+  html.menu-open { overflow:hidden }
 }
 /* Short screens: two columns of destinations so fewer need scrolling. */
 @media screen and (max-width:1199px) and (max-height:480px) and (min-width:560px) and (scripting:enabled) {

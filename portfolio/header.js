@@ -44,6 +44,7 @@
     list.append(...items(destinations))
     const sections = [...document.querySelectorAll('.menu nav a')]
     const listed = new Set(destinations.map(a => a.href))
+    // The wide header's own site links and Ask are already in the menu.
     const headerLinks = [...header.querySelectorAll('a')].filter(a => !a.closest('.wide-only'))
     // The first header link is the logo, except on the landing page where the logo is not a link.
     const own = home ? sections.filter(a => a.getAttribute('href').startsWith('#'))
@@ -57,6 +58,7 @@
     fill()
     menu.hidden = scrim.hidden = false
     menu.scrollTop = 0
+    document.documentElement.classList.add('menu-open')
     toggle.textContent = 'Close'
     toggle.setAttribute('aria-expanded', 'true')
     blocked = [...document.body.children].filter(el => el !== bar && !el.inert)
@@ -72,6 +74,7 @@
     const inside = bar.contains(document.activeElement)
     menu.hidden = scrim.hidden = true
     menu.replaceChildren()
+    document.documentElement.classList.remove('menu-open')
     toggle.textContent = 'Menu'
     toggle.setAttribute('aria-expanded', 'false')
     for (const el of blocked) el.inert = false
