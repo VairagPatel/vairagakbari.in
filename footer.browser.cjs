@@ -89,7 +89,8 @@ async function verify() {
       await page.locator('.city-art').scrollIntoViewIfNeeded()
       await page.locator('.city-'+theme+' img').evaluate(img=>img.decode())
       await page.waitForTimeout(300)
-      assert.deepEqual(requests,['/city/city-'+theme+'-narrow.svg'])
+      // The animation reads the same file again, from the cache. No other drawing is requested.
+      assert.deepEqual([...new Set(requests)],['/city/city-'+theme+'-narrow.svg'])
       assert.equal(await page.evaluate(()=>window.shift),0,'layout shift')
       // The header toggle swaps the art.
       await page.locator('.theme-toggle:visible').click()

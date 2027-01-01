@@ -130,15 +130,17 @@ function draw(theme, layout) {
   })
 
   // Graph Explorer: an office whose lit windows join up as order, invoice, delivery and payment.
-  layer('office', ({box, line}) => {
+  const nodes = [[5, 90], [12, 69], [26, 83], [33, 62]].map(([x, y]) => [layout.office + x, y])
+  layer('office', ({box}) => {
     const x = layout.office
     box(x, 50, 40, 58, 'tower'); box(x - 1, 48, 42, 3, 'tower'); box(x + 18, 40, 2, 8, 'tower'); box(x + 18, 39, 2, 2, 'warm')
     for (let yy = 54; yy < 98; yy += 7) for (let xx = x + 3; xx < x + 36; xx += 7) box(xx, yy, 4, 4, 'pane')
-    const nodes = [[x + 5, 90], [x + 12, 69], [x + 26, 83], [x + 33, 62]]
-    for (let i = 0; i < 3; i++) line(...nodes[i], ...nodes[i + 1], 'win')
-    nodes.forEach(([nx, ny], i) => box(nx - 2, ny - 2, 5, 5, i % 2 ? 'warm' : 'mint'))
     box(x + 15, 99, 10, 9, 'win'); box(x + 19, 99, 2, 9, 'tower')
   })
+
+  // The graph is split into its links and windows so they can light one after another.
+  for (let i = 0; i < 3; i++) layer('link-' + (i + 1), ({line}) => line(...nodes[i], ...nodes[i + 1], 'win'))
+  nodes.forEach(([x, y], i) => layer('node-' + (i + 1), ({box}) => box(x - 2, y - 2, 5, 5, i % 2 ? 'warm' : 'mint')))
 
   // SnapCart: a neighbourhood storefront.
   layer('shop', ({box, text}) => {
@@ -166,12 +168,18 @@ function draw(theme, layout) {
   })
 
   // Rydex: a car inside the pickup radius, with its pin.
+  layer('pickup', ({box}) => {
+    const x = layout.car
+    for (let a = 0; a < 360; a += 12) box(x + 26 * Math.cos(a * Math.PI / 180), 117 + 8 * Math.sin(a * Math.PI / 180), 2, 1, 'mint')
+  })
   layer('ride', c => {
     const {box, dot} = c, x = layout.car
-    for (let a = 0; a < 360; a += 12) box(x + 26 * Math.cos(a * Math.PI / 180), 117 + 8 * Math.sin(a * Math.PI / 180), 2, 1, 'mint')
     box(x - 15, 111, 30, 8, 'blue'); box(x - 9, 105, 17, 6, 'blue')
     box(x - 7, 106, 6, 5, 'win'); box(x + 1, 106, 5, 5, 'win'); box(x + 13, 113, 2, 2, 'win'); dot(x - 15, 113, 'warm')
     wheel(c, x - 12, 116); wheel(c, x + 7, 116)
+  })
+  layer('pin', c => {
+    const {box} = c, x = layout.car
     box(x - 12, 79, 25, 11, 'warm'); box(x - 10, 77, 21, 2, 'warm'); c.text(x - 9, 82, 'RYDEX', 'ink')
     box(x - 3, 90, 7, 2, 'warm'); box(x - 1, 92, 3, 2, 'warm'); box(x, 94, 1, 6, 'warm')
   })
