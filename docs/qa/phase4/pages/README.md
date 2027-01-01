@@ -2,6 +2,8 @@
 
 Built on `design/phase4-shell` (`main` plus the phone header #69 and footer #70).
 
+[Draft PR](https://github.com/VairagPatel/vairagakbari.in/pull/96) · [Netlify preview](https://deploy-preview-96--vairagakbari.netlify.app/)
+
 ## What changed
 
 - **Experience:** serif accent headline and one card per timeline entry. The rail, rack and scroll behaviour are unchanged. New print stylesheet. Dates and text are unchanged.
@@ -51,6 +53,7 @@ Run on a `deploy-preview`, offline build, served locally with `_redirects`.
 - Release check on the production build: passes (22 HTML pages, 18 sitemap entries).
 - All 27 `*.browser.cjs` suites pass in one run. Three small fixes followed (error-page glow, lightbox button labels, a résumé landmark), and the affected suites (`pages`, `life`, `footer`, `metadata`, `navigation`, `resume`) passed again.
 - `pages.browser.cjs` covers the route inventory in both directions, invalid nested addresses at 1440, 390 and 320 px, the lightbox with keyboard and focus return, missing images, long articles and print.
+- Against the Netlify preview, `pages`, `life`, `writing`, `metadata` and `resume` pass, and invalid addresses return 404.
 - axe, light and dark at 1440 and 390 px on the eight templates: the only finding left is a moderate `region` one on the compact header's logo (#69), which the base also has and this branch leaves alone.
 - Résumé: the printed text, links and pixels match the base. `resume.browser.cjs` passes against the committed PDF.
 
