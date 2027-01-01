@@ -32,7 +32,7 @@ async function run(){
         assert.equal(normalize(lines.join('')),normalize(await page.innerText('main')))
       }
       await page.goto(base+'experience/')
-      assert.ok(await page.locator('a[href="/resume/"]').isVisible())
+      assert.ok(await page.locator('main a[href="/resume/"]').isVisible())
       console.log(width,'passed')
     }
   }finally{await browser.close()}
