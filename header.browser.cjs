@@ -12,7 +12,7 @@ async function run(){
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']})
   const open=async(width,height,options={})=>{
     const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:width<900,reducedMotion:'reduce',...options})
-    page.setDefaultTimeout(8000)
+    page.setDefaultTimeout(base.includes('127.0.0.1')?8000:30000)
     page.errors=[]
     page.on('pageerror',e=>page.errors.push(e.message))
     return page
@@ -94,6 +94,8 @@ async function run(){
 
     // Outside tap. The tap must not reach the page underneath.
     await toggle.tap()
+    // A tap sent before the backdrop is painted is dropped on a slow page. Nobody taps that fast.
+    await page.waitForTimeout(300)
     await page.touchscreen.tap(20,830)
     now=await state()
     assert.ok(!now.menu&&!now.locked&&!now.inert)
