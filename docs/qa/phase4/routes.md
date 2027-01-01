@@ -9,7 +9,7 @@ Taken from the build of `main` at 200127f. The "Step" column names the Phase 4 i
 | Route | Template | Step | Anchors | Interactive states |
 |---|---|---|---|---|
 | `/` | Landing | #72 | — | Enter portfolio. Tour links appear with JS |
-| `/?tour=recruiter&step=1…5&from=<section>` | Guided tour | #76 | `#exit` `#progress` `#evidence` `#back` `#next` | Back, Next, Finish, Exit. Invalid step returns to 1. Unknown `from` exits to `/` |
+| `/?tour=recruiter&step=1…5&from=<section>` | Guided tour | #76 | `#exit` `#progress` `#evidence` `#back` `#next` `#upnext` | Back, Next, Finish, Exit, skip to any step, search. Invalid step returns to 1. Exit returns to a known `from` or to the page that opened the tour, else `/` |
 | `/?tour=engineering&step=1…4&from=<section>` | Guided tour | #76 | same | same |
 | `/home/` | 3D home, 8 scenes | #73 | `#content` `#top` `#about` `#experience` `#work` `#skills` `#system-design` `#life` `#contact` | Section menu, counter, drag hint, navbar search (Ctrl/⌘ K), skills dialog `#directory`, star map, copy email with manual fallback, WebGL fallback and recovery |
 | `/home/?architecture=snapcart\|rydex\|graph#work` | Architecture view | #73 | `#work` | Project select, three steps, close or Escape, ordered flow on narrow, short or reduced-motion views |

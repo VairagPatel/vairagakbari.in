@@ -37,13 +37,15 @@ async function run(){
       }
       await page.locator('#result a').last().click()
       await check()
-      await page.waitForSelector('#question:focus')
+      // Back returns to the link that was followed (#76).
+      await page.waitForSelector('#result a[href="/lab/'+path+'"]:focus')
       await page.goto(base+'home/')
       await page.locator('#launch').fill(query)
       await input.press('Enter')
       await check()
       await page.locator('dialog input:focus').waitFor()
-      assert.equal(await input.inputValue(),command)
+      // The words that found the example come back with it (#76).
+      assert.equal(await input.inputValue(),query)
       await input.press('Escape')
       await page.keyboard.press('Control+k')
       await page.locator('#terminal').click()

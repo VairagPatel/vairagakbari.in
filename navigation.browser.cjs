@@ -27,6 +27,8 @@ async function run(){
       await page.waitForURL(base+'work/snapcart/')
       await page.goBack()
       await page.waitForSelector('header input',{state:'attached'})
+      // The search returns with its words (#76). Close it before moving on.
+      await page.getByRole('combobox',{name:'Search portfolio destinations'}).press('Escape')
       await page.goto(base+'home/#skills')
       await page.reload()
       await page.waitForSelector('nav [aria-current][href="#skills"]',{state:'attached'})
