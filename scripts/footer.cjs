@@ -8,6 +8,12 @@ const links = [
   ['Résumé', '/resume/'], ['Experience', '/experience/'], ['System design', '/system-design.html'],
   ['Ask Vairag', '/ask/'], ['Campus gallery', '/life/'], ['3D portfolio', '/home/']
 ]
+// The three landmarks in the drawing: class, name and case study.
+const projects = [
+  ['rydex', 'Rydex rides', '/work/rydex/'],
+  ['snapcart', 'SnapCart delivery', '/work/snapcart/'],
+  ['graph', 'SAP Graph Explorer', '/work/graph/']
+]
 // Screens people operate get the shorter footer without the invitation.
 const compact = /^(home|lab|ask)\/|^life\/|^system-design\.html$|^work\/compare\//
 
@@ -31,14 +37,20 @@ function footer(contact, small) {
 <nav aria-label="Footer directory"><ul>${links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul></nav>
 <a class="city-top" href="#top">Back to top ↑</a>
 </div></div>
+<div class="city-projects"><span id="city-projects">In the city</span>
+<ul aria-labelledby="city-projects">${projects.map(([, name, href]) => `<li><a href="${href}">${name}</a></li>`).join('')}</ul>
+<button type="button" class="city-replay" hidden>Replay animation</button></div>
+<div class="city-scene">
 <div class="city-art" aria-hidden="true">${art('day')}${art('night')}</div>
+<div class="city-marks"><div class="city-stage">${projects.map(([id, name, href]) => `<a class="city-mark ${id}" href="${href}" aria-label="${name}"><span aria-hidden="true">${name}</span></a>`).join('')}</div></div>
+</div>
 </footer>`
 }
 
 module.exports = function install(output) {
   const read = file => fs.readFileSync(path.join(output, file), 'utf8')
   const sitemap = read('sitemap.xml')
-  for (const [, href] of links) {
+  for (const [, href] of [...links, ...projects.map(([, name, href]) => [name, href])]) {
     if (!sitemap.includes('<loc>https://vairagakbari.in' + href + '</loc>')) throw Error('Missing footer target ' + href)
   }
   // Addresses come from the contact scene, so there is one place to change them.
@@ -61,7 +73,7 @@ module.exports = function install(output) {
     let html = name === 'life/index.html' || name === 'system-design.html'
       ? read(file).replace(/<footer>[\s\S]*?<\/footer>/, '') : read(file)
     if (!html.includes('id="top"')) html = html.replace('<html', '<html id="top"')
-    html = html.replace('</head>', () => '<style>' + css + '</style></head>')
+    html = html.replace('</head>', () => '<style>' + css + '</style><script type="module" src="/city/footer.js"></script></head>')
     // The first one: the landing page keeps a second main inside its tour template.
     const end = html.indexOf('</main>') + '</main>'.length
     html = html.slice(0, end) + footer(contact, compact.test(name)) + html.slice(end)

@@ -11,10 +11,11 @@ test('committed footer art matches the generator', () => {
   }
 })
 
-test('footer art and CSS stay under the 25 KB ceiling', () => {
+test('footer art, CSS and animation stay under the 25 KB ceiling', () => {
   // A visitor downloads one picture. Counting all four is the worst case of resizing and switching themes.
   const size = text => zlib.gzipSync(text).length
   const css = fs.readFileSync(path.join(__dirname, 'portfolio/city/footer.css'))
-  const total = Object.values(art).reduce((sum, svg) => sum + size(svg), size(css))
+  const script = fs.readFileSync(path.join(__dirname, 'portfolio/city/footer.js'))
+  const total = Object.values(art).reduce((sum, svg) => sum + size(svg), size(css) + size(script))
   assert(total < 25 * 1024, total + ' bytes')
 })
