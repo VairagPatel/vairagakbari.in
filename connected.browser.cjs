@@ -250,7 +250,6 @@ async function run(){
       const check=async where=>{
         await page.addScriptTag({content:axe})
         const found=await page.evaluate(async()=>(await window.axe.run(document)).violations
-          .filter(v=>v.id!=='region')
           .map(v=>v.id+' '+v.nodes.map(n=>n.target.join(' ')).slice(0,3).join(', ')))
         assert.deepEqual(found,[],scheme+' '+where)
       }

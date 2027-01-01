@@ -43,14 +43,26 @@ function transform(html, file) {
   })
 }
 
+// The site links put the content up to eleven Tab presses away, so each page gets a way past them.
+function skip(html) {
+  const main = html.match(/<main\b[^>]*>/)?.[0]
+  if (!main || html.includes('class="skip"')) return html
+  let id = main.match(/\sid="([^"]+)"/)?.[1]
+  if (!id) {
+    id = 'content'
+    html = html.replace(main, main.replace('<main', '<main id="content"'))
+  }
+  return html.replace(/<body[^>]*>/, tag => tag + '<a class="skip" href="#' + id + '">Skip to content</a>')
+}
+
 module.exports = function install(output) {
   const css = fs.readFileSync(path.join(output, 'desktop-header.css'), 'utf8')
   for (const file of fs.readdirSync(output, {recursive:true}).filter(f => f.endsWith('.html'))) {
     const target = path.join(output, file)
     const html = fs.readFileSync(target, 'utf8')
-    const next = transform(html, file.split(path.sep).join('/'))
-    if (next === html) continue
-    fs.writeFileSync(target, next
+    const header = transform(html, file.split(path.sep).join('/'))
+    if (header === html) continue
+    fs.writeFileSync(target, skip(header)
       .replace('</head>', () => '<style>' + css + '</style></head>')
       .replace('</body>', '<script type="module" src="/desktop-header.js"></script></body>'))
   }
