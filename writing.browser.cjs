@@ -28,7 +28,7 @@ async function run(){
           assert.equal(new URL(page.url()).hash,hash)
           assert.ok(await page.locator(hash+' h2').isVisible())
         }
-        await page.click('header a[href="/writing/"]')
+        await page.click('header a[href="/writing/"]:visible')
       }
       console.log(width,'passed')
     }

@@ -41,20 +41,21 @@ function publishWriting(output,source=path.join(__dirname,'../content/writing'))
   }
   const topics=['All',...new Set(articles.map(p=>p.topic))]
   const route=t=>t==='All'?'/writing/':'/writing/topic/'+t.toLowerCase()+'/'
-  const label=p=>`<div class="meta">${p.topic} · <time datetime="${p.date}">${format(p.date)}</time></div>`
+  const when=p=>`<time datetime="${p.date}">${format(p.date)}</time>`
   for(const topic of topics){
     const links=topics.map(t=>`<a href="${route(t)}" ${t===topic?'aria-current="page"':''}>${t}</a>`).join('')
     const cards=articles.filter(p=>topic==='All'||p.topic===topic).map(p=>
-      `<a class="card" href="${p.url}"><div>${label(p)}<h2>${escape(p.title)} ↗</h2><p>${escape(p.summary)}</p></div></a>`).join('')
+      `<a class="card" href="${p.url}"><div class="meta">${p.topic} · ${when(p)}</div><h2>${escape(p.title)}</h2><p>${escape(p.summary)}</p><span class="go" aria-hidden="true">Read →</span></a>`).join('')
     page(route(topic),topic==='All'?'Writing':topic+' writing','Engineering and product notes by Vairag Akbari.',
-      `<div class="meta">Vairag Akbari / Field notes</div><h1>Writing<span>.</span></h1><nav aria-label="Filter by topic">${links}</nav>${cards}`)
+      `<div class="meta">Vairag Akbari / Field notes</div><h1>${topic==='All'?'Writing <span class="accent">on engineering and product.</span>':topic+' <span class="accent">writing.</span>'}</h1><nav aria-label="Filter by topic">${links}</nav><div class="cards">${cards}</div>`)
   }
   for(const p of articles){
     const links=p.sections.map(([,id,title])=>`<a href="#${id}">${title}</a>`).join('')
     const related=Object.entries(p.related).map(([title,url])=>`<a href="${escape(url)}">${escape(title)} ↗</a>`).join('')
-    page(p.url,p.title,p.summary,`<article>${label(p)}<h1>${escape(p.title)}</h1><p class="lead">${escape(p.summary)}</p>
-    <p>By Vairag Akbari</p><nav aria-label="In this article">${links}</nav>${p.body}
-    <aside><h2>Related work</h2>${related}</aside><a href="/writing/">← All writing</a></article>`)
+    // The search index reads the title from a plain <h1>.
+    page(p.url,p.title,p.summary,`<article><div class="meta"><a class="topic" href="${route(p.topic)}">${p.topic}</a>${when(p)}<span>By Vairag Akbari</span></div><h1>${escape(p.title)}</h1><p class="lead">${escape(p.summary)}</p>
+    <nav aria-label="In this article"><b>In this article</b>${links}</nav>${p.body}
+    <aside><h2>Related work</h2><div class="related">${related}</div></aside><a class="back" href="/writing/">← All writing</a></article>`)
   }
   const items=articles.map(p=>`<item><title>${escape(p.title)}</title><description>${escape(p.summary)}</description><link>${base+p.url}</link><guid>${base+p.url}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate></item>`).join('')
   fs.writeFileSync(path.join(dir,'feed.xml'),`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Vairag Akbari · Writing</title><link>${base}/writing/</link><description>Engineering and product notes</description>${items}</channel></rss>`)

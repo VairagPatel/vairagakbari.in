@@ -72,8 +72,14 @@ async function verify() {
           await page.waitForFunction(n=>document.querySelector('.caption b').textContent===n,'0'+(ids.indexOf(id)+1))
         }
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+' overflow')
-        const toggle = await page.locator('.theme-toggle').boundingBox()
+        // Below 1200 px the compact header carries the toggle.
+        const visible = page.locator('.theme-toggle:visible')
+        const toggle = await visible.boundingBox()
         assert(toggle && toggle.x>=0 && toggle.x+toggle.width<=width && toggle.width>=44,width+' toggle cropped')
+        const pressed = await visible.getAttribute('aria-pressed')
+        await visible.click()
+        assert.notEqual(await visible.getAttribute('aria-pressed'),pressed,width+' toggle')
+        await visible.click()
       }
 
       // Contact hands over to the footer: the glow is gone once the city is in view.
@@ -103,6 +109,8 @@ async function verify() {
       for (let i=0;i<10;i++) {
         if (i) await page.locator('#explore').click()
         await page.locator('.flow').waitFor()
+        // The panel slides in. A click retried mid-slide can scroll the page, which closes it.
+        await page.locator('.flow').evaluate(panel=>Promise.all(panel.getAnimations().map(animation=>animation.finished)))
         await page.locator('.flow li button').nth(i%3).click()
         await page.keyboard.press('Escape')
         await page.locator('.flow').waitFor({state:'detached'})

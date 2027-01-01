@@ -8,14 +8,17 @@
 <meta property="og:image" content="https://vairagakbari.in/profile.webp">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab/lab.css"><link rel="stylesheet" href="map.css">
 <script type="module" src="play.js"></script>
+<script type="module" src="/lab/sim.js"></script>
 </head><body class="lab">
 <header><a href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/lab/">← Lab</a>
 <label class="nav-search" hidden><input id="nav-query" type="search" placeholder="Search" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" autocomplete="off"><kbd></kbd></label></header>
 <main>
-<small>Engineering Lab &nbsp; / &nbsp; 02 &nbsp; / &nbsp; Rydex</small>
-<h1>What counts as nearby<span>?</span></h1>
+<div class="page-head">
+<p class="crumb"><a href="/lab/">Engineering Lab</a> / 02 / Rydex</p>
+<h1>What counts as <span class="accent">nearby?</span></h1>
 <p class="lead">Move the pickup to see which scooters qualify. The closest partner might be offline.</p>
-<div class="bench">
+</div>
+<div class="bench" data-simulation>
 <div class="city">
 <svg viewBox="0 0 500 400" aria-hidden="true" id="city">
 <defs>
@@ -35,17 +38,25 @@
 <circle id="ring" cx="250" cy="200" r="120" fill="url(#coverage)" stroke="#72ffda" stroke-width="2" stroke-dasharray="7 4"/>
 <path id="measure" d="M250 200L382 200" stroke="#ffe1b9" stroke-width="2" stroke-dasharray="2 5"/>
 <g id="spots">
-<g transform="translate(173.2 142.4)" class="eligible"><circle r="17"/><use href="#scooter"/><text x="-26" y="6">A</text></g>
-<g transform="translate(382 200)"><circle r="17"/><use href="#scooter"/><text x="27" y="6">B</text></g>
-<g transform="translate(250 224)" class="offline"><circle r="17"/><use href="#scooter"/><text x="28" y="6">C</text></g>
+<g transform="translate(173.2 142.4)" class="eligible"><circle class="disc" r="17"/><rect class="box" x="-16" y="-16" width="32" height="32" rx="4"/><use href="#scooter"/><path class="slash" d="M-13 13L13-13"/><g class="tick" transform="translate(13 -13)"><circle r="8"/><path d="M-4 0l3 3 5-6"/></g><text x="-28" y="6">A</text></g>
+<g transform="translate(382 200)"><circle class="disc" r="17"/><rect class="box" x="-16" y="-16" width="32" height="32" rx="4"/><use href="#scooter"/><path class="slash" d="M-13 13L13-13"/><g class="tick" transform="translate(13 -13)"><circle r="8"/><path d="M-4 0l3 3 5-6"/></g><text x="29" y="6">B</text></g>
+<g transform="translate(250 224)" class="offline"><circle class="disc" r="17"/><rect class="box" x="-16" y="-16" width="32" height="32" rx="4"/><use href="#scooter"/><path class="slash" d="M-13 13L13-13"/><g class="tick" transform="translate(13 -13)"><circle r="8"/><path d="M-4 0l3 3 5-6"/></g><text x="29" y="6">C</text></g>
 </g>
 <g id="reading" transform="translate(382 149)">
-<rect x="-63" y="-17" width="126" height="34" rx="10" fill="#0a1721" stroke="currentColor"/>
-<text id="distance" y="6" fill="currentColor" font-size="17" font-weight="bold" text-anchor="middle">B · 11 km</text>
+<rect x="-63" y="-19" width="126" height="48" rx="10" fill="#0a1721" stroke="currentColor" stroke-width="2"/>
+<text id="distance" y="2" fill="currentColor" font-size="17" font-weight="bold" text-anchor="middle">B · 11 km</text>
+<text id="side" y="21" fill="currentColor" font-size="13" text-anchor="middle">outside</text>
 </g>
+<text id="range" x="250" y="74">10 km radius</text>
 <g id="pin" transform="translate(250 200)"><path d="M0 0 Q-18 -19 -18 -29 A18 18 0 1 1 18 -29 Q18 -19 0 0" fill="#ffc075" stroke="#241629" stroke-width="2"/><circle cy="-29" r="7" fill="#281c28"/></g>
 </svg>
-<div class="legend"><span>● Pickup</span><span>● Match</span><span>○ Outside</span><span>◌ Offline</span></div>
+<div class="legend">
+<span><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 8Q-6 1-6-3A6 6 0 1 1 6-3Q6 1 0 8Z"/></svg>Pickup</span>
+<span><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8"/><path d="M-4 0l3 3 5-6"/></svg>Match</span>
+<span><svg viewBox="-10 -10 20 20" aria-hidden="true"><rect x="-7" y="-7" width="14" height="14" rx="2"/></svg>Outside</span>
+<span><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="7" stroke-dasharray="3 2.5"/><path d="M-5 5L5-5"/></svg>Offline</span>
+</div>
+<p class="diagram-note">The dashed circle is the search radius around the pickup pin. At the start, A is 8 km away, B is 11 km away and C, which is offline, is 2 km away.</p>
 </div>
 <div class="controls">
 <div id="settings" hidden>
@@ -58,7 +69,7 @@
 </div>
 <div role="status" aria-atomic="true" class="summary"><h2 id="count">1 scooter available</h2><p id="why">B is 1 km beyond the cutoff. C is offline.</p></div>
 <ol id="matches" aria-label="Partner distances, nearest first">
-<li>C · Park <b>2 km</b> Offline</li><li>A · West <b>8 km</b> Match</li><li>B · East <b>11 km</b> Outside</li>
+<li data-status="Offline"><span>C · Park</span><b>2 km</b>Offline</li><li data-status="Match"><span>A · West</span><b>8 km</b>Match</li><li data-status="Outside"><span>B · East</span><b>11 km</b>Outside</li>
 </ol><div id="sharing" hidden><button id="share">Copy scenario link</button><span role="status" id="feedback"></span></div>
 </div></div>
 <div class="notes"><div><h3>Why the partner comes first</h3>

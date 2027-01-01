@@ -2,6 +2,8 @@
 
 Taken from the build of `main` at 200127f. The "Step" column names the Phase 4 issue that redesigns the template. Shared work applies to every row: themes and type (#66), motion (#67), header (#68 desktop, #69 phone) and footer city (#70, #71).
 
+**Reconciled for #77** on 1 January 2027 against the build of `design/phase4-pages`. Added the `/ask/` FAQ section anchors, `#main` and `#class-diagram` on system design, the gallery and error-page states, and the Netlify control files. Removed `#large` from the gallery anchors, since it is the lightbox image box. `pages.browser.cjs` fails if a built page or redirect is missing here, or a listed anchor is missing from its page.
+
 **Caveat:** #57 has not run. Production still serves c239644, so this inventory describes `main`, not the live site. Recheck it after the release.
 
 ## Published routes
@@ -9,7 +11,7 @@ Taken from the build of `main` at 200127f. The "Step" column names the Phase 4 i
 | Route | Template | Step | Anchors | Interactive states |
 |---|---|---|---|---|
 | `/` | Landing | #72 | — | Enter portfolio. Tour links appear with JS |
-| `/?tour=recruiter&step=1…5&from=<section>` | Guided tour | #76 | `#exit` `#progress` `#evidence` `#back` `#next` | Back, Next, Finish, Exit. Invalid step returns to 1. Unknown `from` exits to `/` |
+| `/?tour=recruiter&step=1…5&from=<section>` | Guided tour | #76 | `#exit` `#progress` `#evidence` `#back` `#next` `#upnext` | Back, Next, Finish, Exit, skip to any step, search. Invalid step returns to 1. Exit returns to a known `from` or to the page that opened the tour, else `/` |
 | `/?tour=engineering&step=1…4&from=<section>` | Guided tour | #76 | same | same |
 | `/home/` | 3D home, 8 scenes | #73 | `#content` `#top` `#about` `#experience` `#work` `#skills` `#system-design` `#life` `#contact` | Section menu, counter, drag hint, navbar search (Ctrl/⌘ K), skills dialog `#directory`, star map, copy email with manual fallback, WebGL fallback and recovery |
 | `/home/?architecture=snapcart\|rydex\|graph#work` | Architecture view | #73 | `#work` | Project select, three steps, close or Escape, ordered flow on narrow, short or reduced-motion views |
@@ -20,16 +22,16 @@ Taken from the build of `main` at 200127f. The "Step" column names the Phase 4 i
 | `/lab/rydex/?x=&y=&km=5\|15` | Lab demo | #75 | `#city` `#settings` `#places` `#sharing` | Pickup presets, radius, reset, copy share link |
 | `/lab/snapcart/?scenario=checkout\|busy\|offline` | Lab demo | #75 | `#demo` `#replay` `#network` `#panels` `#events` | Default `route`, step, replay, disconnect, late and duplicate events, text fallback |
 | `/lab/graph/?case=missing\|mismatch&ask=billed\|totals` | Lab demo | #75 | `#app` `#graph` `#inspector` `#rows` `#example` | Record selection, verdict and citations, reset |
-| `/system-design.html?scenario=&step=#walkthrough` | System design | #75 | `#walkthrough` `#transcript` `#hld` `#sequence` `#lld` `#normal` `#split` `#reverse` `#retry` `#rollback` | Player controls, transcript |
-| `/ask/` | Ask Vairag | #76 | `#faq` `#projects` `#eluno` `#education` `#skills` and one `#example-*` per published example | Question form, cancel, retry, prompts, no-match answer, Back restores the FAQ |
-| `/experience/` | Timeline | #77 | `#inventory` `#stations` `#routing` `#quality` `#rollout` `#search` | Scroll timeline, reduced motion |
-| `/resume/` | Résumé | #77 | — | PDF download, print |
-| `/life/` | Gallery | #77 | `#degree` `#garba` `#club` `#large` | Lightbox with previous, next, close. Plain links without JS |
-| `/writing/` | Article index | #77 | — | Topic links |
+| `/system-design.html?scenario=&step=#walkthrough` | System design | #75 | `#main` `#walkthrough` `#class-diagram` `#transcript` `#hld` `#sequence` `#lld` `#normal` `#split` `#reverse` `#retry` `#rollback` | Player controls, transcript |
+| `/ask/` | Ask Vairag | #76 | `#faq` `#projects` `#eluno` `#snapcart` `#rydex` `#sap` `#inventory` `#routing` `#testing` `#education` `#skills` and one `#example-*` per published example | Question form, cancel, retry, prompts, no-match answer, Back restores the FAQ |
+| `/experience/` | Timeline | #77 | `#inventory` `#stations` `#routing` `#quality` `#rollout` `#search` | Scroll timeline, reduced motion, missing byline image, print |
+| `/resume/` | Résumé | #77 | — | PDF download, link to the timeline, print |
+| `/life/` | Gallery | #77 | `#degree` `#garba` `#club` | Deck with buttons, arrow keys and swipe. Lightbox with previous, next, close and focus return. Missing-photo note. Print. Plain links without JS |
+| `/writing/` | Article index | #77 | — | Topic links, RSS |
 | `/writing/topic/engineering/`, `/writing/topic/product/` | Topic filter | #77 | — | Current topic |
-| `/writing/jobs-to-be-done/` | Article | #77 | `#what-is-jtbd` `#sub-topic` `#example` `#flowchart` `#interview-questions` `#measure` `#sources` | Contents links |
-| `/writing/rydex-nearby-search/` | Article | #77 | `#radius` `#partners` `#vehicles` `#trade-offs` | Contents links |
-| `/404.html` | Error page | #77 | — | Served for unknown paths |
+| `/writing/jobs-to-be-done/` | Article | #77 | `#what-is-jtbd` `#sub-topic` `#example` `#flowchart` `#interview-questions` `#measure` `#sources` | Contents links, topic link, print |
+| `/writing/rydex-nearby-search/` | Article | #77 | `#radius` `#partners` `#vehicles` `#trade-offs` | Contents links, topic link, code wrapping, print |
+| `/404.html` | Error page | #77 | — | Served for unknown paths. Home, search and work. Search needs JS |
 
 ## Non-HTML and preview-only outputs
 
@@ -40,6 +42,9 @@ Taken from the build of `main` at 200127f. The "Step" column names the Phase 4 i
 | `/social/*.png` (one per canonical route, comparison and topic) | #74 and #77 | Generated by `scripts/social.cjs`. Restyle with the new palette and type |
 | `/work/evidence.json` | — | Data used by the architecture view |
 | `/share-preview.html` | — | Deploy previews only |
+| `/_redirects` | — | Read by Netlify. The table below |
+| `/_headers` | — | Deploy previews only, `X-Robots-Tag: noindex` |
+| Styles, scripts, fonts, images, `/city/*.svg`, `/vendor/` | with their page | Not routes a visitor opens |
 
 ## Redirects (all 301 except the last)
 

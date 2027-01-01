@@ -50,7 +50,8 @@ async function verify() {
     const frames=[]
     for(const [index,id] of [...ids,'work'].entries()){
       await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}))
-      await page.waitForSelector('nav [aria-current][href="#'+id+'"]')
+      // The section menu is closed, so the link is not visible.
+      await page.waitForSelector('.menu nav [aria-current][href="#'+id+'"]',{state:'attached'})
       await page.waitForTimeout(200)
       assert.equal(await page.locator('.caption b').innerText(),String(ids.indexOf(id)+1).padStart(2,'0'))
       const shot=await capture()

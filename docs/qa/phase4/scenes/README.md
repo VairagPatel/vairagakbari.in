@@ -24,9 +24,17 @@ Light on the left, dark on the right. Rows are the eight scenes, then the footer
 - 34 Node tests pass. 23 of 24 browser suites pass. `metadata.browser.cjs` needs Netlify redirects, so it fails on a local server and passes on the [deploy preview](https://deploy-preview-91--vairagakbari.netlify.app/home/). `home.browser.cjs` passes on both.
 - `portfolio.browser.cjs` expected no button in the home header. It now allows the theme toggle.
 
+## After merging main
+
+`main` added the new headers (#68, #69), motion (#67) and later page work. The screenshots above show the merged build. The toggle now sits before Ask Vairag in the wide header and in the compact header below 1200 px, which had left it off the 3D home until this change.
+
+- 35 Node tests pass. Every browser suite passes locally except `metadata` and `pages`, which check Netlify redirects.
+- Five Lighthouse runs of `/home/` against `main`, local server: accessibility 100, CLS 0, worst TBT 54 ms on `main` and 50 ms merged, mobile LCP under 1 s in every run. Scroll p95 17 ms on both.
+- `/home/#contact` LCP was not re-measured after the merge.
+
 ## Against the base branch
 
-Base is `design/phase4-footer` (91806d3), which has a dark-only home. Local gzip server, headless Chrome on macOS.
+Measured before the merge. Base is `design/phase4-footer` (91806d3), which has a dark-only home. Local gzip server, headless Chrome on macOS.
 
 | | Base | Night | Day |
 |---|---:|---:|---:|
@@ -47,7 +55,6 @@ Raw results: [scroll](scroll.csv) (five alternating runs at 390 and 1440 px, wit
 - Chrome with emulated sizes only. No Safari, Firefox or physical phone.
 - The scroll probe measures callback cadence, not GPU frame cost.
 - Text over the scene tints is not machine checked for contrast. axe runs with background images removed.
-- The theme toggle sits in the current home header. #68 and #69 rework that header, so its position needs checking when the branches merge.
 - The About photo keeps its dark rim, which is more visible on paper.
 
 ## Reproduce

@@ -20,17 +20,18 @@ const scenarios={
 
 function examples(read,pages){
   const entries=JSON.parse(read('work/evidence.json'))
+  const proof=id=>entries.filter(entry=>entry.id===id).map(entry=>['Review evidence',entry.caseStudy])
   const items=[]
-  for(const {id,name,caseStudy,decision} of entries){
+  for(const {id,name,decision} of entries){
     const demo=scenarios[id]
     if(!demo) continue
     const route='/lab/'+id+'/'
     if(pages.includes(route)){
-      items.push({...demo,label:name+' · '+demo.label,kind:'Scenario',url:route+'?'+demo.query,caseStudy})
+      items.push({...demo,label:name+' · '+demo.label,kind:'Scenario',url:route+'?'+demo.query,group:id,evidence:proof(id)})
     }
     if(pages.includes('/home/')&&read('home/index.html').includes('id="explore"')){
       items.push({command:id+'-flow',label:name+' architecture',kind:'Architecture',
-        url:'/home/?architecture='+id+'#work',caseStudy,answer:decision,
+        url:'/home/?architecture='+id+'#work',group:id,evidence:proof(id),answer:decision,
         prompts:['Show me the '+name+' architecture',id+' architecture','How does '+name+' work?']})
     }
   }
@@ -38,7 +39,8 @@ function examples(read,pages){
     const url='/?tour='+role
     if(read('index.html').includes('href="'+url+'"')){
       const label=role==='recruiter'?'Recruiter tour':'Engineering tour'
-      items.push({command:role,label,kind:'Tour',url,prompts:['Start the '+label,label],
+      items.push({command:role,label,kind:'Tour',url,group:'tours',prompts:['Start the '+label,label],
+        evidence:role==='recruiter'?[['Experience timeline','/experience/']]:proof('rydex'),
         answer:role==='recruiter'?'Walk through my role, a project, résumé and contact details.':'Follow a Rydex design decision from the radius demo to the source code.'})
     }
   }
@@ -46,8 +48,9 @@ function examples(read,pages){
     for(const [i,left] of entries.entries()){
       for(const right of entries.slice(i+1)){
         const label='Compare '+left.name+' and '+right.name
-        items.push({command:left.id+'-'+right.id,label,kind:'Comparison',
+        items.push({command:left.id+'-'+right.id,label,kind:'Comparison',group:'tours',
           url:'/work/compare/?left='+left.id+'&right='+right.id,
+          evidence:[left,right].map(entry=>[entry.name+' evidence',entry.caseStudy]),
           prompts:[label,'Compare '+right.name+' and '+left.name,left.name+' vs '+right.name],
           answer:'See how the projects handle state and failures, with sources for each design decision.'})
       }
@@ -57,10 +60,10 @@ function examples(read,pages){
 }
 
 function answers(items){
-  return items.map(({command,prompts,answer,caseStudy,url,kind})=>
+  return items.map(({command,prompts,answer,evidence,url,kind})=>
     `<details id="example-${command}"><summary>${escape(prompts[0])}</summary>
 <p>${escape(answer)}</p>
-${caseStudy?`<a href="${caseStudy}">Review evidence</a>`:''}<a href="${escape(url)}">${kind==='Scenario'?'Try this example':'Open '+kind.toLowerCase()}</a></details>`
+${evidence.map(([label,href])=>`<a href="${escape(href)}">${escape(label)}</a>`).join('')}<a href="${escape(url)}">${kind==='Scenario'?'Try this example':'Open '+kind.toLowerCase()}</a></details>`
   ).join('\n')
 }
 module.exports={examples,answers}

@@ -29,7 +29,7 @@ async function run(){
       await select.waitFor()
       await check(2)
       assert(await page.locator('.pins text').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).fill!=='none')))
-      await page.waitForSelector('header input[type=search]')
+      await page.waitForSelector('header input[type=search]',{state:'attached'})
       if(process.env.CAPTURE) await page.screenshot({path:process.env.CAPTURE+'/Lab-'+width+'.png',fullPage:true})
       await select.selectOption('peak')
       await check(1)

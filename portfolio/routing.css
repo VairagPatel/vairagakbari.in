@@ -1,22 +1,25 @@
-#walkthrough {padding:42px 0 30px;border-bottom:1px solid var(--line)}
+#walkthrough {padding:26px 0 30px;border-bottom:1px solid var(--line)}
 .route-title {display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
 .route-title p,.related {font-size:14px;color:var(--muted);max-width:55ch}
-#player {--dark:var(--surface);margin:24px 0}
-#player button {color:inherit;cursor:pointer;font:600 15px system-ui;background:transparent;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 16px}
+#player {--dark:var(--surface);margin:14px 0}
+#player button {color:inherit;cursor:pointer;font:600 15px system-ui;background:transparent;border:1px solid var(--line-strong);border-radius:var(--radius-pill);min-height:44px;padding:8px 18px}
 #scenarios,.controls {display:flex;flex-wrap:wrap;gap:8px}
-#scenarios button[aria-pressed=true],#scenarios button:hover {color:var(--on-accent);background:var(--accent)}
-.console {margin-top:16px;display:grid;grid-template-columns:1.2fr 1fr;border-radius:20px;background:var(--dark);color:var(--ink);overflow:hidden}
+#scenarios button[aria-pressed=true],#scenarios button:hover {color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+#scenarios button[aria-pressed=true]::before {content:'✓ ';content:'✓ ' / ''}
+.console {margin-top:12px;display:grid;grid-template-columns:1.2fr 1fr;border-radius:var(--radius-card);background:var(--dark);color:var(--ink);overflow:hidden}
 .console :focus-visible {outline-color:var(--line-strong);outline-offset:2px}
-.track,.playback {padding:clamp(20px,3vw,38px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.track,.playback {padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;justify-content:center;gap:18px}
 .track {background:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 1px) 0 0/16px 16px,radial-gradient(ellipse at top,var(--tint-mint),var(--surface))}
 #components {display:grid;grid-template-columns:1fr 1fr;gap:22px 32px;position:relative}
 #components:before {content:"";position:absolute;inset:22px 24%;border:1px dashed var(--line-strong);background:linear-gradient(transparent 49.5%,var(--surface-2) 50%,transparent 50.5%)}
 #player #components button {position:relative;background:var(--tint-accent);border-color:var(--line-strong)}
 #components button:last-child {grid-column:1/-1;justify-self:center;width:55%}
-#player #components button[aria-current=step],#player #next {background:var(--mint);color:var(--on-accent)}
+#player #components button[aria-current=step] {background:var(--mint);border-color:var(--mint);color:var(--on-accent)}
+#player #next {background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 5px 20px color-mix(in srgb,var(--accent) 40%,transparent)}
+#player .diagram-note {margin:0;max-width:none;font-size:13px;line-height:1.45;color:var(--soft)}
 #player #components button[aria-pressed=true] {border-color:var(--line-strong);box-shadow:0 0 18px #74fbd63b}
 #components button[aria-current=step]:before {content:'● ';font-size:11px}
-#inspection {min-height:8em;color:var(--soft);font-size:15px;line-height:1.5}
+#inspection {min-height:6em;color:var(--soft);font-size:15px;line-height:1.5}
 #inspection strong {display:block;color:var(--mint);margin-bottom:6px}
 #position,dt {font:13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mint)}
 #player progress {width:100%;height:7px;accent-color:var(--mint);display:block;margin:12px 0 22px}
@@ -24,7 +27,12 @@
 #explain {margin:10px 0;color:var(--soft);min-height:6.4em}
 #player dl {display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line-strong);padding:18px 0;margin:0;gap:6px}
 #player dd {margin:6px 0 0;font-weight:600}
-#player button[aria-disabled=true] {opacity:.62;cursor:default}
+/* A mark as well as the word and colour. */
+#player dd[data-value=Synced]::before {content:'✓ ';content:'✓ ' / ''}
+#player dd[data-value=Pending]::before {content:'… ';content:'… ' / ''}
+#player dd[data-value=Failed] {color:var(--warm)}
+#player dd[data-value=Failed]::before {content:'✕ ';content:'✕ ' / ''}
+#player button[aria-disabled=true] {opacity:.62;cursor:default;box-shadow:none}
 #player #reset {margin-left:auto;border-color:transparent;text-decoration:underline}
 #transcript {margin:18px 0}
 #transcript summary {font-weight:bold;cursor:pointer;padding:10px 0}
@@ -52,6 +60,9 @@
 }
 /* Keep the transcript below the fold while the interactive player initializes.
    With scripting disabled the transcript is available immediately. */
+@media (scripting: enabled) {
+  #player[hidden] + #transcript { margin-top: 48rem }
+}
 @media (scripting: enabled) and (min-width: 741px) {
   #player[hidden] + #transcript { margin-top: 34rem }
 }

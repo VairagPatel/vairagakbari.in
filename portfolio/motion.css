@@ -1,4 +1,6 @@
-:root {--feedback:150ms;--page-change:190ms;--settle:cubic-bezier(.22,.7,.3,1)}
+/* Motion language. Hover and press answer in 150 ms, panels open in 220 ms and hero lines
+   arrive in 560 ms, 70 ms apart. Everything settles on one curve and runs once. */
+:root {--feedback:150ms;--page-change:190ms;--panel:220ms;--enter:560ms;--stagger:70ms;--settle:cubic-bezier(.22,.7,.3,1)}
 :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible {
   outline:3px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 7px var(--bg)
 }
@@ -8,8 +10,36 @@
   :where(a,button,summary):active {filter:brightness(.87)}
   .nav-search:hover {border-color:var(--line-strong)}
 }
+/* Primary actions: a soft glow, and a light that travels once around the border. The 3D home
+   keeps plain buttons until #73: these layers cost it blocking time while the scene starts. */
+:where(body:not(.home)) .pill {position:relative;isolation:isolate;overflow:hidden;box-shadow:0 0 26px color-mix(in srgb,var(--accent) 38%,transparent);
+  transition:transform var(--feedback) var(--settle),scale var(--feedback) var(--settle),filter var(--feedback)}
+:where(body:not(.home)) .pill::before {content:'';position:absolute;z-index:-1;top:50%;left:50%;width:115%;aspect-ratio:1;translate:-50% -50%;opacity:0;
+  background:conic-gradient(transparent 0 68%,var(--ink) 88%,transparent)}
+:where(body:not(.home)) .pill::after {content:'';position:absolute;z-index:-1;inset:2px;border-radius:inherit;background:var(--accent)}
+:where(button,summary,.pill):active {scale:.97}
+@media(hover:none){ .pill:hover {transform:none} }
 @media(prefers-reduced-motion:no-preference){
   @view-transition {navigation:auto}
+  /* Hero lines. They start faintly visible, so the first paint already has the text. */
+  :where(:has(>h1))>:where(:not(article,section,div,header,script):nth-child(-n+4)) {animation:enter var(--enter) var(--settle) backwards}
+  :where(:has(>h1))>:where(:nth-child(2)) {animation-delay:var(--stagger)}
+  :where(:has(>h1))>:where(:nth-child(3)) {animation-delay:calc(var(--stagger)*2)}
+  :where(:has(>h1))>:where(:nth-child(4)) {animation-delay:calc(var(--stagger)*3)}
+  :where(:has(>h1))>:focus-within {animation-delay:0s}
+  /* Deep links, Back and keyboard use get the finished page at once. */
+  :root:is([data-still],:has(:target)) :has(>h1)>* {animation:none}
+  :where(body:not(.home)) .pill::before {animation:sweep 1.4s var(--settle) .3s}
+  :root:is([data-still],:has(:target)) :where(body:not(.home)) .pill::before {animation-name:none}
+  :where(body:not(.home)) .pill:focus-visible::before {animation:sweep-again 1.2s var(--settle)}
+  @media(hover:hover) and (pointer:fine){ :where(body:not(.home)) .pill:hover::before {animation:sweep-again 1.2s var(--settle)} }
+  /* Panels. The home menu is a panel only when it is collapsed. */
+  :is(dialog[open],details:not(.menu)[open]>:not(summary),.flow) {animation:panel var(--panel) var(--settle)}
+  @media(max-width:1199px){ .menu[open]>nav {animation:panel var(--panel) var(--settle)} }
+  @keyframes enter {from{opacity:.2;translate:0 18px}}
+  @keyframes panel {from{opacity:0;translate:0 8px}}
+  @keyframes sweep {0%{opacity:0;rotate:0deg}15%,75%{opacity:1}100%{opacity:0;rotate:360deg}}
+  @keyframes sweep-again {0%{opacity:0;rotate:0deg}15%,75%{opacity:1}100%{opacity:0;rotate:360deg}}
   ::view-transition-old(root),::view-transition-new(root) {
     animation-duration:var(--page-change);animation-timing-function:var(--settle)
   }
