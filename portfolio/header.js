@@ -86,6 +86,9 @@
 
   function build() {
     bar = element('div', {id:'site-bar'})
+    // A landmark, so the logo and buttons are not loose page content.
+    bar.setAttribute('role', 'navigation')
+    bar.setAttribute('aria-label', 'Site')
     const logo = home || entry ? ['/', 'VA. Portfolio entrance'] : ['/home/', 'VA. Portfolio home']
     bar.innerHTML = '<div class="scrim" hidden></div><div class="bar-pill">' +
       `<a class="bar-logo" href="${logo[0]}" aria-label="${logo[1]}">VA<span>.</span></a>` +

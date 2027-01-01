@@ -70,7 +70,11 @@ async function journey(browser,width) {
     await press(page.locator('.ways a[href="/lab/'+id+'/"]'))
     await page.waitForURL(u=>u.pathname==='/lab/'+id+'/')
     await back(study)
-    await press(page.locator('header a[href^="/work/"]'))
+    // The shared header hides the page's own back link. Visitors return through Work.
+    if (width < 1200) {
+      await press(page.locator('#site-bar .bar-menu'))
+      await press(page.locator('#site-menu .chips').first().locator('a[href*="/work/"]'))
+    } else await press(page.locator('header .site-links a[href^="/work/"]'))
     await page.waitForURL(gallery)
     for (const anchor of ['problem','decision','limitation','outcome','evidence']) {
       await page.goto(base+'work/'+id+'/#'+anchor)
