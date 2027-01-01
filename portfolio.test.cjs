@@ -167,3 +167,24 @@ test('published examples share valid search, answer and evidence destinations',(
   const filtered=require('./scripts/palette/examples.cjs').examples(withoutExtras,[])
   assert.deepEqual(filtered,[])
 })
+test('search results and Ask answers share destinations and cite reviewed evidence',()=>{
+  const {index,destinations}=require('./scripts/palette/build.cjs')
+  const readPage=file=>fs.readFileSync('site-output/'+file,'utf8')
+  const actions=index(readPage)
+  const names=new Map(destinations)
+  for(const action of actions) assert.ok(names.has(action.group),action.label+' has no destination')
+  const faq=readPage('ask/index.html')
+  const answers=id=>faq.split('<div class="group" id="faq-'+id+'">')[1].split('<div class="group"')[0]
+  // Ask lists its groups in the same order as search, under the same names.
+  const listed=[...faq.matchAll(/<div class="group" id="faq-([a-z]+)">\s*<div class="group-head"><h3>([^<]+)<\/h3>/g)]
+  assert.deepEqual(listed.map(([,id,name])=>[id,name]),destinations.filter(([id])=>listed.some(row=>row[1]===id)))
+  for(const {id,caseStudy} of JSON.parse(readPage('work/evidence.json'))){
+    const mine=actions.filter(action=>action.group===id)
+    assert.ok(mine.some(action=>action.kind==='Evidence'&&action.url===caseStudy),id+' evidence')
+    assert.ok(mine.some(action=>action.kind==='Scenario'),id+' live example')
+    assert.ok(answers(id).includes('href="'+caseStudy+'"'),id+' answers cite evidence')
+  }
+  for(const {command,group,prompts} of actions.filter(action=>action.prompts)){
+    assert.ok(answers(group).includes('id="example-'+command+'"'),command+' is grouped with '+group)
+  }
+})

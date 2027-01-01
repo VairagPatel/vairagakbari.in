@@ -142,8 +142,12 @@ async function run(){
     await page.waitForURL(url=>url.pathname==='/lab/rydex/')
     await page.goBack()
     await page.waitForURL(base+'work/')
+    // The search returns with its words (#76). Closing it leaves nothing else open.
+    await input.waitFor()
+    assert.equal(await input.inputValue(),'radius')
+    await page.keyboard.press('Escape')
     now=await state()
-    assert.deepEqual([now.menu,now.dialogs,now.inert,now.locked],[false,0,0,false])
+    assert.deepEqual([now.menu,now.dialogs,now.inert,now.locked,now.focus],[false,0,0,false,'bar-search'])
 
     // Back after a menu link.
     await toggle.tap()
