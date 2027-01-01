@@ -1,0 +1,17 @@
+build,size,page,median_ms,p95_ms,max_ms,idle_frame_requests,idle_animations
+main,desktop,/,16.7,16.7,16.8,0,0
+main,desktop,/work/rydex/,16.7,16.7,16.8,0,0
+main,desktop,/work/,16.7,16.7,16.8,0,0
+main,desktop,/experience/,16.7,16.8,16.8,0,0
+main,phone,/,16.7,16.8,16.8,0,0
+main,phone,/work/rydex/,16.7,16.7,16.8,0,0
+main,phone,/work/,16.7,16.7,16.8,0,0
+main,phone,/experience/,16.7,16.7,16.8,0,0
+motion,desktop,/,16.7,16.7,16.8,0,0
+motion,desktop,/work/rydex/,16.7,16.8,16.8,0,0
+motion,desktop,/work/,16.7,16.7,16.8,0,0
+motion,desktop,/experience/,16.7,16.7,16.8,0,0
+motion,phone,/,16.7,16.8,16.8,0,0
+motion,phone,/work/rydex/,16.7,16.8,16.8,0,0
+motion,phone,/work/,16.7,16.8,16.8,0,0
+motion,phone,/experience/,16.7,16.7,16.8,0,0

@@ -13,7 +13,7 @@ async function run(){
       const compact=width<1200
       await page.waitForSelector(compact?'#site-bar':'header input[type=search]')
       assert.ok(await page.evaluate(compact=>{
-        const header=compact?'#site-bar .bar-pill > *':'header > *'
+        const header=compact?'#site-bar .bar-pill > *':'header > *:not(.wide-only)'
         const boxes=[...document.querySelectorAll(header+', .caption > *')].map(el=>el.getBoundingClientRect())
         return boxes.every(r=>r.left>=0&&r.right<=innerWidth&&r.width>0&&r.bottom<=innerHeight)&&
           (compact||document.querySelector('.ask-link').offsetHeight===44)&&document.querySelector('.hint').textContent==='Drag to turn'

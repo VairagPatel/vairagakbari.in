@@ -107,7 +107,7 @@ function open(){
 function close(){
   dialog.close()
   if(previous?.isConnected&&previous!==document.body&&shown(previous)) previous.focus({preventScroll:true})
-  else [launch,document.querySelector('#site-bar .bar-search')].find(shown)?.focus({preventScroll:true})
+  else [headerSearch,launch,document.querySelector('#site-bar .bar-search')].find(shown)?.focus({preventScroll:true})
 }
 function visit(action){
   if(!action) return
@@ -133,6 +133,13 @@ launch.onclick=open
 document.addEventListener('click',event=>{
   if(event.target.closest?.('[data-search]')) open()
 })
+// The wide header has its own search button.
+const headerSearch=document.querySelector('.site-search')
+if(headerSearch){
+  host.classList.add('has-header')
+  headerSearch.querySelector('kbd').textContent=shortcut
+  headerSearch.onclick=open
+}
 get('#close').onclick=close
 get('#terminal').onclick=()=>mode(true)
 get('#search').onclick=()=>mode(false)

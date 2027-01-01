@@ -24,20 +24,19 @@ async function run(){
         if(width<1200) {
           await page.locator('#site-bar .bar-menu').click()
           await page.locator('#site-menu .chips').first().locator('a').last().click()
-        } else await page.locator('header a').last().click()
+        } else await page.locator('header a[href*="/work/"]:visible').click()
         await page.waitForSelector("#filters:visible")
         assert.equal(page.url(),url)
         assert.equal(await cards.count(),1)
       }
       await page.fill('input','no-such-project')
       assert.equal(await cards.count(),0)
+      // The theme toggle must leave the filters alone.
+      await page.locator('.theme-toggle:visible').click()
+      assert.equal(await cards.count(),0)
       await page.click('#filters button')
       assert.equal(await cards.count(),29)
-      // The theme toggle must not reset the filters.
-      await page.fill('input','snapcart')
-      await page.locator('.theme-toggle:visible').click()
-      assert.equal(await cards.count(),1)
-      await page.fill('input','')
+      assert.equal(await page.inputValue('#filters input'),'')
       await page.selectOption('#tech','MongoDB')
       await page.selectOption('#category','Mobility')
       assert.equal(await cards.count(),1)

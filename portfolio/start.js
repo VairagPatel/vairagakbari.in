@@ -1,7 +1,9 @@
 // Section order in the HTML is the source of truth, including without WebGL.
 const sections = [...document.querySelectorAll('main section')]
 const menu = document.querySelector('.menu')
-const compactMenu = matchMedia('(max-width: 1199px)')
+// The menu is a dropdown at every width. Wide screens put it before Ask, matching the tab order there.
+const wide = matchMedia('(min-width: 1200px)')
+const ask = document.querySelector('.ask-link')
 const nav = menu.querySelector('nav')
 const counter = document.querySelector('.caption b')
 const number = value => String(value).padStart(2,'0')
@@ -21,13 +23,15 @@ const tours = ['Recruiter tour','Engineering tour'].map(label=>{
   return link
 })
 function layoutMenu() {
-  menu.open = !compactMenu.matches
+  menu.open = false
+  if (wide.matches) ask.before(menu)
+  else ask.after(menu)
 }
 layoutMenu()
 menu.hidden = false
-compactMenu.addEventListener('change',layoutMenu)
+wide.addEventListener('change',layoutMenu)
 function closeMenu() {
-  if (compactMenu.matches && menu.open) {
+  if (menu.open) {
     menu.open = false
     menu.querySelector('summary').focus({preventScroll:true})
   }
@@ -36,14 +40,14 @@ document.addEventListener('keydown',event=>{
   if (event.key === 'Escape') closeMenu()
 })
 document.addEventListener('pointerdown',event=>{
-  if (compactMenu.matches && !menu.contains(event.target)) menu.open=false
+  if (!menu.contains(event.target)) menu.open=false
 })
 menu.addEventListener('focusout',event=>{
-  if (compactMenu.matches && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open=false
+  if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open=false
 })
 nav.addEventListener('click',event=>{
   const link=event.target.closest('a')
-  if (!links.includes(link) || !compactMenu.matches) return
+  if (!links.includes(link)) return
   menu.open=false
   document.getElementById(link.hash.slice(1)).focus({preventScroll:true})
 })
@@ -60,6 +64,12 @@ function syncSection() {
   tours[0].href='/?tour=recruiter'+origin
   tours[1].href='/?tour=engineering'+origin
   links.forEach((link,i)=>i===next?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'))
+  // The wide header's site links follow the scene too.
+  const page=['work','experience'].includes(sections[next].id) ? '/'+sections[next].id+'/' : '/home/'
+  for(const link of document.querySelectorAll('.site-links a')){
+    if(link.getAttribute('href')===page) link.setAttribute('aria-current','true')
+    else link.removeAttribute('aria-current')
+  }
   counter.textContent=number(next+1)
   document.querySelector('.hint').textContent=sections[next].id==='about'
     ? (matchMedia('(pointer:coarse)').matches ? 'Touch to scatter' : 'Move to scatter')

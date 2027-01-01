@@ -44,7 +44,7 @@
     list.append(...items(destinations))
     const sections = [...document.querySelectorAll('.menu nav a')]
     const listed = new Set(destinations.map(a => a.href))
-    const headerLinks = [...header.querySelectorAll('a')]
+    const headerLinks = [...header.querySelectorAll('a')].filter(a => !a.closest('.wide-only'))
     // The first header link is the logo, except on the landing page where the logo is not a link.
     const own = home ? sections.filter(a => a.getAttribute('href').startsWith('#'))
       : (entry ? headerLinks : headerLinks.slice(1)).filter(a => !listed.has(a.href))

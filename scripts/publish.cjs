@@ -53,5 +53,6 @@ require("./repos.cjs").load().then(repos=>{
   require("./palette/build.cjs").install(output)
   require("./metadata.cjs")(output)
   require("./theme.cjs")(output)
+  require("./desktop-header.cjs")(output)
   require("./header.cjs")(output)
 })
