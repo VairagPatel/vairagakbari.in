@@ -12,8 +12,8 @@ async function checkPage(browser,width){
   page.setDefaultTimeout(12000)
   const rows=page.locator('#answers section')
   async function pair(left,right){
-    await rows.nth(6).waitFor()
-    assert.equal(await rows.count(),7)
+    await rows.nth(8).waitFor()
+    assert.equal(await rows.count(),9)
     for(const [id,value,other] of [['left',left,right],['right',right,left]]){
       assert.equal(await page.inputValue('#'+id),value)
       assert.ok(await page.locator('#'+id+' option[value="'+other+'"]').evaluate(option=>option.disabled))
@@ -54,7 +54,7 @@ async function checkPage(browser,width){
     await pair(left,right)
     const shared=page.url()
     const demo=base+'lab/'+left+'/?'+scenarios[left]
-    await rows.nth(4).locator('a[href*="/lab/'+left+'/"]').first().click()
+    await rows.nth(7).locator('a[href*="/lab/'+left+'/"]').first().click()
     await page.waitForURL(demo)
     await page.goBack()
     assert.equal(page.url(),shared)

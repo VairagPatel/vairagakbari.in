@@ -17,11 +17,18 @@
 <main><small>Vehicle rental and ride booking</small><h1>Rydex</h1>
 <p class="question">How do you show riders nearby vehicles while giving partners and reviewers their own tools?</p>
 <p class="tools">Next.js · MongoDB · Leaflet · Socket.IO</p>
+<nav class="ways" aria-label="Explore this project">
 <a class="more lab-link" href="/lab/rydex/">Try the radius map ↗</a>
+<a class="more" href="/home/?architecture=rydex#work">Architecture mode ↗</a>
+<a class="more" href="/work/compare/?left=rydex&amp;right=graph">Compare →</a>
+<a class="jump-proof" href="#evidence">Check the code ↓</a>
+</nav>
+<section id="glance"></section>
+<h2 id="how">How it works</h2>
 <div class="steps">
-<article><small>01</small><h2>Discovery</h2><p>I used MongoDB geospatial queries to find vehicles within 10 km of the rider. Riders can compare nearby options on a map before booking.</p></article>
-<article><small>02</small><h2>Partner review</h2><p>I built an eight-step onboarding flow for partners. Administrators review the partner, vehicle details and video identity check. Partners can manage vehicles and see earnings in their dashboard.</p></article>
-<article><small>03</small><h2>Pickup and return</h2><p>I connected ride tracking and chat through a separate Socket.IO service. One-time codes confirm pickup and return, giving both sides a record of the handoff.</p></article>
+<article><small>01</small><h3>Discovery</h3><p>I used MongoDB geospatial queries to find vehicles within 10 km of the rider. Riders can compare nearby options on a map before booking.</p></article>
+<article><small>02</small><h3>Partner review</h3><p>I built an eight-step onboarding flow for partners. Administrators review the partner, vehicle details and video identity check. Partners can manage vehicles and see earnings in their dashboard.</p></article>
+<article><small>03</small><h3>Pickup and return</h3><p>I connected ride tracking and chat through a separate Socket.IO service. One-time codes confirm pickup and return, giving both sides a record of the handoff.</p></article>
 </div>
 <h2>Where to draw the search boundary</h2><p>I limited the map to vehicles within 10 km using a geospatial query. A rider just outside that radius can miss an available vehicle, especially in a quiet area. In return, the rider gets a shortlist of nearby pickups without loading the entire fleet.</p>
 <aside id="evidence"></aside>
