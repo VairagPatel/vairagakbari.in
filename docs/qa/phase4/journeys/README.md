@@ -46,6 +46,7 @@ Each sheet shows 1440 and 390, light and dark.
 
 - `connected.browser.cjs` covers the #76 acceptance list: both tours at 1440 by keyboard and at 390 and 320 by touch, skip, Back, Exit and evidence round trips, each project from search to a live example and back, misses, Escape, restored focus and scroll position, grouped Ask answers, axe in both themes, and no scripting.
 - 35 Node tests, the release check and all 27 browser suites pass on a local build. The tour, navigation, header and example suites were run again after the last layout change.
+- On the [Netlify preview](https://deploy-preview-97--vairagakbari.netlify.app/) of the first commit, the `connected`, `tours`, `journeys`, `ask`, `commands`, `examples`, `navigation`, `portfolio` and `metadata` suites pass. `header.browser.cjs` stops at #69's outside-tap step. The same tap also left the menu open on #95's own preview, and the suite passes locally. Cause not found.
 - Updated for the new behaviour: `examples.browser.cjs`, `header.browser.cjs`, `navigation.browser.cjs` and one new case in `portfolio.test.cjs`.
 
 ## Speed against the base
@@ -94,5 +95,5 @@ Gzipped, base → branch.
 ## Limitations
 
 - Chrome only, at emulated sizes. Not tried on a physical phone, in Safari or Firefox, or with a screen reader.
-- Speed figures are from a local server.
+- Speed figures are from a local server, not the preview.
 - The other open Phase 4 branches (#72 to #75 and #77) are not in this base.
