@@ -41,10 +41,43 @@ footer.city-footer li { display:block; margin:0; padding:0; border:0; max-width:
 footer.city-footer nav a { justify-content:flex-start; width:auto; border:0; padding:0; gap:0; min-width:0; text-align:left }
 footer.city-footer .city-top { justify-self:end; white-space:nowrap }
 
+footer.city-footer .city-projects { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 24px; margin:24px auto 0; padding:0 6vw; font-size:14px }
+footer.city-footer .city-projects span { color:var(--muted) }
+footer.city-footer .city-projects ul { display:flex; flex-wrap:wrap; justify-content:center; gap:0 24px }
+footer.city-footer button.city-replay { display:inline-block; width:auto; height:auto; min-height:44px; margin:0; padding:0 18px; border:1px solid var(--line-strong); border-radius:var(--radius-pill); background:var(--surface); color:inherit; font:600 14px Arial,sans-serif; cursor:pointer }
+footer.city-footer button.city-replay[hidden] { display:none }
+
 /* Fixed heights reserve the space before the lazy image arrives. */
-footer.city-footer .city-art { height:clamp(185px,26.667vw,384px); margin-top:24px; line-height:0; overflow:hidden }
+footer.city-footer .city-scene { --art:640; position:relative; container-type:size; height:clamp(185px,26.667vw,384px); margin-top:8px }
+footer.city-footer .city-art { position:relative; height:100%; line-height:0; overflow:hidden }
 footer.city-footer picture { display:block; height:100% }
 footer.city-footer img { display:block; width:100%; height:100%; max-width:none; margin:0; border:0; border-radius:0; object-fit:cover; object-position:50% 100%; image-rendering:pixelated }
+
+/* The animated copy and the landmark links cover the same box as the picture: object-fit cover, anchored at the bottom.
+   Page styles for every svg (the gallery and landing have them) must not reach the copy. */
+footer.city-footer .city-art svg, footer.city-footer .city-stage {
+  position:absolute; inset:auto auto 0 50%; translate:-50% 0; width:max(100cqw,var(--art) / 128 * 100cqh); height:auto; aspect-ratio:var(--art) / 128;
+}
+footer.city-footer .city-art svg { display:none; z-index:auto; max-width:none; margin:0; transform:none; animation:none; opacity:1; stroke:none; background:none }
+footer.city-footer .city-art svg g { transition:none; transform-box:fill-box; transform-origin:center }
+footer.city-footer .live svg { display:block }
+footer.city-footer .live img { visibility:hidden }
+footer.city-footer .city-marks { position:absolute; inset:0; overflow:hidden; pointer-events:none }
+footer.city-footer a.city-mark {
+  position:absolute; display:block; pointer-events:auto; border-radius:8px; outline-offset:-3px;
+  left:calc(var(--x) / var(--art) * 100%); width:calc(var(--w) / var(--art) * 100%); top:calc(var(--y) / 128 * 100%); height:calc(var(--h) / 128 * 100%);
+}
+footer.city-footer .city-mark.snapcart { --x:118; --w:82; --y:70; --h:54 }
+footer.city-footer .city-mark.rydex { --x:272; --w:58; --y:76; --h:50 }
+footer.city-footer .city-mark.graph { --x:450; --w:44; --y:38; --h:72 }
+footer.city-footer .city-mark span {
+  display:none; position:absolute; top:0; left:50%; translate:-50% 0; white-space:nowrap; padding:6px 10px; border-radius:8px;
+  border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font:600 13px/1.2 Arial,sans-serif;
+}
+footer.city-footer .city-mark.snapcart span { left:0; translate:none }
+footer.city-footer .city-mark.graph span { left:auto; right:0; translate:none }
+footer.city-footer a.city-mark:hover { text-decoration:none; box-shadow:inset 0 0 0 2px var(--accent) }
+footer.city-footer .city-mark:is(:hover,:focus-visible) span { display:block }
 
 /* One picture per theme. A hidden lazy image is not downloaded. */
 footer.city-footer .city-day { display:none }
@@ -67,7 +100,7 @@ footer.city-footer .city-day { display:none }
 /* Compact: demos, Ask, the 3D home and other screens people operate. */
 footer.city-footer.compact .city-inner { padding-top:40px }
 footer.city-footer.compact .city-directory { border-top:0; padding-top:0 }
-footer.city-footer.compact .city-art { height:clamp(180px,14.1vw,270px); margin-top:8px }
+footer.city-footer.compact .city-scene { height:clamp(180px,14.1vw,270px) }
 
 @media (max-width:900px) {
   footer.city-footer .city-directory { grid-template-columns:minmax(0,1fr) }
@@ -77,6 +110,11 @@ footer.city-footer.compact .city-art { height:clamp(180px,14.1vw,270px); margin-
   footer.city-footer .city-inner { padding-top:48px }
   footer.city-footer .city-words { margin-bottom:40px }
   footer.city-footer ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  footer.city-footer .city-art { height:clamp(192px,65.6vw,260px) }
+  footer.city-footer .city-scene, footer.city-footer.compact .city-scene { --art:360 }
+  footer.city-footer .city-scene { height:clamp(192px,65.6vw,260px) }
+  @supports (height:round(1.5px,1px)) { footer.city-footer .city-scene { height:clamp(192px,round(65.6vw,1px),260px) } }
+  footer.city-footer .city-mark.snapcart { --x:84; --w:74 }
+  footer.city-footer .city-mark.rydex { --x:160; --w:48 }
+  footer.city-footer .city-mark.graph { --x:231 }
 }
 @media print { footer.city-footer { display:none } }

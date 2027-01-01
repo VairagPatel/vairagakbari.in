@@ -1,6 +1,6 @@
 # Footer and pixel-art skyline · #70
 
-**Status: still frames approved by the owner on 1 January 2027.** Nothing is animated. Motion is #71.
+**Status: still frames approved by the owner on 1 January 2027.** Nothing is animated in these stills. Motion (#71) is in [footer-motion](../footer-motion/README.md).
 
 ## Stills
 
@@ -24,7 +24,7 @@ The floating search button is hidden in these frames. On a live page it overlaps
 
 Original work, drawn as rectangles in `scripts/skyline.cjs`, including the 3×5 letters. No image, font or third-party sprite is used or traced. It grew from the #65 city sketch: a metro over a Bengaluru-style skyline, a SnapCart storefront and scooter, a Rydex car inside its pickup radius, and an office whose lit windows form an order graph. Run `node scripts/skyline.cjs` after changing it.
 
-Day and night have separate palettes. There is one wide (640×128) and one phone (360×128) drawing for each. Each moving part is its own SVG group (`metro`, `scooter`, `ride`, `office`) for #71.
+Day and night have separate palettes. There is one wide (640×128) and one phone (360×128) drawing for each. Each part is its own SVG group, so #71 can move `scooter` and `ride` and light the graph's `node-` and `link-` groups.
 
 ## Sizes
 

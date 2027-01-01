@@ -1,0 +1,9 @@
+build,size,page,transfer_bytes,main_thread_ms_first_6.5s,main_thread_ms_next_3s,frame_median_ms,frame_p95_ms,frame_max_ms,running_animations_after
+still,desktop,/work/,135505,4,0,16.7,16.8,16.8,0
+motion,desktop,/work/,145715,10,0,16.7,16.7,16.8,0
+still,desktop,/lab/rydex/,128138,2,0,16.7,16.7,16.8,0
+motion,desktop,/lab/rydex/,138348,8,0,16.7,16.8,16.8,0
+still,phone,/work/,130470,17,0,16.7,16.8,16.8,0
+motion,phone,/work/,140680,31,0,16.7,16.7,16.8,0
+still,phone,/lab/rydex/,123103,12,1,16.7,16.7,16.8,0
+motion,phone,/lab/rydex/,133313,27,0,16.7,16.7,16.8,0
