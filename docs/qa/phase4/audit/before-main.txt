@@ -1,0 +1,38 @@
+Grouped audit findings, main at 72aa415 (before the fixes), Chrome 159.0.8154.113.
+Copied from the run log: the restart removed the raw JSON. Anchor lines are left out, because the
+first version of the check reported hits that were not real; the corrected check is summed up on the last line.
+
+105x  axe region [moderate] .bar-logo
+      e.g. / mobile/light, /work/ mobile/light, /work/snapcart/ mobile/light
+10x  axe region [moderate] .bar-logo | .caption
+      e.g. /home/ mobile/light, /home/#contact mobile/light, /home/ mobile/dark
+7x  404 /.netlify/images?url=/profile.webp&w=240&fm=webp
+      e.g. /experience/ desktop/light, /experience/ desktop/dark, /experience/ mobile/light
+7x  console: Failed to load resource: the server responded with a status of 404 (Not Found)
+      e.g. /experience/ desktop/light, /experience/ desktop/dark, /experience/ mobile/light
+5x  axe color-contrast [serious] li:nth-child(1) > button
+      e.g. /home/?architecture=snapcart#work desktop/light, /home/?architecture=snapcart#work mobile/light, /home/?architecture=snapcart#work small/light
+5x  axe region [moderate] .bar-logo | .caption > span:nth-child(1)
+      e.g. /home/?architecture=snapcart#work mobile/light, /home/?architecture=snapcart#work mobile/dark, /home/?architecture=snapcart#work small/light
+4x  axe region [moderate] .caption
+      e.g. /home/ desktop/light, /home/#contact desktop/light, /home/ desktop/dark
+4x  fixed element over 30% of the height: div.stage 900px
+      e.g. /home/ desktop/light, /home/#contact desktop/light, /home/ desktop/dark
+4x  fixed element over 30% of the height: div.stage 844px
+      e.g. /home/ mobile/light, /home/#contact mobile/light, /home/ mobile/dark
+3x  contrast without background images: li:nth-child(1) > button: Element has insufficient color contrast of 4.34 (foreground color: #157976, background color: #dfeee6, font size: 12.8pt (17px), font
+      e.g. /home/?architecture=snapcart#work desktop/light, /home/?architecture=snapcart#work zoom720/light, /home/?architecture=snapcart#work zoom640/light
+2x  axe region [moderate] .caption > span:nth-child(1)
+      e.g. /home/?architecture=snapcart#work desktop/light, /home/?architecture=snapcart#work desktop/dark
+2x  fixed element over 30% of the height: aside 608px
+      e.g. /experience/ desktop/light, /experience/ desktop/dark
+2x  contrast without background images: li:nth-child(1) > button: Element has insufficient color contrast of 4.34 (foreground color: #157976, background color: #dfeee6, font size: 11.3pt (15px), font
+      e.g. /home/?architecture=snapcart#work mobile/light, /home/?architecture=snapcart#work small/light
+2x  fixed element over 30% of the height: div.stage 568px
+      e.g. /home/ small/light, /home/#contact small/light
+2x  fixed element over 30% of the height: div.stage 450px
+      e.g. /home/ zoom720/light, /home/#contact zoom720/light
+2x  fixed element over 30% of the height: div.stage 360px
+      e.g. /home/ zoom640/light, /home/#contact zoom640/light
+
+page checks 182, keyboard passes 104, focus stops 4031, links 176 (0 broken), anchor visits 144 (0 hidden)
