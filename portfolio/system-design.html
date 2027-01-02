@@ -129,7 +129,8 @@
   :root[data-sim] footer.city-footer .city-art [data-part] { transform: none !important; opacity: 1 !important; }
 </style>
 <link rel="stylesheet" href="/routing.css">
-<script defer src="/routing.js"></script>
+<!-- The first paint waits for the walkthrough. Without that, tall windows show the open transcript and it jumps away. -->
+<script defer src="/routing.js" blocking="render"></script>
 <script type="module" src="/lab/sim.js"></script>
 </head>
 <body>
