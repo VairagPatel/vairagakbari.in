@@ -33,6 +33,11 @@
 @font-face { font-family:"Inter Display"; font-weight:700 900; font-display:optional; src:url(/fonts/inter-latin-800-normal.woff2) format("woff2") }
 @font-face { font-family:"Inter fallback"; font-weight:700 900; src:local("Arial Bold"),local("Arial-BoldMT"); size-adjust:103.5%; ascent-override:93.7%; descent-override:23.2%; line-gap-override:0% }
 
+/* The skip link waits off screen until focused. Pages with their own rule keep it. */
+:where(.skip) { position:fixed; top:8px; left:8px; z-index:5; padding:12px; background:var(--tint-accent); color:var(--ink); transform:translateY(-180%) }
+:where(.skip:focus) { transform:none }
+@media print { .skip { display:none } }
+
 /* Drawn maps stay on the night palette in both themes. */
 .lab .map,.lab .city,.board .scene,.career .assembly,#player .console { color-scheme:dark; color:var(--ink) }
 

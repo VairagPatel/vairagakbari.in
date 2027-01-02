@@ -289,8 +289,6 @@ async function run(){
         await page.addStyleTag({content:'*,*::before,*::after{background-image:none!important}'})
         await page.addScriptTag({content:axe})
         found.push(...await page.evaluate(async where=>(await window.axe.run(document)).violations
-          // The compact header's logo sits outside a landmark on every page (#69), not only these.
-          .filter(v=>!(v.id==='region'&&v.nodes.every(n=>n.target.join()==='.bar-logo')))
           .map(v=>where+' '+v.id+' '+v.nodes.slice(0,3).map(n=>n.target.join(' ')).join(', ')),scheme+' '+width+' '+route))
       }
       await page.context().close()

@@ -74,6 +74,25 @@ async function run(){
     assert.equal(await page.locator('.site-brand').evaluate(el=>getComputedStyle(el).transitionDuration),'0s')
     await page.close()
 
+    // The first Tab shows a skip link, and the next one after using it lands past the header.
+    for(const width of [1440,390]){
+      const skipper=await browser.newPage({viewport:{width,height:760},reducedMotion:'reduce'})
+      for(const route of routes){
+        const where=`${width} /${route}`
+        await skipper.goto(base+route,{waitUntil:'networkidle'})
+        await skipper.keyboard.press('Tab')
+        const link=await skipper.evaluate(()=>{const el=document.activeElement,box=el.getBoundingClientRect()
+          return {skip:el.classList.contains('skip'),shown:box.top>=0&&box.bottom<=innerHeight,
+            onTop:document.elementFromPoint(box.left+box.width/2,box.top+box.height/2)===el,id:el.getAttribute('href')?.slice(1)}})
+        assert.deepEqual([link.skip,link.shown,link.onTop],[true,true,true],where+' skip link')
+        await skipper.keyboard.press('Enter')
+        await skipper.keyboard.press('Tab')
+        assert.ok(await skipper.evaluate(id=>document.getElementById(id).contains(document.activeElement),link.id),where+' focus after skipping')
+      }
+      await skipper.close()
+    }
+    console.log('Skip link passed')
+
     // The 3D home: sections and tours sit under one button, and the site links follow the scene.
     const home=await browser.newPage({viewport:{width:1440,height:760}})
     await home.goto(base+'home/#work',{waitUntil:'networkidle'})

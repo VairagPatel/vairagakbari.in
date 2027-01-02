@@ -5,6 +5,8 @@ p {color:var(--soft);line-height:1.55}
 #choices {margin-top:32px}
 #swap {grid-area:auto;padding-inline:24px}
 #status {font:14px/1.5 monospace;margin:24px 0;color:var(--soft)}
+/* The comparison arrives after a fetch. Holding its room keeps the footer from showing and then jumping. */
+@media(scripting:enabled){#answers {min-height:100vh}}
 #answers section>div {width:auto}
 #answers section {min-height:0;perspective:none;border-top:1px solid var(--line-strong);padding:22px 0;grid-template-columns:18% repeat(2,minmax(0,1fr));align-items:stretch}
 #answers h2 {font:600 12px/1.5 monospace;color:var(--ink);text-transform:uppercase;letter-spacing:.08em;margin:18px 0 0}
