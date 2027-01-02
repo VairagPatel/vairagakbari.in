@@ -339,7 +339,7 @@
             <h3>RoutingWorkflow</h3>
             <ul><li>+ changeDestination(parcel, destination)</li><li>+ revertDestination(parcel)</li></ul>
           </div>
-          <div class="relation" aria-label="Routing workflow depends on carrier gateway">uses<span class="relation-line dashed" aria-hidden="true"></span></div>
+          <div class="relation" role="group" aria-label="Routing workflow depends on carrier gateway">uses<span class="relation-line dashed" aria-hidden="true"></span></div>
           <div class="class-box">
             <h3>«interface» CarrierGateway</h3>
             <ul><li>+ cancelBooking(bookingRef)</li></ul>
@@ -349,7 +349,7 @@
             <h3>Parcel</h3>
             <ul><li>id</li><li>effectiveDestination</li><li>dispatchState</li></ul>
           </div>
-          <div class="relation" aria-label="One parcel has zero or more destination changes">has history<span class="relation-line" aria-hidden="true"></span><span class="multiplicity" aria-hidden="true"><span>1</span><span>0..*</span></span></div>
+          <div class="relation" role="group" aria-label="One parcel has zero or more destination changes">has history<span class="relation-line" aria-hidden="true"></span><span class="multiplicity" aria-hidden="true"><span>1</span><span>0..*</span></span></div>
           <div class="class-box">
             <h3>DestinationChange</h3>
             <ul><li>previousDestination</li><li>requestedDestination</li><li>status</li></ul>
