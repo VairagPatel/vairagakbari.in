@@ -1,0 +1,18 @@
+Grouped audit findings, audited build (beedd6d), Chrome 159.0.8154.113.
+7x  404 /.netlify/images?url=/profile.webp&w=240&fm=webp
+      e.g. /experience/ desktop/light, /experience/ desktop/dark, /experience/ mobile/light
+7x  console: Failed to load resource: the server responded with a status of 404 (Not Found)
+      e.g. /experience/ desktop/light, /experience/ desktop/dark, /experience/ mobile/light
+4x  fixed element over 30% of the height: div.stage 900px
+      e.g. /home/ desktop/light, /home/#contact desktop/light, /home/ desktop/dark
+4x  fixed element over 30% of the height: div.stage 844px
+      e.g. /home/ mobile/light, /home/#contact mobile/light, /home/ mobile/dark
+2x  fixed element over 30% of the height: aside 608px
+      e.g. /experience/ desktop/light, /experience/ desktop/dark
+2x  fixed element over 30% of the height: div.stage 568px
+      e.g. /home/ small/light, /home/#contact small/light
+2x  fixed element over 30% of the height: div.stage 450px
+      e.g. /home/ zoom720/light, /home/#contact zoom720/light
+2x  fixed element over 30% of the height: div.stage 360px
+      e.g. /home/ zoom640/light, /home/#contact zoom640/light
+pages 182, keyboard passes 104, focus stops 4111, links 196, broken 0, anchor visits 144, distinct findings 8
