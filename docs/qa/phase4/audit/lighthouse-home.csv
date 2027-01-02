@@ -1,0 +1,41 @@
+Build,Route,Profile,Run,Performance,Accessibility,Best practices,LCP ms,CLS,TBT ms,Total KB,LCP element,UTC,Lighthouse
+baseline,/home/#contact,mobile,1,96,100,100,2717,0.0078,0,328,,2027-01-02T08:51:15.519Z,13.9.1
+audited,/home/#contact,mobile,1,93,100,100,3170,0.0002,52,374,,2027-01-02T08:51:21.418Z,13.9.1
+baseline,/home/,mobile,1,100,100,100,662,0.0076,5,328,"main#content > section#top > div.intro > h1",2027-01-02T08:51:27.427Z,13.9.1
+audited,/home/,mobile,1,100,100,100,903,0.0000,37,370,"main#content > section#top > div.intro > h1",2027-01-02T08:51:33.137Z,13.9.1
+baseline,/home/#contact,mobile,2,100,100,100,605,0.0078,10,328,"main#content > section#top > div.intro > h1",2027-01-02T08:51:39.041Z,13.9.1
+audited,/home/#contact,mobile,2,100,100,100,902,0.0002,16,374,"main#content > section#top > div.intro > h1",2027-01-02T08:51:44.931Z,13.9.1
+baseline,/home/,mobile,2,100,100,100,663,0.0076,14,328,"main#content > section#top > div.intro > h1",2027-01-02T08:51:50.886Z,13.9.1
+audited,/home/,mobile,2,100,100,100,902,0.0000,55,370,"main#content > section#top > div.intro > h1",2027-01-02T08:51:56.671Z,13.9.1
+baseline,/home/#contact,mobile,3,96,100,100,2716,0.0078,5,328,,2027-01-02T08:52:02.500Z,13.9.1
+audited,/home/#contact,mobile,3,100,100,100,903,0.0002,9,374,"main#content > section#top > div.intro > h1",2027-01-02T08:52:08.429Z,13.9.1
+baseline,/home/,mobile,3,100,100,100,602,0.0076,10,328,"main#content > section#top > div.intro > h1",2027-01-02T08:52:14.401Z,13.9.1
+audited,/home/,mobile,3,100,100,100,903,0.0000,55,370,"main#content > section#top > div.intro > h1",2027-01-02T08:52:20.153Z,13.9.1
+baseline,/home/#contact,mobile,4,100,100,100,661,0.0078,5,328,"main#content > section#top > div.intro > h1",2027-01-02T08:52:25.983Z,13.9.1
+audited,/home/#contact,mobile,4,100,100,100,902,0.0002,12,374,"main#content > section#top > div.intro > h1",2027-01-02T08:52:31.842Z,13.9.1
+baseline,/home/,mobile,4,100,100,100,665,0.0076,5,328,"main#content > section#top > div.intro > h1",2027-01-02T08:52:37.748Z,13.9.1
+audited,/home/,mobile,4,100,100,100,902,0.0000,51,370,"main#content > section#top > div.intro > h1",2027-01-02T08:52:43.477Z,13.9.1
+baseline,/home/#contact,mobile,5,100,100,100,659,0.0078,3,328,"main#content > section#top > div.intro > h1",2027-01-02T08:52:49.317Z,13.9.1
+audited,/home/#contact,mobile,5,100,100,100,903,0.0002,10,374,"main#content > section#top > div.intro > h1",2027-01-02T08:52:55.224Z,13.9.1
+baseline,/home/,mobile,5,100,100,100,658,0.0076,5,328,"main#content > section#top > div.intro > h1",2027-01-02T08:53:01.190Z,13.9.1
+audited,/home/,mobile,5,100,100,100,902,0.0000,18,370,"main#content > section#top > div.intro > h1",2027-01-02T08:53:06.950Z,13.9.1
+baseline,/home/#contact,mobile,6,100,100,100,659,0.0078,2,328,"main#content > section#top > div.intro > h1",2027-01-02T08:53:12.742Z,13.9.1
+audited,/home/#contact,mobile,6,100,100,100,903,0.0001,5,374,"main#content > section#top > div.intro > h1",2027-01-02T08:53:18.618Z,13.9.1
+baseline,/home/,mobile,6,100,100,100,602,0.0076,9,328,"main#content > section#top > div.intro > h1",2027-01-02T08:53:24.567Z,13.9.1
+audited,/home/,mobile,6,100,100,100,902,0.0000,4,370,"main#content > section#top > div.intro > h1",2027-01-02T08:53:30.278Z,13.9.1
+baseline,/home/#contact,mobile,7,100,100,100,662,0.0078,2,328,"main#content > section#top > div.intro > h1",2027-01-02T08:53:36.102Z,13.9.1
+audited,/home/#contact,mobile,7,93,100,100,3172,0.0002,23,374,,2027-01-02T08:53:41.971Z,13.9.1
+baseline,/home/,mobile,7,100,100,100,662,0.0076,2,328,"main#content > section#top > div.intro > h1",2027-01-02T08:53:47.994Z,13.9.1
+audited,/home/,mobile,7,100,100,100,902,0.0000,51,370,"main#content > section#top > div.intro > h1",2027-01-02T08:53:53.811Z,13.9.1
+baseline,/home/#contact,mobile,8,100,100,100,661,0.0078,13,328,"main#content > section#top > div.intro > h1",2027-01-02T08:53:59.652Z,13.9.1
+audited,/home/#contact,mobile,8,100,100,100,903,0.0002,5,374,"main#content > section#top > div.intro > h1",2027-01-02T08:54:05.562Z,13.9.1
+baseline,/home/,mobile,8,100,100,100,664,0.0076,9,328,"main#content > section#top > div.intro > h1",2027-01-02T08:54:11.505Z,13.9.1
+audited,/home/,mobile,8,100,100,100,903,0.0000,39,370,"main#content > section#top > div.intro > h1",2027-01-02T08:54:17.267Z,13.9.1
+baseline,/home/#contact,mobile,9,100,100,100,662,0.0078,3,328,"main#content > section#top > div.intro > h1",2027-01-02T08:54:23.147Z,13.9.1
+audited,/home/#contact,mobile,9,100,100,100,902,0.0002,8,374,"main#content > section#top > div.intro > h1",2027-01-02T08:54:29.073Z,13.9.1
+baseline,/home/,mobile,9,100,100,100,659,0.0076,8,328,"main#content > section#top > div.intro > h1",2027-01-02T08:54:34.976Z,13.9.1
+audited,/home/,mobile,9,100,100,100,902,0.0000,29,370,"main#content > section#top > div.intro > h1",2027-01-02T08:54:40.720Z,13.9.1
+baseline,/home/#contact,mobile,10,100,100,100,601,0.0029,25,328,"main#content > section#top > div.intro > h1",2027-01-02T08:54:46.521Z,13.9.1
+audited,/home/#contact,mobile,10,93,100,100,3172,0.0002,58,374,,2027-01-02T08:54:52.388Z,13.9.1
+baseline,/home/,mobile,10,100,100,100,658,0.0076,7,328,"main#content > section#top > div.intro > h1",2027-01-02T08:54:58.400Z,13.9.1
+audited,/home/,mobile,10,100,100,100,903,0.0000,34,370,"main#content > section#top > div.intro > h1",2027-01-02T08:55:04.126Z,13.9.1

@@ -1,0 +1,5 @@
+build,size,route,transfer_kb_load,transfer_kb_after_scroll,cls,scroll_p95_ms,frames_over_50ms,idle_main_thread_ms_per_s,idle_raf_per_s,idle_timers_per_s,running_animations
+baseline,desktop,/work/compare/?left=rydex&right=snapcart,20.8,20.8,0.0000,16.7,0,0.1,0.0,0.0,0
+audited,desktop,/work/compare/?left=rydex&right=snapcart,72.4,77.8,0.0000,16.7,0,0.3,0.0,0.0,0
+baseline,phone,/work/compare/?left=rydex&right=snapcart,20.8,20.8,0.0000,16.7,0,0.0,0.0,0.0,0
+audited,phone,/work/compare/?left=rydex&right=snapcart,67.8,72.0,0.0000,16.8,0,0.2,0.0,0.0,0

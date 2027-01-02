@@ -1,4 +1,4 @@
-Grouped audit findings, audited build (beedd6d), Chrome 159.0.8154.113.
+Grouped audit findings, final build (a1b728e), Chrome 159.0.8154.113.
 7x  404 /.netlify/images?url=/profile.webp&w=240&fm=webp
       e.g. /experience/ desktop/light, /experience/ desktop/dark, /experience/ mobile/light
 7x  console: Failed to load resource: the server responded with a status of 404 (Not Found)
