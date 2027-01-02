@@ -69,11 +69,26 @@ async function checkPage(browser,width){
   console.log(width,'passed')
 }
 
+// The footer must stay below the window while the comparison is still loading, or it jumps when the rows arrive.
+async function checkLoading(browser){
+  const page=await browser.newPage({viewport:{width:1440,height:900}})
+  let release
+  const held=new Promise(done=>{release=done})
+  await page.route('**/work/evidence.json',async route=>{await held;await route.continue()})
+  await page.goto(compare,{waitUntil:'domcontentloaded'})
+  assert.ok(await page.locator('footer.city-footer').evaluate(footer=>footer.getBoundingClientRect().top>=innerHeight),'footer in view while loading')
+  release()
+  await page.locator('#answers section').nth(8).waitFor()
+  await page.close()
+  console.log('loading passed')
+}
+
 async function run(){
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH})
   try {
     // 640 CSS pixels represents a 1280px desktop at 200% zoom for reflow.
     for(const width of [1440,640,320]) await checkPage(browser,width)
+    await checkLoading(browser)
   } finally {await browser.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1})
