@@ -57,6 +57,26 @@ async function run(){
       console.log(width,'passed')
       await page.close()
     }
+    // The script shows the question panel above the answers. They must not be painted first and then move down.
+    const late=await browser.newPage({viewport:{width:390,height:844}})
+    await late.addInitScript(()=>{window.shift=0
+      new PerformanceObserver(list=>{for(const e of list.getEntries()) if(!e.hadRecentInput) window.shift+=e.value}).observe({type:'layout-shift',buffered:true})})
+    await late.route(/\/ask\/ask\.js$/,async route=>{await new Promise(done=>setTimeout(done,500));await route.continue()})
+    await late.goto(base+'ask/',{waitUntil:'networkidle'})
+    await late.waitForTimeout(300)
+    const shift=await late.evaluate(()=>window.shift)
+    assert.ok(shift<0.05,'late script shifts '+shift.toFixed(3))
+    await late.close()
+    console.log('Late script passed')
+    // Waiting for the script must not hold the page back when it never arrives.
+    const broken=await browser.newPage({viewport:{width:390,height:844}})
+    await broken.route(/\/ask\/ask\.js$/,route=>route.abort())
+    await broken.goto(base+'ask/')
+    await broken.waitForFunction(()=>performance.getEntriesByName('first-contentful-paint').length,null,{timeout:5000})
+    assert.ok(await broken.locator('summary:visible').count()>=16)
+    assert.ok(await broken.locator('#panel').isHidden())
+    await broken.close()
+    console.log('Failed script passed')
     const fallback=await browser.newPage({javaScriptEnabled:false})
     await fallback.goto(base+'ask/')
     assert.ok(await fallback.locator('summary:visible').count()>=16)
