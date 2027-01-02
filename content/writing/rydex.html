@@ -12,7 +12,7 @@
 <section id="partners">
 <h2>Find eligible partners</h2>
 <p>The endpoint receives latitude, longitude and the requested vehicle type. The GeoJSON point takes longitude first. I use 10,000 metres for the distance limit and require an approved partner who is online.</p>
-<pre tabindex="0" aria-label="MongoDB partner query"><code>const partners = await User.find({
+<pre tabindex="0" role="group" aria-label="MongoDB partner query"><code>const partners = await User.find({
   role: "partner",
   isOnline: true,
   partnerStatus: "approved",
@@ -31,7 +31,7 @@
 <section id="vehicles">
 <h2>Check the vehicles separately</h2>
 <p>An approved partner can have an inactive scooter or only offer cars. I take the partner IDs from the first query and use them to narrow the second one.</p>
-<pre tabindex="0" aria-label="MongoDB vehicle query"><code>const partnerIds = partners.map(p =&gt; p._id)
+<pre tabindex="0" role="group" aria-label="MongoDB vehicle query"><code>const partnerIds = partners.map(p =&gt; p._id)
 
 const vehicles = await Vehicle.find({
   owner: { $in: partnerIds },

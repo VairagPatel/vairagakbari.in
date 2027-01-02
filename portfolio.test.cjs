@@ -61,6 +61,14 @@ test('Netlify output includes styles, portrait variants and unchanged routes', (
     assert.equal(deployed(file),read(file))
   }
 })
+test('every label sits on an element that screen readers can name', () => {
+  // A label on a role-less div, span, p, pre or code is ignored. Reads the build made just above.
+  for(const file of fs.readdirSync('site-output',{recursive:true}).filter(f=>f.endsWith('.html'))){
+    const html=fs.readFileSync('site-output/'+file,'utf8')
+    for(const [tag] of html.matchAll(/<(?:div|span|p|pre|code)\b[^>]*\saria-label(?:ledby)?="[^>]*>/g))
+      assert.match(tag,/\srole="/,file+': '+tag)
+  }
+})
 test('About keeps a semantic portrait and links to three sections', () => {
   const about = read('home/index.html').split('<section id="about"')[1].split('</section>')[0]
   assert.match(about, /<img class="portrait" src="\/profile.webp" width="928" height="1152" alt="Vairag Akbari/)
