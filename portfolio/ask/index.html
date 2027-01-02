@@ -6,7 +6,8 @@
 <link rel="canonical" href="https://vairagakbari.in/ask/">
 <meta property="og:image" content="https://vairagakbari.in/profile.webp">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ask/ask.css">
-<script src="/ask/ask.js" defer></script></head>
+<!-- The first paint waits for the question panel. Without that, the answers move down when it appears. -->
+<script src="/ask/ask.js" defer blocking="render"></script></head>
 <body>
 <header><a href="/home/" aria-label="VA. Portfolio home">VA<span>.</span></a><a href="/work/">Projects</a><a href="/home/#contact">Contact Vairag ↗</a></header>
 <main>
