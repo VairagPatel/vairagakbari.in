@@ -45,6 +45,24 @@ async function run(){
       assert.deepEqual(errors,[])
       console.log(width,'passed')
     }
+    // A tall window has room for the transcript, which the script closes. It must not be painted open first.
+    const tall=await browser.newPage({viewport:{width:1024,height:1366}})
+    await tall.addInitScript(()=>{window.shift=0
+      new PerformanceObserver(list=>{for(const e of list.getEntries()) if(!e.hadRecentInput) window.shift+=e.value}).observe({type:'layout-shift',buffered:true})})
+    await tall.route(/\/routing\.js$/,async route=>{await new Promise(done=>setTimeout(done,500));await route.continue()})
+    await tall.goto(url,{waitUntil:'networkidle'})
+    await tall.waitForTimeout(300)
+    const shift=await tall.evaluate(()=>window.shift)
+    assert.ok(shift<0.05,'tall window shifts '+shift.toFixed(3))
+    await tall.close()
+    console.log('Tall window passed')
+    // Waiting for the script must not hide the page when it never arrives.
+    const broken=await browser.newPage({viewport:{width:1024,height:1366}})
+    await broken.route(/\/routing\.js$/,route=>route.abort())
+    await broken.goto(url)
+    assert.equal(await broken.locator('#transcript article:visible').count(),5)
+    await broken.close()
+    console.log('Failed script passed')
     const fallback=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:700}})
     await fallback.goto(url+'#walkthrough')
     assert.equal(await fallback.locator('#transcript article:visible').count(),5)
